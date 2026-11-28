@@ -598,6 +598,28 @@ footer{border-top:1px solid var(--linea);padding:34px 0 90px;text-align:center;c
 footer strong{color:var(--oro);font-family:var(--serif);letter-spacing:2px}
 footer .legal{font-size:.68rem;color:#5f5b55;max-width:720px;margin:14px auto 0;line-height:1.6}
 footer a{color:var(--verde);text-decoration:none;font-weight:700}
+.diagnostico-puerta{max-width:820px;margin:18px auto 0;text-align:left;border:1px solid #2b2b2b;border-radius:12px;background:#101010}
+.diagnostico-puerta summary{padding:11px 14px;color:#a8a49c;font-size:.74rem;font-weight:700;cursor:pointer;list-style-position:inside}
+.diag-contenido{padding:12px;border-top:1px solid #292929}
+.diag-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.diag-form label{font-size:.76rem;color:#ddd;font-weight:700}
+.diag-form input{flex:1;min-width:150px;padding:10px 12px;background:#090909;border:1px solid #383838;border-radius:8px;color:#fff;font:inherit;font-size:.8rem}
+.diag-form input:focus{outline:2px solid rgba(201,162,39,.45);border-color:var(--oro)}
+.diag-panel>p{font-size:.75rem;line-height:1.5;margin-bottom:10px}
+.diag-acciones{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.diag-acciones button{padding:9px 12px;border:1px solid #444;border-radius:8px;background:#202020;color:#f3efe6;font-size:.74rem;font-weight:800}
+.diag-acciones button:hover{border-color:var(--oro);color:var(--oro-claro)}
+.diag-acciones button:disabled{opacity:.55;cursor:wait}
+.diag-reporte{margin-top:10px}
+.diag-resumen{margin-bottom:8px;padding:9px 11px;border-radius:8px;background:#181818;color:#eee;font-size:.78rem;font-weight:800}
+.diag-lista{display:grid;gap:6px;list-style:none}
+.diag-lista li{padding:8px 10px;border:1px solid #323232;border-radius:8px;background:#151515;overflow-wrap:anywhere}
+.diag-lista li b{display:block;font-size:.75rem;color:#eee}
+.diag-lista li small{display:block;margin-top:3px;color:#aaa;font-size:.69rem;line-height:1.45}
+.diag-lista li[data-estado="ok"]{border-left:3px solid #25d366}
+.diag-lista li[data-estado="error"]{border-left:3px solid #e05252}
+.diag-lista li[data-estado="aviso"]{border-left:3px solid var(--oro)}
+@media(max-width:520px){.diag-form{display:grid;grid-template-columns:1fr}.diag-form input{width:100%}.diag-acciones{display:grid;grid-template-columns:1fr}.diag-acciones button{width:100%}}
 @media(min-width:861px){footer{padding-bottom:34px}}
 
 [hidden]{display:none !important}
@@ -1040,6 +1062,26 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       </div>
       <p id="linkRef" class="link-ref"></p>
     </div>
+    <details class="diagnostico-puerta" id="diagnosticoPuerta">
+      <summary>🛠️ Comprobación técnica de la página</summary>
+      <div class="diag-contenido">
+        <form class="diag-form" id="formCodigoDiagnostico" onsubmit="return activarDiagnostico(event)">
+          <label for="codigoDiagnostico">Código de prueba</label>
+          <input id="codigoDiagnostico" type="password" maxlength="32" autocomplete="off" placeholder="Escribe el código">
+          <button class="btn-mini" type="submit">Activar comprobación</button>
+        </form>
+        <div class="diag-panel" id="panelDiagnostico" hidden>
+          <p>Revisión local de estructura, catálogo, enlaces y errores detectados desde que abriste la página. No envía información.</p>
+          <div class="diag-acciones">
+            <button type="button" onclick="ejecutarDiagnostico()">Comprobar página</button>
+            <button type="button" id="btnDiagnosticoFotos" onclick="verificarImagenesCatalogo()">Comprobar imágenes del catálogo</button>
+            <button type="button" onclick="cerrarDiagnostico()">Cerrar herramientas</button>
+          </div>
+          <div class="diag-reporte" id="reporteDiagnostico" role="status" aria-live="polite"></div>
+          <div class="diag-reporte" id="reporteImagenesDiagnostico" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </details>
     <p>Envío Guayaquil $5.00 (solo centros comerciales) · Provincias (Servientrega) $7.00 · Gratis desde $50</p>
     <p><a href="#legal" data-seccion="legal">Envíos, cambios y privacidad</a></p>
     <p class="legal">© <span id="anio">2026</span> JESÚS PARFUM. Fragancias inspiradas, no productos originales de las marcas mencionadas. Los nombres comerciales citados son propiedad de sus respectivos titulares y se usan solo como referencia olfativa.</p>
@@ -1068,6 +1110,33 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
   <div class="panel-pie" id="pieCarrito"></div>
 </aside>
 
+<script>
+window.__jpDiagnostico = window.__jpDiagnostico || {errores:[]};
+(function(){
+  const estado=window.__jpDiagnostico;
+  function guardar(tipo,detalle){
+    if(estado.errores.length>=40) return;
+    estado.errores.push({tipo:String(tipo).slice(0,40),detalle:String(detalle).slice(0,220)});
+  }
+  window.addEventListener("error",e=>{
+    const objetivo=e.target;
+    const recurso=objetivo&&objetivo!==window&&(objetivo.currentSrc||objetivo.src||objetivo.href);
+    if(recurso){
+      let ruta=String(recurso).split("?")[0];
+      try{ruta=new URL(ruta,location.href).pathname;}catch(e){}
+      guardar("Recurso",ruta);
+      return;
+    }
+    const archivo=e.filename?String(e.filename).split("/").pop():"";
+    guardar("JavaScript",(e.message||"Error de ejecución")+(archivo?" · "+archivo+(e.lineno?":"+e.lineno:""):""));
+  },true);
+  window.addEventListener("unhandledrejection",e=>{
+    let detalle="Promesa rechazada";
+    try{detalle=e.reason&&e.reason.message?e.reason.message:String(e.reason||detalle);}catch(err){}
+    guardar("Promesa",detalle);
+  });
+})();
+</script>
 <script>
 /* =====================================================================
    CONFIGURACIÓN RÁPIDA — cambia solo estas líneas
@@ -2302,6 +2371,130 @@ function toast(msg){
   t.classList.add("visible");
   clearTimeout(t._timer);
   t._timer = setTimeout(() => t.classList.remove("visible"), 2400);
+}
+
+function activarDiagnostico(evento){
+  evento.preventDefault();
+  const campo=document.getElementById("codigoDiagnostico");
+  const clave=norm(campo&&campo.value).replace(/[^a-z0-9]/g,"");
+  if(clave!=="jesustest"){
+    toast("Código de prueba incorrecto.");
+    if(campo){campo.value="";campo.focus();}
+    return false;
+  }
+  document.getElementById("formCodigoDiagnostico").hidden=true;
+  document.getElementById("panelDiagnostico").hidden=false;
+  if(campo) campo.value="";
+  ejecutarDiagnostico();
+  return false;
+}
+function mostrarReporteDiagnostico(id,pruebas){
+  const salida=document.getElementById(id);
+  if(!salida) return;
+  const errores=pruebas.filter(p=>p.estado==="error").length;
+  const avisos=pruebas.filter(p=>p.estado==="aviso").length;
+  const resumen=errores?`⚠️ Se encontraron ${errores} problema(s). Revisa los detalles.`:avisos?`✅ Sin errores críticos; hay ${avisos} aviso(s) para revisar.`:"✅ No se detectaron errores en estas comprobaciones.";
+  salida.innerHTML=`<div class="diag-resumen">${esc(resumen)}</div><ul class="diag-lista">${pruebas.map(p=>`<li data-estado="${p.estado}"><b>${p.estado==="error"?"❌":p.estado==="aviso"?"⚠️":"✅"} ${esc(p.titulo)}</b><small>${esc(p.detalle)}</small></li>`).join("")}</ul>`;
+}
+async function ejecutarDiagnostico(){
+  const pruebas=[];
+  const agregar=(estado,titulo,detalle)=>pruebas.push({estado,titulo,detalle});
+  const requeridos=["productos","buscador","modalCuerpo","overlayProducto","panelCarrito","itemsCarrito","pieCarrito","recoPanelTest","recoPanelChat","recoResultadoTest","recoChatMensajes","videoPropio","waHeader","waFooter"];
+  const faltan=requeridos.filter(id=>!document.getElementById(id));
+  agregar(faltan.length?"error":"ok","Estructura principal",faltan.length?`Faltan elementos: ${faltan.join(", ")}`:`Están presentes los ${requeridos.length} elementos principales.`);
+
+  const huecos=[],incompletos=[],ids=new Set(),idsRepetidos=[];
+  for(let i=0;i<CATALOGO.length;i++){
+    if(!Object.prototype.hasOwnProperty.call(CATALOGO,i)){huecos.push(i);continue;}
+    const p=CATALOGO[i];
+    if(!p||!p.n||!p.img||!TAG[p.g]||!Number.isFinite(p.id)) incompletos.push(p&&p.n?p.n:`índice ${i}`);
+    if(p&&ids.has(p.id)) idsRepetidos.push(String(p.id));
+    if(p) ids.add(p.id);
+  }
+  const problemasCatalogo=huecos.length+incompletos.length+idsRepetidos.length;
+  agregar(problemasCatalogo?"error":"ok","Catálogo de perfumes",problemasCatalogo?`${CATALOGO.length} posiciones; ${huecos.length} huecos, ${incompletos.length} fichas incompletas y ${idsRepetidos.length} ID repetido(s).`:`${CATALOGO.length} fichas completas, sin huecos y con IDs únicos.`);
+
+  const tamanos=["30","50","100"],preciosOk=tamanos.every(t=>Number.isFinite(CONFIG.precios[t])&&CONFIG.precios[t]>0);
+  agregar(preciosOk?"ok":"error","Precios y tamaños",preciosOk?"Los precios de 30, 50 y 100 ml están configurados.":"Falta un precio válido de 30, 50 o 100 ml.");
+
+  const funciones=["abrirProducto","renderCarrito","enviarWhatsApp","prepararPedidoTikTok","resolverTestPerfume","responderChatRecomendador"];
+  const faltanFunciones=funciones.filter(n=>typeof window[n]!=="function");
+  agregar(faltanFunciones.length?"error":"ok","Funciones de la tienda",faltanFunciones.length?`No se encontraron: ${faltanFunciones.join(", ")}`:"Compra, catálogo y recomendador están disponibles.");
+
+  const anclas=Array.from(document.querySelectorAll('a[href^="#"]')).map(a=>a.getAttribute("href")).filter(h=>h&&h.length>1);
+  const anclasRotas=Array.from(new Set(anclas.filter(h=>!document.getElementById(h.slice(1)))));
+  agregar(anclasRotas.length?"error":"ok","Enlaces internos",anclasRotas.length?`Destinos inexistentes: ${anclasRotas.join(", ")}`:`${anclas.length} enlaces internos apuntan a secciones existentes.`);
+
+  const perfilTikTok=Array.from(document.querySelectorAll('a[href*="tiktok.com"]'));
+  const enlacesTikTokOk=perfilTikTok.length>0&&perfilTikTok.every(a=>a.href.split("?")[0]==="https://www.tiktok.com/@jesusparfumec");
+  agregar(enlacesTikTokOk?"ok":"error","Enlace de TikTok",enlacesTikTokOk?"Los enlaces van al perfil oficial limpio.":"Hay un enlace TikTok distinto del perfil oficial o no se encontró ninguno.");
+
+  const visibles=Array.from(document.images).filter(i=>i.complete);
+  const rotasVisibles=visibles.filter(i=>i.naturalWidth===0);
+  agregar(rotasVisibles.length?"error":"ok","Imágenes ya cargadas",rotasVisibles.length?`${rotasVisibles.length} de ${visibles.length} imágenes cargadas muestran error. Revisa también la prueba de catálogo completo.`:`${visibles.length} imágenes ya cargadas no muestran errores.`);
+
+  const erroresRuntime=(window.__jpDiagnostico&&window.__jpDiagnostico.errores)||[];
+  if(erroresRuntime.length){
+    agregar("error","Errores detectados desde que abriste la página",`${erroresRuntime.length} evento(s): ${erroresRuntime.slice(-5).map(e=>`${e.tipo}: ${e.detalle}`).join(" | ")}`);
+  }else agregar("ok","Errores de JavaScript y recursos","No se registraron errores o recursos fallidos desde que abriste la página.");
+
+  const desborde=document.documentElement.scrollWidth>window.innerWidth+2;
+  agregar(desborde?"aviso":"ok","Ancho de la página",desborde?`La página mide ${document.documentElement.scrollWidth}px y la pantalla ${window.innerWidth}px; puede haber desborde horizontal.`:"No se detecta desborde horizontal.");
+
+  try{
+    if(!("serviceWorker" in navigator)) agregar("aviso","Modo sin conexión","Este navegador no ofrece service worker.");
+    else{
+      const reg=await navigator.serviceWorker.getRegistration();
+      agregar(reg?"ok":"aviso","Modo sin conexión",reg?"El service worker está registrado.":"No se encontró un service worker registrado en este momento.");
+    }
+  }catch(e){agregar("aviso","Modo sin conexión","No se pudo consultar el registro del service worker.");}
+  mostrarReporteDiagnostico("reporteDiagnostico",pruebas);
+}
+async function verificarImagenesCatalogo(){
+  const boton=document.getElementById("btnDiagnosticoFotos"),salida=document.getElementById("reporteImagenesDiagnostico");
+  if(!salida) return;
+  if(typeof fetch!=="function"){
+    mostrarReporteDiagnostico("reporteImagenesDiagnostico",[{estado:"error",titulo:"Prueba de imágenes",detalle:"Este navegador no permite comprobar los archivos."}]);
+    return;
+  }
+  const rutas=Array.from(new Set(CATALOGO.map(p=>p&&p.img).filter(Boolean)));
+  const fallidas=[];let terminadas=0,siguiente=0;
+  if(boton) boton.disabled=true;
+  salida.innerHTML=`<div class="diag-resumen">Comprobando ${rutas.length} imágenes en grupos pequeños…</div>`;
+  async function comprobar(ruta){
+    let controlador=null,temporizador=0;
+    try{
+      const opciones={method:"HEAD",cache:"no-store"};
+      if("AbortController" in window){controlador=new AbortController();opciones.signal=controlador.signal;temporizador=setTimeout(()=>controlador.abort(),6000);}
+      const respuesta=await fetch(ruta,opciones);
+      if(!respuesta.ok) return {ruta,estado:`HTTP ${respuesta.status}`};
+      return null;
+    }catch(e){return {ruta,estado:e&&e.name==="AbortError"?"tiempo agotado":"sin respuesta de red"};}
+    finally{if(temporizador) clearTimeout(temporizador);}
+  }
+  async function trabajador(){
+    while(true){
+      const i=siguiente++;
+      if(i>=rutas.length) return;
+      const error=await comprobar(rutas[i]);
+      if(error) fallidas.push(error);
+      terminadas++;
+      if(terminadas%30===0||terminadas===rutas.length) salida.innerHTML=`<div class="diag-resumen">Comprobadas ${terminadas} de ${rutas.length} imágenes…</div>`;
+    }
+  }
+  await Promise.all(Array.from({length:Math.min(5,rutas.length)},()=>trabajador()));
+  const pruebas=fallidas.length
+    ?[{estado:"error",titulo:"Imágenes con problema",detalle:`${fallidas.length} de ${rutas.length} no respondieron correctamente: ${fallidas.slice(0,10).map(x=>`${x.ruta} (${x.estado})`).join("; ")}${fallidas.length>10?"; y otras más":""}`}]
+    :[{estado:"ok",titulo:"Imágenes del catálogo",detalle:`Las ${rutas.length} imágenes respondieron correctamente.`}];
+  mostrarReporteDiagnostico("reporteImagenesDiagnostico",pruebas);
+  if(boton) boton.disabled=false;
+}
+function cerrarDiagnostico(){
+  document.getElementById("panelDiagnostico").hidden=true;
+  document.getElementById("formCodigoDiagnostico").hidden=false;
+  document.getElementById("reporteDiagnostico").innerHTML="";
+  document.getElementById("reporteImagenesDiagnostico").innerHTML="";
+  document.getElementById("diagnosticoPuerta").open=false;
 }
 
 function irArriba(){ window.scrollTo({ top:0, behavior:"smooth" }); }
