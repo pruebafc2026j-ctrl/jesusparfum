@@ -333,7 +333,7 @@ p.conoce-ej{color:var(--oro-claro);font-size:.82rem;line-height:1.6}
 .frasco img.foto.ok{opacity:1;padding:4px}
 .frasco img{position:relative;z-index:2;height:172px;width:auto;max-width:88%;object-fit:contain;border-radius:8px}
 @media(max-width:520px){.frasco{min-height:160px}.frasco img{height:132px}.frasco img.foto{width:132px;height:132px}}
-.modal-frasco img.foto{position:absolute;inset:0;margin:auto;max-height:250px;width:auto;max-width:92%;object-fit:contain;z-index:3;opacity:0;border-radius:12px;background:#101010}
+.modal-frasco img.foto{position:absolute;inset:0;margin:auto;max-height:250px;width:auto;max-width:92%;object-fit:contain;z-index:3;opacity:0;border-radius:12px;background:#101010;pointer-events:none}
 .modal-frasco img.foto.ok{opacity:1;padding:6px}
 .modal-frasco img{position:relative;z-index:2;max-width:100%;max-height:250px;width:auto;object-fit:contain;border-radius:10px;filter:drop-shadow(0 14px 24px rgba(0,0,0,.6))}
 .item-frasco img{width:100%;height:100%;object-fit:contain;border-radius:6px}
@@ -368,7 +368,7 @@ p.conoce-ej{color:var(--oro-claro);font-size:.82rem;line-height:1.6}
 .modal-cuerpo{display:grid;grid-template-columns:250px 1fr;gap:0}
 @media(max-width:640px){.modal-cuerpo{grid-template-columns:1fr}}
 .modal-frasco{position:relative;z-index:0;isolation:isolate;background:linear-gradient(160deg,#1c1c1c,#101010);display:flex;align-items:center;justify-content:center;padding:32px 20px;border-right:1px solid #232323}
-.modal-info{padding:26px 24px 24px}
+.modal-info{position:relative;z-index:1;padding:26px 24px 24px}
 .modal-info .tag{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.7px;text-transform:uppercase;padding:4px 8px;border-radius:5px;margin-bottom:12px}
 .modal-info h2{font-family:var(--serif);font-size:1.45rem;font-weight:400;color:var(--oro);line-height:1.2;margin-bottom:8px}
 .familia{font-size:.72rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--tenue);margin-bottom:14px}
@@ -640,7 +640,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       <video id="videoPropio" src="video-jesusparfum.mp4" playsinline loop preload="metadata" aria-label="Video de Jesus Parfum"></video>
       <button type="button" class="sonido-btn off" id="sonidoBtn" aria-label="Reproducir con sonido">▶ 🔊 Con sonido</button>
     </div>
-    <p class="nota-tk">Sale con sonido al aparecer · un clic lo pausa · se detiene al bajar · <a class="tk-link" href="https://www.tiktok.com/@jesusparfumec/video/7710802012648099080" target="_blank" rel="noopener">▶ Ver en TikTok</a></p>
+    <p class="nota-tk">Sale con sonido al aparecer · un clic lo pausa · se detiene al bajar · <a class="tk-link" href="https://www.tiktok.com/@jesusparfumec" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">▶ Ver perfil en TikTok</a></p>
   </section>
 
   <!-- CONOCE JESÚS PARFUM -->
@@ -1209,7 +1209,7 @@ const perfumes = [
   {num:"129", n:"LE MALE LE PARFUM", g:"m", insp:"Insp. Le Male Parfum - JPG", fam:"Oriental Amaderada", notas:"Cardamomo, lavanda, iris, maderas.", img:"imagenes/perfumes/129.jpg"},
   {num:"130", n:"MANCERA INSTANT CRUSH", g:"u", insp:"Insp. Instant Crush - Mancera", fam:"Oriental Floral", notas:"Azafrán, jengibre, rosa, jazmín, vainilla.", img:"imagenes/perfumes/130.jpg"},
   {num:"131", n:"CODE ABSOLU", g:"m", insp:"Insp. Code Absolu - Armani", fam:"Oriental Amaderada", notas:"Vainilla, tonka, ron, manzana, mirra.", img:"imagenes/perfumes/131.jpg"},
-  {num:"131b", n:"STRONGER WY ABSOLUTELY", g:"m", insp:"Insp. S. W. Y. Absolutely - Armani", fam:"Oriental Amaderada", notas:"Ron, bergamota, castaña glacé, cedro.", img:"imagenes/perfumes/131b.jpg"},,
+  {num:"131b", n:"STRONGER WY ABSOLUTELY", g:"m", insp:"Insp. S. W. Y. Absolutely - Armani", fam:"Oriental Amaderada", notas:"Ron, bergamota, castaña glacé, cedro.", img:"imagenes/perfumes/131b.jpg"},
   {num:"132", n:"VIP 2012 ROSÉ EXTRA", g:"f", insp:"Insp. 212 VIP Rosé Extra", fam:"Floral Frutal", notas:"Licor de cereza, lychee, almendra amarga.", img:"imagenes/perfumes/132.jpg"},
   {num:"133", n:"COCONUT MILK VS", g:"f", insp:"Insp. Coconut Milk - Victoria's", fam:"Floral Gourmand", notas:"Leche de coco cremosa, agua de rosas.", img:"imagenes/perfumes/133.jpg"},
   {num:"134", n:"COCONUT PASSION VS", g:"f", insp:"Insp. Coconut Passion - VS", fam:"Oriental Vainilla", notas:"Coco, vainilla, manzanilla, aloe vera.", img:"imagenes/perfumes/134.jpg"},
@@ -1359,7 +1359,8 @@ function frascoSVG(p, i, alto){
    RENDER CATÁLOGO
    ===================================================================== */
 /* se respetan los repetidos tal como vienen en la lista original */
-const CATALOGO = perfumes.map((p, i) => Object.assign({id: i}, p));
+/* Conserva el ID 125, que ya pudo quedar guardado en "me gusta" antes de corregir el hueco del array. */
+const CATALOGO = perfumes.map((p, i) => Object.assign({id: i < 125 ? i : i + 1}, p));
 const numCatEl=()=>{const el=document.getElementById("numCatalogo"); if(el) el.textContent=CATALOGO.length.toLocaleString("es-EC");};
 
 
@@ -1615,11 +1616,14 @@ function cantidad(d){
   el.textContent = v;
 }
 function agregarDesdeModal(){
-  if(productoActual === null) return;
   const p = CATALOGO.find(x => x.id === productoActual);
-  const t = document.querySelector('input[name="tam"]:checked').value;
-  const q = parseInt(document.getElementById("cantValor").textContent, 10) || 1;
-  agregarAlPedido(p.n, t, q);
+  const cuerpo = document.getElementById("modalCuerpo");
+  const tamano = cuerpo && cuerpo.querySelector('input[name="tam"]:checked');
+  const cantidadEl = cuerpo && cuerpo.querySelector("#cantValor");
+  if(!p){ toast("No encontramos esta fragancia. Cierra el detalle y vuelve a abrirla."); return; }
+  if(!tamano || !CONFIG.precios[tamano.value]){ toast("Elige un tamaño para continuar."); return; }
+  const q = Math.max(1, Math.min(20, parseInt(cantidadEl && cantidadEl.textContent, 10) || 1));
+  agregarAlPedido(p.n, tamano.value, q);
   cerrarProducto();
   abrirCarrito();
 }
