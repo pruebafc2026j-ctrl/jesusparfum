@@ -323,13 +323,13 @@ p.conoce-ej{color:var(--oro-claro);font-size:.82rem;line-height:1.6}
 #cargarMas{min-width:240px}
 .frasco{
   position:relative;display:flex;align-items:center;justify-content:center;
-  padding:18px 0 12px;background:linear-gradient(180deg,#1a1a1a,#121212);border-bottom:1px solid #232323;
+  min-height:196px;padding:18px 0 12px;background:linear-gradient(180deg,#1a1a1a,#121212);border-bottom:1px solid #232323;
 }
 .frasco svg{display:block}
-.frasco img.foto{position:absolute;inset:0;margin:auto;height:174px;width:auto;max-width:92%;object-fit:contain;z-index:3;opacity:0;background:#141414;border-radius:10px}
+.frasco img.foto{position:absolute;inset:0;margin:auto;width:174px;height:174px;max-width:92%;object-fit:contain;z-index:3;opacity:0;background:#141414;border-radius:10px}
 .frasco img.foto.ok{opacity:1;padding:4px}
 .frasco img{position:relative;z-index:2;height:172px;width:auto;max-width:88%;object-fit:contain;border-radius:8px}
-@media(max-width:520px){.frasco img{height:132px}}
+@media(max-width:520px){.frasco{min-height:160px}.frasco img{height:132px}.frasco img.foto{width:132px;height:132px}}
 .modal-frasco img.foto{position:absolute;inset:0;margin:auto;max-height:250px;width:auto;max-width:92%;object-fit:contain;z-index:3;opacity:0;border-radius:12px;background:#101010}
 .modal-frasco img.foto.ok{opacity:1;padding:6px}
 .modal-frasco img{position:relative;z-index:2;max-width:100%;max-height:250px;width:auto;object-fit:contain;border-radius:10px;filter:drop-shadow(0 14px 24px rgba(0,0,0,.6))}
