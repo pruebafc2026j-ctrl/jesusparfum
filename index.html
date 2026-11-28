@@ -6,7 +6,7 @@
 <title>JESÚS PARFUM | Fragancias premium en Guayaquil · Envíos a todo Ecuador</title>
 
 <!-- ==================== SEO / REDES ==================== -->
-<meta name="description" content="Catálogo actualizado: 182 fragancias para mujer, hombre y unisex. Desde $12.50 (30 ml). Envíos a todo Ecuador desde Guayaquil. Pide por WhatsApp.">
+<meta name="description" content="Catálogo actualizado: 182 fragancias para mujer, hombre y unisex. Desde $12.50 (30 ml). Envíos a todo Ecuador desde Guayaquil. Pide por WhatsApp o TikTok.">
 <meta name="theme-color" content="#0d0d0d">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://pruebafc2026j-ctrl.github.io/jesusparfum/">
@@ -15,7 +15,7 @@
 <meta name="geo.placename" content="Guayaquil">
 <meta name="geo.position" content="-2.170998;-79.922359">
 <meta name="ICBM" content="-2.170998, -79.922359">
-<meta name="keywords" content="perfumes Guayaquil, fragancias inspiradas Ecuador, perfumes árabes Guayaquil, perfumes por WhatsApp, JESÚS PARFUM">
+<meta name="keywords" content="perfumes Guayaquil, fragancias inspiradas Ecuador, perfumes árabes Guayaquil, pedidos por WhatsApp o TikTok, JESÚS PARFUM">
 <meta name="author" content="JESÚS PARFUM">
 
 <!-- Open Graph: así se ve el link cuando lo compartes por WhatsApp / Facebook -->
@@ -23,7 +23,7 @@
 <meta property="og:site_name" content="JESÚS PARFUM">
 <meta property="og:locale" content="es_EC">
 <meta property="og:title" content="JESÚS PARFUM · Fragancias premium desde $12.50">
-<meta property="og:description" content="182 fragancias inspiradas en las más icónicas. Envíos a todo Ecuador. Pide por WhatsApp.">
+<meta property="og:description" content="182 fragancias inspiradas en las más icónicas. Envíos a todo Ecuador. Pide por WhatsApp o TikTok.">
 <meta property="og:url" content="https://pruebafc2026j-ctrl.github.io/jesusparfum/">
 <meta property="og:image" content="https://pruebafc2026j-ctrl.github.io/jesusparfum/og-share-v2.jpg">
 <meta property="og:image:secure_url" content="https://pruebafc2026j-ctrl.github.io/jesusparfum/og-share-v2.jpg">
@@ -61,7 +61,7 @@
     { "@type":"Question", "name":"¿Cómo funciona el descuento por combos?",
       "acceptedAnswer": { "@type":"Answer", "text":"Se agrupa por tamaño: 2 o 3 frascos del mismo tamaño tienen 15% de descuento y 4 o más tienen 20%. Puedes combinar fragancias distintas." } },
     { "@type":"Question", "name":"¿Cómo pago el pedido?",
-      "acceptedAnswer": { "@type":"Answer", "text":"El pago se coordina por WhatsApp al confirmar el pedido, por transferencia o el método acordado. No se piden datos de tarjeta dentro de la página." } },
+      "acceptedAnswer": { "@type":"Answer", "text":"El pago se coordina al confirmar el pedido por WhatsApp o TikTok, por transferencia o el método acordado. No se piden datos de tarjeta dentro de la página." } },
     { "@type":"Question", "name":"¿Dónde entregan?",
       "acceptedAnswer": { "@type":"Answer", "text":"Desde Guayaquil, Ecuador, con entregas en centros comerciales de la ciudad y envíos a todas las provincias del país." } }
   ]
@@ -412,7 +412,7 @@ p.conoce-ej{color:var(--oro-claro);font-size:.82rem;line-height:1.6}
 .panel-cab{display:flex;align-items:center;justify-content:space-between;padding:18px;border-bottom:1px solid var(--linea)}
 .panel-cab h2{font-family:var(--serif);color:var(--oro);font-weight:400;font-size:1.15rem}
 .panel-cuerpo{padding:16px 18px;overflow:auto;flex:1}
-.panel-pie{padding:16px 18px;border-top:1px solid var(--linea);background:#0c0c0c}
+.panel-pie{padding:16px 18px;border-top:1px solid var(--linea);background:#0c0c0c;max-height:60vh;overflow-y:auto;overscroll-behavior:contain}
 .item{display:flex;gap:11px;padding:11px 0;border-bottom:1px dashed #262626}
 .item-frasco{width:44px;height:56px;background:#191919;border:1px solid #282828;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none}
 .item-info{flex:1;min-width:0}
@@ -438,6 +438,18 @@ select#ciudad:focus{border-color:var(--oro);outline:none}
 .btn-confirmar{width:100%;background:var(--verde);color:#04331a;border:0;padding:15px;border-radius:12px;font-weight:900;font-size:.92rem;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn-confirmar:hover{filter:brightness(1.07)}
 .btn-confirmar:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.checkout-opciones{display:grid;gap:9px;margin-top:12px}
+.btn-confirmar.tiktok{background:#171717;color:#fff;border:1px solid #484848;text-decoration:none}
+.btn-confirmar.tiktok:hover{border-color:var(--oro);filter:none}
+.nota-tiktok-pedido{margin:8px 0 0;text-align:center;line-height:1.45}
+.estado-tiktok{font-size:.75rem;color:#c9a227;text-align:center;margin:8px 0 0;line-height:1.45}
+.estado-tiktok:empty{display:none}
+.tiktok-manual{margin-top:10px;padding:11px;background:#171717;border:1px solid #353535;border-radius:10px}
+.tiktok-manual p{font-size:.74rem;line-height:1.45;color:#d7d2c9;margin:0 0 8px}
+.tiktok-manual textarea{display:block;width:100%;min-height:150px;resize:vertical;padding:9px;border-radius:8px;border:1px solid #3b3b3b;background:#0d0d0d;color:#f3efe6;font:inherit;font-size:.73rem;line-height:1.45}
+.tiktok-manual .acciones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.tiktok-manual button,.tiktok-manual a{min-height:40px;display:flex;align-items:center;justify-content:center;padding:8px;border:1px solid #414141;border-radius:8px;background:#222;color:#fff;font:inherit;font-size:.73rem;font-weight:800;text-decoration:none}
+.tiktok-manual a{color:#e8ca62}
 .vacio{text-align:center;color:#6f6b64;padding:44px 10px;font-size:.86rem}
 .vacio span{display:block;font-size:2rem;margin-bottom:10px;opacity:.5}
 
@@ -653,7 +665,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       <div class="paso">
         <b>1</b>
         <h3>¿Qué es Jesus Parfum?</h3>
-        <p class="conoce-p">Jesus Parfum es una tienda de perfumes de Guayaquil, Ecuador, vende fragancias inspiradas de alta concentración, "inspirada" significa que huele parecido a un perfume famoso, no son los frascos originales de las marcas de lujo, por eso cuestan menos pero duran mucho en la piel y todos los pedidos se hacen por WhatsApp.</p>
+        <p class="conoce-p">Jesus Parfum es una tienda de perfumes de Guayaquil, Ecuador, vende fragancias inspiradas de alta concentración, "inspirada" significa que huele parecido a un perfume famoso, no son los frascos originales de las marcas de lujo, por eso cuestan menos pero duran mucho en la piel y puedes hacer tu pedido por WhatsApp o TikTok.</p>
         <p class="conoce-ej">Ejemplo: si te gusta un perfume famoso, compras su versión inspirada en Jesus Parfum por mucho menos dinero.</p>
       </div>
       <div class="paso">
@@ -671,8 +683,8 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       <div class="paso">
         <b>3</b>
         <h3>¿Por qué es confiable comprar ahí?</h3>
-        <p class="conoce-p">Jesus Parfum dice la verdad y aclara que son fragancias inspiradas, no inventa reseñas ni comentarios falsos, no pide datos de tarjeta en la página, el pedido se cierra por WhatsApp hablando con una persona real, si el producto llega dañado o equivocado lo cambia el mismo día, hace envíos a todo el Ecuador con Servientrega y en Guayaquil entrega en centros comerciales.</p>
-        <p class="conoce-ej">Ejemplo: eliges tu fragancia, la agregas al pedido y lo envías por WhatsApp, ahí te confirman el envío y el total.</p>
+        <p class="conoce-p">Jesus Parfum dice la verdad y aclara que son fragancias inspiradas, no inventa reseñas ni comentarios falsos, no pide datos de tarjeta en la página y confirma los pedidos por WhatsApp o TikTok con una persona real. Si el producto llega dañado o equivocado, lo cambia el mismo día; hace envíos a todo Ecuador con Servientrega y en Guayaquil entrega en centros comerciales.</p>
+        <p class="conoce-ej">Ejemplo: eliges tu fragancia, la agregas al pedido y envías el resumen por WhatsApp o TikTok; por ese canal te confirman el envío y el total.</p>
       </div>
     </div>
   </section>
@@ -682,7 +694,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       <div><span class="ico">🚚</span><h3>Envíos nacionales</h3><p>Guayaquil $5.00 (centros comerciales) · Provincias $7.00</p></div>
       <div><span class="ico">🎁</span><h3>Combos</h3><p>15% en 2–3 · 20% en 4+ del mismo tamaño</p></div>
       <div><span class="ico">💎</span><h3>Calidad premium</h3><p>Inspiradas en las fragancias más vendidas</p></div>
-      <div><span class="ico">💬</span><h3>Pedido directo</h3><p>Confirmas por WhatsApp sin registros</p></div>
+      <div><span class="ico">💬</span><h3>Pedido directo</h3><p>Confirmas por WhatsApp o TikTok sin registros</p></div>
     </section>
   </div>
 
@@ -696,7 +708,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       </div>
       <p style="color:#d7d2c9;font-size:.88rem;max-width:640px;line-height:1.6">
         En <b>JESÚS PARFUM</b> no vendemos fotos bonitas: vendemos estela. Fragancias inspiradas de alta concentración,
-        probadas por cientos de clientes en Guayaquil y todo Ecuador. Eliges por WhatsApp, te asesoramos y llega a tu puerta.
+        probadas por cientos de clientes en Guayaquil y todo Ecuador. Pides por WhatsApp o TikTok, te asesoramos y llega a tu puerta.
       </p>
       <div class="promo-grid">
         <div class="promo-item"><b>🚚 Envío gratis desde $50</b><span>Guayaquil $5.00 solo en centros comerciales · Provincias $7.00 con Servientrega.</span></div>
@@ -723,8 +735,8 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
     </div>
     <div class="pasos">
       <div class="paso"><b>1</b><h3>Arma tu pedido</h3><p>Busca tu fragancia, elige el tamaño (30, 50 o 100 ml) y agrégalo. Tu pedido se guarda solo, aunque cierres la página.</p></div>
-      <div class="paso"><b>2</b><h3>Confirma por WhatsApp</h3><p>El botón te abre WhatsApp con el resumen escrito: productos, descuento, envío y total.</p></div>
-      <div class="paso"><b>3</b><h3>Envía tus datos</h3><p>Responde ese mensaje con nombre, dirección, ciudad y teléfono. Coordinamos el pago y la entrega.</p></div>
+      <div class="paso"><b>2</b><h3>Elige cómo confirmar</h3><p>Elige WhatsApp para abrir el resumen listo o TikTok para copiarlo y pegarlo en el chat. Incluye productos, descuentos, envío y total.</p></div>
+      <div class="paso"><b>3</b><h3>Envía tus datos</h3><p>Completa el mensaje con nombre, dirección, ciudad y teléfono. Coordinamos el pago y la entrega por el canal que elegiste.</p></div>
     </div>
   </section>
 
@@ -833,7 +845,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
   <section class="bloque contenedor" id="faq">
     <div class="titulo-sec">
       <h2>Preguntas frecuentes</h2>
-      <p>Si tu duda no está aquí, escríbenos por WhatsApp y te respondemos al momento.</p>
+      <p>Si tu duda no está aquí, escríbenos por WhatsApp o TikTok y te respondemos al momento.</p>
     </div>
     <div class="faq">
       <details open>
@@ -846,11 +858,11 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       </details>
       <details>
         <summary>¿Cuánto cuesta el envío y cuánto demora?</summary>
-        <p>Guayaquil: <b>$5.00</b>, con entrega <b>únicamente en centros comerciales</b> de la ciudad. Otras provincias por Servientrega: <b>$7.00</b>. El envío es <b>gratis</b> en pedidos desde $50 (después del descuento). Los tiempos de entrega se confirman por WhatsApp según tu ciudad.</p>
+        <p>Guayaquil: <b>$5.00</b>, con entrega <b>únicamente en centros comerciales</b> de la ciudad. Otras provincias por Servientrega: <b>$7.00</b>. El envío es <b>gratis</b> en pedidos desde $50 (después del descuento). Los tiempos de entrega se confirman por WhatsApp o TikTok según tu ciudad.</p>
       </details>
       <details>
         <summary>¿Cómo pago?</summary>
-        <p>Coordinamos el pago por WhatsApp al confirmar el pedido (transferencia o el método acordado). No te pedimos datos de tarjeta dentro de esta página.</p>
+        <p>Coordinamos el pago por WhatsApp o TikTok al confirmar el pedido (transferencia o el método acordado). No te pedimos datos de tarjeta dentro de esta página.</p>
       </details>
       <details>
         <summary>¿Cómo funciona el descuento por combos?</summary>
@@ -862,7 +874,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       </details>
       <details>
         <summary>¿Hacen pedidos para regalo?</summary>
-        <p>Sí. Avísanos en el mensaje de WhatsApp que es para regalo y coordinamos la presentación.</p>
+        <p>Sí. Avísanos en el mensaje de WhatsApp o TikTok que es para regalo y coordinamos la presentación.</p>
       </details>
     </div>
   </section>
@@ -874,14 +886,14 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
     <div class="guia">
       <h3>1. Envíos y entregas</h3>
       <p><b>Guayaquil:</b> $5.00, con entrega <b>únicamente en centros comerciales</b> de la ciudad (coordinamos día, hora y punto por WhatsApp).
-      <b>Provincias:</b> $7.00 por Servientrega. <b>Gratis</b> en pedidos desde $50 después del descuento. El tiempo exacto se confirma por WhatsApp según tu ciudad.</p>
+      <b>Provincias:</b> $7.00 por Servientrega. <b>Gratis</b> en pedidos desde $50 después del descuento. El tiempo exacto se confirma por WhatsApp o TikTok según tu ciudad.</p>
       <h3>2. Cambios y devoluciones</h3>
       <p>Revisa tu frasco al recibirlo. Si llega <b>dañado, derramado o no es el que pediste</b>, escríbenos por WhatsApp <b>el mismo día de la entrega</b> con una foto y lo cambiamos sin costo.
       Por tratarse de un producto de uso personal, no hacemos cambios por cambio de opinión una vez abierto el frasco; si tienes dudas de un aroma, pide el de <b>30 ml</b> o solicítanos asesoría antes de comprar.</p>
       <h3>3. Precios y pagos</h3>
-      <p>Todos los precios están en <b>dólares (USD)</b> e incluyen impuestos. El pago se coordina por WhatsApp al confirmar el pedido (transferencia o el método acordado). <b>No pedimos datos de tarjeta</b> dentro de la página. Los combos (15% en 2–3 frascos y 20% en 4 o más del mismo tamaño) se aplican automático en el pedido.</p>
+      <p>Todos los precios están en <b>dólares (USD)</b> e incluyen impuestos. El pago se coordina por WhatsApp o TikTok al confirmar el pedido (transferencia o el método acordado). <b>No pedimos datos de tarjeta</b> dentro de la página. Los combos (15% en 2–3 frascos y 20% en 4 o más del mismo tamaño) se aplican automático en el pedido.</p>
       <h3>4. Datos personales (privacidad)</h3>
-      <p>Los datos que nos envías por WhatsApp (nombre, dirección, ciudad y teléfono) se usan <b>solo para entregar tu pedido</b> y no se comparten con terceros, salvo la empresa de courier para el envío.
+      <p>Los datos que nos envías por WhatsApp o TikTok (nombre, dirección, ciudad y teléfono) se usan <b>solo para entregar tu pedido</b> y no se comparten con terceros, salvo la empresa de courier para el envío.
       Esta página <b>no crea cuentas ni pide contraseñas</b>. Tus "me gusta", reseñas y el carrito se guardan <b>en tu propio navegador</b> y puedes borrarlos limpiando los datos del sitio. Los contadores de "me gusta" son públicos y anónimos: no guardan tu nombre ni tu número.</p>
       <h3>5. Sobre las fragancias</h3>
       <p>JESÚS PARFUM comercializa <b>fragancias inspiradas</b> de alta concentración, <b>no productos originales</b> de las casas de moda. Los nombres y marcas citados pertenecen a sus titulares y se usan únicamente como referencia olfativa.</p>
@@ -1571,7 +1583,7 @@ function abrirProducto(id){
          <div><h4>Fondo</h4><p>${esc(f.fon || "Ámbar, maderas, almizcle")}</p></div>
        </div>`
     : `<div class="piramide">
-         <div><h4>Notas</h4><p>Esta ficha la enviamos completa por WhatsApp: escríbenos y te contamos salida, corazón y fondo, y a qué fragancia se parece.</p></div>
+         <div><h4>Notas</h4><p>Esta ficha la enviamos completa por WhatsApp o TikTok: escríbenos y te contamos salida, corazón y fondo, y a qué fragancia se parece.</p></div>
        </div>`;
 
   document.getElementById("modalCuerpo").innerHTML = `
@@ -1719,7 +1731,7 @@ function renderCarrito(){
 
   if(!pedido.length){
     cont.innerHTML = `<div class="vacio"><span>🛍️</span>Tu pedido está vacío.<br>Elige una fragancia del catálogo.</div>`;
-    pie.innerHTML = `<button class="btn-confirmar" disabled>✅ Confirmar por WhatsApp</button>`;
+    pie.innerHTML = `<button class="btn-confirmar" disabled>🛒 Agrega productos para continuar</button>`;
     renderTotalesVacios(pie);
     return;
   }
@@ -1776,8 +1788,20 @@ function renderCarrito(){
       <p><span>Envío ${c.ciudad === "guayaquil" ? "(Guayaquil · centros comerciales)" : "(Provincia)"}</span><span>${c.envio === 0 ? "GRATIS" : dinero(c.envio)}</span></p>
       <p class="tot"><span>TOTAL</span><span>${dinero(c.total)}</span></p>
     </div>
-    <button class="btn-confirmar" onclick="enviarWhatsApp()">✅ Confirmar por WhatsApp</button>
-    <span class="nota-corta" style="text-align:center;margin-top:9px;display:block">Te abrimos WhatsApp con el resumen escrito. Solo envía tus datos de envío.</span>
+    <div class="checkout-opciones" aria-label="Elige dónde enviar tu pedido">
+      <button class="btn-confirmar" onclick="enviarWhatsApp()">💬 Confirmar por WhatsApp</button>
+      <a class="btn-confirmar tiktok" href="https://www.tiktok.com/@jesusparfumec" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" onclick="return prepararPedidoTikTok()">🎵 Copiar pedido y abrir TikTok</a>
+    </div>
+    <span class="nota-corta nota-tiktok-pedido">WhatsApp abre el pedido listo para enviar. TikTok no precarga mensajes: copiamos el resumen y abrimos el perfil para que lo pegues en el chat.</span>
+    <p class="estado-tiktok" id="estadoTikTok" role="status" aria-live="polite"></p>
+    <div class="tiktok-manual" id="respaldoTikTok" hidden>
+      <p>No se pudo copiar automáticamente. Copia el texto de abajo y pégalo en el chat de TikTok.</p>
+      <textarea id="mensajeTikTok" readonly aria-label="Mensaje del pedido para TikTok"></textarea>
+      <div class="acciones">
+        <button type="button" onclick="copiarMensajeTikTok()">📋 Copiar mensaje</button>
+        <a href="https://www.tiktok.com/@jesusparfumec" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Abrir TikTok</a>
+      </div>
+    </div>
   `;
 }
 function renderTotalesVacios(pie){
@@ -1797,12 +1821,13 @@ function cerrarCarrito(){
 }
 
 /* =====================================================================
-   WHATSAPP
+   MENSAJE DE PEDIDO — se reutiliza en WhatsApp y TikTok
    ===================================================================== */
-function enviarWhatsApp(){
-  if(!pedido.length){ toast("Agrega al menos una fragancia 😉"); return; }
+function crearMensajePedido(canal){
   const c = calc();
-  let m = "🛍️ *PEDIDO JESÚS PARFUM*\n";
+  const esWhatsApp = canal === "whatsapp";
+  const resaltar = texto => esWhatsApp ? `*${texto}*` : texto;
+  let m = `🛍️ ${resaltar("PEDIDO JESÚS PARFUM")}\n`;
   const ref = referido();
   if(ref) m += `👥 Recomendado por: ${ref}${referidoTel() ? " · Tel: " + referidoTel() : ""}\n`;
   m += "\n";
@@ -1814,19 +1839,69 @@ function enviarWhatsApp(){
   c.detalles.forEach(d => { m += `Descuento ${d.pct}% (${d.c} frascos de ${d.tam} ml): −${dinero(d.d)}\n`; });
   if(c.descCodigo) m += `Código ${codigoAplicado} (−${CONFIG.descuentoCodigo}%): −${dinero(c.descCodigo)}\n`;
   m += `Envío (${c.ciudad === "guayaquil" ? "Guayaquil — centros comerciales" : "Servientrega — provincia"}): ${c.envio === 0 ? "GRATIS" : dinero(c.envio)}\n`;
-  m += `*TOTAL: ${dinero(c.total)}*\n\n`;
-  /* GENERA-2: incluye un código al azar en el mensaje */
+  m += `${resaltar(`TOTAL: ${dinero(c.total)}`)}\n\n`;
+  /* GENERA-2: incluye un código al azar en el mensaje enviado por cualquier canal. */
   if(genAlEnviar){
     const codAuto = generarCodigo();
-    m += `🎁 *Código de descuento por recomendación (−${CONFIG.descuentoCodigo}%):* ${codAuto}\n\n`;
+    m += `🎁 ${resaltar(`Código de descuento por recomendación (−${CONFIG.descuentoCodigo}%):`)} ${codAuto}\n\n`;
     genAlEnviar = false;
     try { localStorage.removeItem(LS_GEN_ENVIAR); } catch(e){}
   }
-  m += "⚠️ *IMPORTANTE:* responde este mensaje con tus datos:\n";
+  m += esWhatsApp
+    ? "⚠️ *IMPORTANTE:* responde este mensaje con tus datos:\n"
+    : "⚠️ Completa este mensaje con tus datos para coordinar el envío:\n";
   m += "1️⃣ Nombre completo:\n2️⃣ Dirección:\n3️⃣ Ciudad y provincia:\n4️⃣ Teléfono:\n\n";
   m += "❌ Sin estos datos no podemos procesar el envío.";
   if(c.descCodigo) marcarUsado(codigoAplicado);
-  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`, "_blank");
+  return m;
+}
+function enviarWhatsApp(){
+  if(!pedido.length){ toast("Agrega al menos una fragancia 😉"); return; }
+  const m = crearMensajePedido("whatsapp");
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`, "_blank", "noopener,noreferrer");
+}
+function prepararPedidoTikTok(){
+  if(!pedido.length){ toast("Agrega al menos una fragancia 😉"); return false; }
+  const mensaje = crearMensajePedido("tiktok");
+  const estado = document.getElementById("estadoTikTok");
+  const respaldo = document.getElementById("respaldoTikTok");
+  const campo = document.getElementById("mensajeTikTok");
+  if(campo) campo.value = mensaje;
+  if(estado) estado.textContent = "Copiando el resumen del pedido…";
+  if(respaldo) respaldo.hidden = true;
+  try{
+    if(!window.isSecureContext || !navigator.clipboard || typeof navigator.clipboard.writeText !== "function") throw new Error("Clipboard API no disponible");
+    Promise.resolve(navigator.clipboard.writeText(mensaje)).then(() => {
+      if(estado) estado.textContent = "✅ Resumen copiado. En TikTok abre el chat con @jesusparfumec y pégalo.";
+      toast("✅ Pedido copiado. Pégalo en el chat de TikTok.");
+    }).catch(() => {
+      if(estado) estado.textContent = "No se pudo copiar automáticamente. El mensaje quedó listo para copiar abajo.";
+      if(respaldo) respaldo.hidden = false;
+    });
+  }catch(e){
+    if(estado) estado.textContent = "No se pudo copiar automáticamente. El mensaje quedó listo para copiar abajo.";
+    if(respaldo) respaldo.hidden = false;
+  }
+  return true;
+}
+function copiarMensajeTikTok(){
+  const campo = document.getElementById("mensajeTikTok");
+  if(!campo || !campo.value){ toast("Primero prepara el pedido para TikTok."); return; }
+  if(window.isSecureContext && navigator.clipboard && typeof navigator.clipboard.writeText === "function"){
+    Promise.resolve(navigator.clipboard.writeText(campo.value)).then(() => {
+      toast("✅ Mensaje copiado. Ya puedes pegarlo en TikTok.");
+    }).catch(() => seleccionarMensajeTikTok(campo));
+    return;
+  }
+  seleccionarMensajeTikTok(campo);
+}
+function seleccionarMensajeTikTok(campo){
+  campo.focus();
+  campo.select();
+  try{
+    if(document.execCommand("copy")){ toast("✅ Mensaje copiado. Ya puedes pegarlo en TikTok."); return; }
+  }catch(e){}
+  toast("Mensaje seleccionado: mantén presionado y elige Copiar.");
 }
 
 /* ---------- MENÚ MÓVIL ---------- */
