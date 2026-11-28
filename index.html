@@ -1789,17 +1789,17 @@ function renderCarrito(){
       <p class="tot"><span>TOTAL</span><span>${dinero(c.total)}</span></p>
     </div>
     <div class="checkout-opciones" aria-label="Elige dónde enviar tu pedido">
-      <button class="btn-confirmar" onclick="enviarWhatsApp()">💬 Confirmar por WhatsApp</button>
-      <a class="btn-confirmar tiktok" href="https://www.tiktok.com/@jesusparfumec" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" onclick="return prepararPedidoTikTok()">🎵 Copiar pedido y abrir TikTok</a>
+      <button class="btn-confirmar" onclick="enviarWhatsApp()">💬 Elegir WhatsApp</button>
+      <button type="button" class="btn-confirmar tiktok" onclick="prepararPedidoTikTok()">🎵 Elegir TikTok</button>
     </div>
-    <span class="nota-corta nota-tiktok-pedido">WhatsApp abre el pedido listo para enviar. TikTok no precarga mensajes: copiamos el resumen y abrimos el perfil para que lo pegues en el chat.</span>
+    <span class="nota-corta nota-tiktok-pedido">Escoge el canal. En TikTok verás aquí el mismo resumen del pedido para copiarlo y pegarlo en el chat.</span>
     <p class="estado-tiktok" id="estadoTikTok" role="status" aria-live="polite"></p>
     <div class="tiktok-manual" id="respaldoTikTok" hidden>
-      <p>No se pudo copiar automáticamente. Copia el texto de abajo y pégalo en el chat de TikTok.</p>
+      <p>Este es el mismo resumen que va por WhatsApp. Lo copiamos; abre TikTok y pégalo en el chat con @jesusparfumec. TikTok no deja rellenar el chat automáticamente.</p>
       <textarea id="mensajeTikTok" readonly aria-label="Mensaje del pedido para TikTok"></textarea>
       <div class="acciones">
         <button type="button" onclick="copiarMensajeTikTok()">📋 Copiar mensaje</button>
-        <a href="https://www.tiktok.com/@jesusparfumec" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Abrir TikTok</a>
+        <a href="https://www.tiktok.com/@jesusparfumec" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Abrir TikTok para pegarlo</a>
       </div>
     </div>
   `;
@@ -1847,9 +1847,7 @@ function crearMensajePedido(canal){
     genAlEnviar = false;
     try { localStorage.removeItem(LS_GEN_ENVIAR); } catch(e){}
   }
-  m += esWhatsApp
-    ? "⚠️ *IMPORTANTE:* responde este mensaje con tus datos:\n"
-    : "⚠️ Completa este mensaje con tus datos para coordinar el envío:\n";
+  m += `⚠️ ${resaltar("IMPORTANTE:")} completa este mensaje con tus datos:\n`;
   m += "1️⃣ Nombre completo:\n2️⃣ Dirección:\n3️⃣ Ciudad y provincia:\n4️⃣ Teléfono:\n\n";
   m += "❌ Sin estos datos no podemos procesar el envío.";
   if(c.descCodigo) marcarUsado(codigoAplicado);
@@ -1857,32 +1855,35 @@ function crearMensajePedido(canal){
 }
 function enviarWhatsApp(){
   if(!pedido.length){ toast("Agrega al menos una fragancia 😉"); return; }
+  const panelMensaje = document.getElementById("respaldoTikTok");
+  const estado = document.getElementById("estadoTikTok");
+  if(panelMensaje) panelMensaje.hidden = true;
+  if(estado) estado.textContent = "";
   const m = crearMensajePedido("whatsapp");
   window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`, "_blank", "noopener,noreferrer");
 }
 function prepararPedidoTikTok(){
-  if(!pedido.length){ toast("Agrega al menos una fragancia 😉"); return false; }
+  if(!pedido.length){ toast("Agrega al menos una fragancia 😉"); return; }
   const mensaje = crearMensajePedido("tiktok");
   const estado = document.getElementById("estadoTikTok");
-  const respaldo = document.getElementById("respaldoTikTok");
+  const panelMensaje = document.getElementById("respaldoTikTok");
   const campo = document.getElementById("mensajeTikTok");
   if(campo) campo.value = mensaje;
-  if(estado) estado.textContent = "Copiando el resumen del pedido…";
-  if(respaldo) respaldo.hidden = true;
+  if(panelMensaje) panelMensaje.hidden = false;
+  if(estado) estado.textContent = "El resumen está listo en esta página.";
+  const pie = document.getElementById("pieCarrito");
+  if(pie) pie.scrollTop = pie.scrollHeight;
   try{
     if(!window.isSecureContext || !navigator.clipboard || typeof navigator.clipboard.writeText !== "function") throw new Error("Clipboard API no disponible");
     Promise.resolve(navigator.clipboard.writeText(mensaje)).then(() => {
-      if(estado) estado.textContent = "✅ Resumen copiado. En TikTok abre el chat con @jesusparfumec y pégalo.";
-      toast("✅ Pedido copiado. Pégalo en el chat de TikTok.");
+      if(estado) estado.textContent = "✅ Mensaje copiado. Abre TikTok y pégalo en el chat con @jesusparfumec.";
+      toast("✅ Pedido copiado. El mensaje también queda visible aquí.");
     }).catch(() => {
-      if(estado) estado.textContent = "No se pudo copiar automáticamente. El mensaje quedó listo para copiar abajo.";
-      if(respaldo) respaldo.hidden = false;
+      if(estado) estado.textContent = "No se copió automáticamente; el mensaje queda visible para copiarlo aquí.";
     });
   }catch(e){
-    if(estado) estado.textContent = "No se pudo copiar automáticamente. El mensaje quedó listo para copiar abajo.";
-    if(respaldo) respaldo.hidden = false;
+    if(estado) estado.textContent = "El mensaje está listo aquí. Toca “Copiar mensaje” y luego pégalo en TikTok.";
   }
-  return true;
 }
 function copiarMensajeTikTok(){
   const campo = document.getElementById("mensajeTikTok");
