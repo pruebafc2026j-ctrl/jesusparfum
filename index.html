@@ -262,6 +262,50 @@ nav.menu a:hover{color:var(--oro)}
 .chips{display:flex;gap:8px 18px;justify-content:center;flex-wrap:wrap;margin-top:30px;color:var(--tenue);font-size:.78rem}
 .chips span{display:inline-flex;align-items:center;gap:6px}
 
+/* ---------- TEST Y ASISTENTE LOCAL DE PERFUMES ---------- */
+.reco-shell{max-width:900px;margin:0 auto;padding:18px;background:#101010;border:1px solid var(--linea);border-radius:18px}
+.reco-modos{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+.reco-modo{padding:10px 16px;border:1px solid #393939;border-radius:99px;background:#191919;color:#ddd;font:inherit;font-size:.82rem;font-weight:800}
+.reco-modo[aria-pressed="true"]{background:var(--oro);border-color:var(--oro);color:#1a1400}
+.reco-panel{padding:16px;background:#151515;border:1px solid #2c2c2c;border-radius:14px}
+.reco-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.reco-form-grid label,.reco-chat-form label{display:grid;gap:6px;color:#eee;font-size:.82rem;font-weight:700}
+.reco-form-grid label span{color:var(--tenue);font-size:.72rem;font-weight:400}
+.reco-form-grid input,.reco-form-grid select,.reco-chat-form textarea{width:100%;min-width:0;padding:11px 12px;border:1px solid #383838;border-radius:9px;background:#0e0e0e;color:#f3efe6;font:inherit;font-size:.82rem}
+.reco-form-grid input:focus,.reco-form-grid select:focus,.reco-chat-form textarea:focus{outline:2px solid rgba(201,162,39,.48);border-color:var(--oro)}
+.reco-submit{margin-top:15px;cursor:pointer}
+.reco-salida{margin-top:18px}
+.reco-salida h3{color:var(--oro);font-size:1rem;margin-bottom:6px}
+.reco-salida>p{color:var(--tenue);font-size:.78rem;line-height:1.5;margin-bottom:12px}
+.reco-resultados-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px}
+.reco-producto{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:14px;background:#101010;border:1px solid #323232;border-radius:12px}
+.reco-producto h4{color:#fff;font-size:.88rem;line-height:1.3}
+.reco-producto .reco-familia{color:var(--oro-claro);font-size:.72rem;text-transform:uppercase;letter-spacing:.5px}
+.reco-producto p{color:#bdb8af;font-size:.76rem;line-height:1.45}
+.reco-producto .reco-motivo{color:#8f8b84;font-size:.7rem}
+.reco-producto .btn-mini{margin-top:auto}
+.reco-privacidad{color:var(--tenue);font-size:.75rem;line-height:1.5;margin-bottom:12px}
+.reco-chat{display:flex;flex-direction:column;gap:10px;max-height:390px;overflow-y:auto;padding:12px;background:#0d0d0d;border:1px solid #2b2b2b;border-radius:12px;overscroll-behavior:contain}
+.reco-burbuja{max-width:94%;padding:11px 13px;border-radius:12px;color:#eee;font-size:.8rem;line-height:1.5}
+.reco-burbuja.asistente{align-self:flex-start;background:#1c1c1c;border:1px solid #333}
+.reco-burbuja.cliente{align-self:flex-end;background:rgba(201,162,39,.15);border:1px solid rgba(201,162,39,.4)}
+.reco-burbuja .reco-resultados-grid{margin-top:10px}
+.reco-atajos{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.reco-atajos button{padding:7px 10px;border:1px solid #3b3b3b;border-radius:99px;background:#191919;color:#ddd;font:inherit;font-size:.72rem}
+.reco-atajos button:hover{border-color:var(--oro);color:var(--oro-claro)}
+.reco-chat-form{display:grid;gap:8px}
+.reco-chat-form .btn{justify-self:start;cursor:pointer}
+.reco-limpiar{margin-top:10px;padding:6px 0;border:0;background:none;color:var(--tenue);font-size:.72rem;text-decoration:underline}
+@media(max-width:560px){
+  .reco-shell{padding:11px;border-radius:14px}
+  .reco-panel{padding:12px}
+  .reco-form-grid{grid-template-columns:1fr;gap:10px}
+  .reco-modos{display:grid;grid-template-columns:1fr 1fr}
+  .reco-modo{padding:10px 8px;font-size:.74rem}
+  .reco-chat-form .btn{justify-self:stretch;justify-content:center}
+  .reco-resultados-grid{grid-template-columns:1fr}
+}
+
 /* ---------- BENEFICIOS ---------- */
 .beneficios{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;padding:34px 0 10px}
 .beneficios div{background:var(--panel);border:1px solid var(--linea);border-radius:var(--radio);padding:18px;text-align:center}
@@ -274,6 +318,7 @@ section.bloque{padding:52px 0}
 .titulo-sec{text-align:center;margin-bottom:30px}
 .titulo-sec h2{font-family:var(--serif);color:var(--oro);font-size:clamp(1.5rem,4vw,2.1rem);font-weight:400;margin-bottom:8px}
 .titulo-sec p{color:var(--tenue);font-size:.9rem;max-width:600px;margin:0 auto}
+.titulo-sec .reco-inline{color:var(--oro-claro);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- PASOS ---------- */
 .pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
@@ -618,6 +663,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
   </div>
   <div class="menu-movil" id="menuMovil">
     <a href="#catalogo">🛍️ Catálogo</a>
+    <a href="#elige-perfume">🧪 Encuentra tu perfume</a>
     <a href="#precios">💵 Precios</a>
     <a href="#faq">❓ Preguntas</a>
     <a href="#nosotros">👤 Nosotros</a>
@@ -633,12 +679,90 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
     <p class="sub">Fragancias inspiradas en las más icónicas del mundo, con la misma estela y las mismas notas. Desde <b>$12.50</b> el frasco de 30 ml.</p>
     <div class="acciones">
       <a class="btn btn-oro" href="#catalogo">Ver catálogo 🛍️</a>
+      <a class="btn btn-fantasma" href="#elige-perfume">🧪 Encuentra tu perfume</a>
       <a class="btn btn-fantasma" id="waHero" href="#" target="_blank" rel="noopener">Asesoría por WhatsApp</a>
     </div>
     <div class="chips">
       <span>🚚 Guayaquil (centros comerciales) y provincias</span>
       <span>🎁 Combos con descuento</span>
       <span>💯 Alta concentración</span>
+    </div>
+  </section>
+
+  <!-- TEST + ASISTENTE LOCAL DE PERFUMES -->
+  <section class="bloque contenedor" id="elige-perfume">
+    <div class="titulo-sec">
+      <h2>Encuentra el perfume que va contigo</h2>
+      <p>Responde el test o cuéntale al asistente qué aroma buscas. Te mostrará hasta tres opciones reales del catálogo.</p>
+    </div>
+    <div class="reco-shell">
+      <div class="reco-modos" role="group" aria-label="Elige cómo buscar tu perfume">
+        <button type="button" class="reco-modo" aria-pressed="true" onclick="cambiarModoRecomendador('test',this)">🧪 Test de aromas</button>
+        <button type="button" class="reco-modo" aria-pressed="false" onclick="cambiarModoRecomendador('chat',this)">💬 Chat inteligente local</button>
+      </div>
+
+      <div class="reco-panel" id="recoPanelTest">
+        <form id="formTestPerfume" class="reco-form" onsubmit="resolverTestPerfume(event)">
+          <div class="reco-form-grid">
+            <label>¿Para quién es?
+              <select name="genero">
+                <option value="todos">Cualquiera / prefiero explorar</option>
+                <option value="f">Mujer</option>
+                <option value="m">Hombre</option>
+                <option value="u">Unisex</option>
+              </select>
+            </label>
+            <label>¿Qué tipo de aroma prefieres?
+              <select name="aroma" required>
+                <option value="">Elige una opción</option>
+                <option value="fresco">Fresco o cítrico</option>
+                <option value="dulce">Dulce o avainillado</option>
+                <option value="floral">Floral</option>
+                <option value="frutal">Frutal</option>
+                <option value="amaderado">Amaderado</option>
+                <option value="acuatico">Acuático / limpio</option>
+                <option value="especiado">Especiado</option>
+                <option value="intenso">Intenso / para destacar</option>
+              </select>
+            </label>
+            <label>¿En qué momento lo usarás?
+              <select name="ocasion">
+                <option value="cualquiera">Cualquier ocasión</option>
+                <option value="dia">Día, calor u oficina</option>
+                <option value="noche">Noche, cita o salida</option>
+                <option value="especial">Evento especial o regalo</option>
+              </select>
+            </label>
+            <label>¿Qué notas te gustan? <span>(opcional)</span>
+              <input name="gustos" type="text" maxlength="100" placeholder="Vainilla, rosa, limón…">
+            </label>
+            <label>¿Qué notas prefieres evitar? <span>(opcional)</span>
+              <input name="evitar" type="text" maxlength="100" placeholder="Cuero, aromas muy dulces…">
+            </label>
+          </div>
+          <button class="btn btn-oro reco-submit" type="submit">✨ Recomiéndame perfumes</button>
+        </form>
+        <div class="reco-salida" id="recoResultadoTest" aria-live="polite" hidden></div>
+      </div>
+
+      <div class="reco-panel" id="recoPanelChat" hidden>
+        <p class="reco-privacidad">Asistente local, no generativo: compara lo que escribes con las familias, nombres y notas del catálogo. No usa una IA externa ni guarda o envía tus respuestas.</p>
+        <div class="reco-chat" id="recoChatMensajes" role="log" aria-label="Conversación con el asistente de perfumes">
+          <div class="reco-burbuja asistente">¡Hola! Cuéntame si buscas algo fresco, dulce, floral, amaderado o intenso. También puedes decirme para quién es y cuándo lo usarás.</div>
+        </div>
+        <div class="reco-atajos" aria-label="Ideas para preguntarle">
+          <button type="button" onclick="mensajeRapidoRecomendador('Busco algo fresco y cítrico')">Fresco y cítrico</button>
+          <button type="button" onclick="mensajeRapidoRecomendador('Busco algo dulce con vainilla')">Dulce y avainillado</button>
+          <button type="button" onclick="mensajeRapidoRecomendador('Me gustan los aromas florales')">Floral</button>
+          <button type="button" onclick="mensajeRapidoRecomendador('Necesito uno intenso para la noche')">Intenso para la noche</button>
+        </div>
+        <form class="reco-chat-form" onsubmit="enviarMensajeRecomendador(event)">
+          <label for="recoChatInput">¿Qué perfume tienes en mente?</label>
+          <textarea id="recoChatInput" rows="2" maxlength="240" placeholder="Ej.: busco algo fresco para hombre, para usar de día…" required></textarea>
+          <button class="btn btn-oro" type="submit">Buscar recomendaciones</button>
+        </form>
+        <button class="reco-limpiar" type="button" onclick="reiniciarChatRecomendador()">Limpiar conversación</button>
+      </div>
     </div>
   </section>
 
@@ -745,7 +869,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
     <div class="contenedor">
       <div class="titulo-sec">
         <h2>Nuestro catálogo</h2>
-        <p>Busca por nombre o marca. Toca una fragancia para ver notas, duración y tamaños.</p>
+        <p>Busca por nombre o marca. Toca una fragancia para ver notas, duración y tamaños. <a class="reco-inline" href="#elige-perfume">¿No sabes cuál elegir? Haz el test.</a></p>
       </div>
     </div>
 
@@ -1373,6 +1497,162 @@ function frascoSVG(p, i, alto){
 /* se respetan los repetidos tal como vienen en la lista original */
 /* Conserva el ID 125, que ya pudo quedar guardado en "me gusta" antes de corregir el hueco del array. */
 const CATALOGO = perfumes.map((p, i) => Object.assign({id: i < 125 ? i : i + 1}, p));
+
+/* Recomendador local: compara las preferencias con familia, inspiración y notas del catálogo. */
+const PERFILES_RECO = {
+  fresco:{ etiqueta:"fresco o cítrico", disparadores:["fresco","citrico","limon","bergamota","menta","refrescante","calor","limpio"], claves:["fresc","citr","acuat","marin","limon","bergamota","menta","toronja","mandarina","naranja","verde","neroli","lima"] },
+  dulce:{ etiqueta:"dulce o gourmand", disparadores:["dulce","gourmand","vainilla","caramelo","chocolate","cacao","miel","tonka","azucar","cafe","cremoso"], claves:["gourmand","vainilla","caramelo","cacao","chocolate","miel","tonka","azucar","cafe","malvavisco","ron","canela"] },
+  floral:{ etiqueta:"floral", disparadores:["floral","flor","rosa","jazmin","gardenia","orquidea","peonia","nardos"], claves:["floral","rosa","jazmin","gardenia","orquidea","peonia","nardos","tuberosa","azahar","violeta","magnolia","ylang"] },
+  frutal:{ etiqueta:"frutal", disparadores:["frutal","fruta","frutas","pina","cereza","pera","mango","fresa","durazno","frambuesa","manzana"], claves:["frutal","fruta","pina","cereza","pera","mango","fresa","durazno","frambuesa","manzana","melocoton","maracuya","ciruela"] },
+  amaderado:{ etiqueta:"amaderado", disparadores:["madera","amaderado","amaderada","cedro","sandal","pachuli","vetiver","oud","cuero","tabaco"], claves:["amaderad","madera","cedro","sandal","pachuli","vetiver","oud","cuero","tabaco","abeto","musgo"] },
+  acuatico:{ etiqueta:"acuático o limpio", disparadores:["acuatico","acuatica","marino","marina","agua","salino","salina"], claves:["acuat","marin","agua","salin","fresc","lima","bergamota"] },
+  especiado:{ etiqueta:"especiado", disparadores:["especiado","especiada","especias","pimienta","cardamomo","canela","azafran","jengibre","incienso"], claves:["especiad","pimienta","cardamomo","canela","azafran","jengibre","incienso","clavo","nuez","anis"] },
+  intenso:{ etiqueta:"intenso", disparadores:["intenso","intensa","potente","fuerte","noche","fiesta","destacar","presencia"], claves:["oriental","gourmand","oud","ambar","incienso","cuero","tabaco","especiad","amaderad","vainilla"] },
+  aromatico:{ etiqueta:"aromático", disparadores:["aromatico","aromatica","lavanda","romero","salvia","hierbas"], claves:["aromatic","lavanda","romero","salvia","hierbas","menta","verde"] }
+};
+const RECO_STOP = new Set(["quiero","quisiera","busco","buscar","recomiendame","recomienda","dime","perfume","perfumes","fragancia","fragancias","aroma","aromas","algo","para","con","que","como","cuando","donde","del","de","el","la","los","las","un","una","unos","unas","y","o","en","me","mi","mis","gusta","gustan","gustaria","por","favor","muy","mas","pero","tambien","soy","uso","usar","dia","noche","hombre","mujer","masculino","femenino","unisex","novia","novio","madre","padre","oficina","regalo"]);
+function categoriasRecomendadorDeTexto(texto){
+  const t=norm(texto);
+  return Object.keys(PERFILES_RECO).filter(k=>PERFILES_RECO[k].disparadores.some(p=>t.includes(norm(p))));
+}
+function separarNegacionesRecomendador(texto){
+  const negativas=[];
+  const positivo=String(texto||"").replace(/\b(?:no me gusta(?:n)?|no quiero|no busco|no tolero|no soporto|no sea|no es|no huela(?: a)?|no tenga(?: a)?|no tan|no muy|sin|evito|evitar|odio)\s+([^,.!?;]+)/gi,(todo,parte)=>{negativas.push(parte);return " ";});
+  return {positivo,negativo:negativas.join(" ")};
+}
+function terminosRecomendador(texto){
+  return Array.from(new Set(norm(texto).split(/[^a-z0-9]+/).filter(t=>t.length>=3&&!RECO_STOP.has(t))));
+}
+function generoRecomendador(texto){
+  const t=norm(texto);
+  if(/\b(mujer|femenin[oa]s?|novia|esposa|madre|mama|hermana|amiga|hija)\b/.test(t)) return "f";
+  if(/\b(hombre|masculin[oa]s?|novio|esposo|padre|papa|hermano|amigo|hijo)\b/.test(t)) return "m";
+  if(/\b(unisex|compartir|para ambos)\b/.test(t)) return "u";
+  return "todos";
+}
+function ocasionRecomendador(texto){
+  const t=norm(texto);
+  if(/\b(noche|cita|fiesta|salida|evento nocturno)\b/.test(t)) return "noche";
+  if(/\b(dia|diario|trabajo|oficina|universidad|calor|manana)\b/.test(t)) return "dia";
+  if(/\b(regalo|especial|celebracion|evento)\b/.test(t)) return "especial";
+  return "cualquiera";
+}
+function solicitudRecomendador(opciones){
+  const texto=opciones.texto||"";
+  const separadas=separarNegacionesRecomendador(texto);
+  const gusta=[separadas.positivo,opciones.gustos||""].join(" ");
+  const evitar=[separadas.negativo,opciones.evitar||""].join(" ");
+  const categorias=new Set(opciones.categorias||[]);
+  if(opciones.aroma&&opciones.aroma!=="sorpresa") categorias.add(opciones.aroma);
+  categoriasRecomendadorDeTexto(gusta).forEach(k=>categorias.add(k));
+  const excluidas=categoriasRecomendadorDeTexto(evitar);
+  let genero=opciones.genero||"todos";
+  if(genero==="todos") genero=generoRecomendador(texto);
+  let ocasion=opciones.ocasion||"cualquiera";
+  if(ocasion==="cualquiera") ocasion=ocasionRecomendador(texto);
+  return {genero,ocasion,categorias:Array.from(categorias),excluidas,terminos:terminosRecomendador(gusta),evitar:terminosRecomendador(evitar),texto:gusta};
+}
+function coincidenciaPerfilRecomendador(blob, familia, perfil){
+  const claves=PERFILES_RECO[perfil].claves.map(norm);
+  const familiaCoincide=claves.some(k=>familia.includes(k));
+  const notasCoinciden=claves.filter(k=>blob.includes(k)).length;
+  return {coincide:familiaCoincide||notasCoinciden>0,puntos:familiaCoincide?4:Math.min(3,notasCoinciden)};
+}
+function calcularRecomendaciones(solicitud){
+  const tieneCriterio=solicitud.genero!=="todos"||solicitud.ocasion!=="cualquiera"||solicitud.categorias.length||solicitud.terminos.length||solicitud.excluidas.length||solicitud.evitar.length;
+  if(!tieneCriterio) return [];
+  const compatibilidad={
+    dia:["citr","fresc","acuat","aromatic","verde","frutal","floral"],
+    noche:["oriental","gourmand","especiad","amaderad","cuero","oud","ambar","tabaco"],
+    especial:["oriental","floral","gourmand","ambar","oud","amaderad"],
+    cualquiera:[]
+  };
+  return CATALOGO.map(p=>{
+    const f=fichaDe(p), familia=norm(f.fam||""), blob=norm([p.n,p.insp,f.fam,f.notas].join(" "));
+    if(solicitud.genero==="u"&&p.g!=="u") return null;
+    if((solicitud.genero==="f"||solicitud.genero==="m")&&p.g!==solicitud.genero&&p.g!=="u") return null;
+    if(solicitud.excluidas.some(k=>PERFILES_RECO[k]&&coincidenciaPerfilRecomendador(blob,familia,k).coincide)) return null;
+    if(solicitud.evitar.some(t=>blob.includes(t))) return null;
+    let puntos=1; const motivos=[];
+    if(solicitud.genero!=="todos"){
+      puntos+=p.g===solicitud.genero?3:2;
+      motivos.push(p.g==="u"?"unisex":TAG[p.g].toLowerCase());
+    }
+    solicitud.categorias.forEach(k=>{
+      if(!PERFILES_RECO[k]) return;
+      const c=coincidenciaPerfilRecomendador(blob,familia,k);
+      if(c.coincide){puntos+=c.puntos;motivos.push(PERFILES_RECO[k].etiqueta);}
+    });
+    const ajuste=compatibilidad[solicitud.ocasion]||[];
+    if(ajuste.some(k=>blob.includes(k))){puntos+=1.5;motivos.push(solicitud.ocasion==="dia"?"para el día":solicitud.ocasion==="noche"?"para la noche":"para una ocasión especial");}
+    solicitud.terminos.forEach(t=>{if(blob.includes(t)){puntos+=1.5;motivos.push(`nota o referencia “${t}”`);}});
+    return {p,puntos,motivos:Array.from(new Set(motivos)).slice(0,3)};
+  }).filter(x=>x&&x.puntos>0).sort((a,b)=>b.puntos-a.puntos||a.p.n.localeCompare(b.p.n,"es")).slice(0,3);
+}
+function tarjetaRecomendacionHTML(item){
+  const p=item.p,f=fichaDe(p),notas=f.notas||"Consulta las notas completas al abrir la ficha.";
+  const motivo=item.motivos.length?`Coincide por: ${item.motivos.map(esc).join(" · ")}`:"Opción compatible con tus preferencias";
+  return `<article class="reco-producto"><h4>${esc(p.n)}</h4><span class="reco-familia">${esc(f.fam||"Fragancia inspirada")} · ${TAG[p.g]}</span><p>${esc(notas)}</p><span class="reco-motivo">${motivo}</span><button type="button" class="btn-mini" onclick="abrirProducto(${p.id})">Ver notas y tamaños</button></article>`;
+}
+function mostrarResultadoTest(solicitud){
+  const salida=document.getElementById("recoResultadoTest"), resultados=calcularRecomendaciones(solicitud);
+  if(!salida) return;
+  salida.innerHTML=resultados.length
+    ? `<h3>Estas fragancias podrían gustarte</h3><p>La sugerencia compara tus respuestas con las familias y notas de cada ficha. Puedes abrir una para revisar sus tamaños antes de elegir.</p><div class="reco-resultados-grid">${resultados.map(tarjetaRecomendacionHTML).join("")}</div>`
+    : `<h3>Necesitamos una pista más</h3><p>Elige un tipo de aroma o escribe alguna nota que te guste para comparar las fichas.</p>`;
+  salida.hidden=false;
+}
+function resolverTestPerfume(evento){
+  evento.preventDefault();
+  const datos=new FormData(evento.currentTarget);
+  mostrarResultadoTest(solicitudRecomendador({genero:datos.get("genero"),aroma:datos.get("aroma"),ocasion:datos.get("ocasion"),gustos:datos.get("gustos"),evitar:datos.get("evitar")}));
+}
+function cambiarModoRecomendador(modo,boton){
+  document.getElementById("recoPanelTest").hidden=modo!=="test";
+  document.getElementById("recoPanelChat").hidden=modo!=="chat";
+  document.querySelectorAll(".reco-modo").forEach(b=>b.setAttribute("aria-pressed",b===boton?"true":"false"));
+}
+function agregarMensajeChatRecomendador(texto,tipo){
+  const log=document.getElementById("recoChatMensajes");
+  const burbuja=document.createElement("div");
+  burbuja.className=`reco-burbuja ${tipo}`;
+  burbuja.textContent=texto;
+  log.appendChild(burbuja);
+  return {log,burbuja};
+}
+function responderChatRecomendador(texto){
+  const cliente=agregarMensajeChatRecomendador(texto,"cliente");
+  const solicitud=solicitudRecomendador({texto});
+  const resultados=calcularRecomendaciones(solicitud);
+  const asistente=document.createElement("div");
+  asistente.className="reco-burbuja asistente";
+  if(!resultados.length){
+    asistente.textContent="Para recomendarte, dime qué aroma buscas (fresco, dulce, floral, frutal, amaderado, acuático o intenso) y para quién sería. También puedes mencionar una nota o perfume de referencia.";
+  }else{
+    const intro=document.createElement("p");
+    intro.textContent="Según lo que me cuentas, estas opciones del catálogo podrían encajar. Abre una ficha para ver tamaños y detalles:";
+    asistente.appendChild(intro);
+    const grid=document.createElement("div");
+    grid.className="reco-resultados-grid";
+    grid.innerHTML=resultados.map(tarjetaRecomendacionHTML).join("");
+    asistente.appendChild(grid);
+  }
+  cliente.log.appendChild(asistente);
+  cliente.log.scrollTop=cliente.log.scrollHeight;
+}
+function enviarMensajeRecomendador(evento){
+  evento.preventDefault();
+  const campo=document.getElementById("recoChatInput"),texto=campo.value.trim();
+  if(!texto) return;
+  campo.value="";
+  responderChatRecomendador(texto);
+}
+function mensajeRapidoRecomendador(texto){ responderChatRecomendador(texto); }
+function reiniciarChatRecomendador(){
+  const log=document.getElementById("recoChatMensajes");
+  log.innerHTML="<div class=\"reco-burbuja asistente\">¡Hola! Cuéntame si buscas algo fresco, dulce, floral, amaderado o intenso. También puedes decirme para quién es y cuándo lo usarás.</div>";
+  const campo=document.getElementById("recoChatInput"); if(campo) campo.value="";
+}
 const numCatEl=()=>{const el=document.getElementById("numCatalogo"); if(el) el.textContent=CATALOGO.length.toLocaleString("es-EC");};
 
 
