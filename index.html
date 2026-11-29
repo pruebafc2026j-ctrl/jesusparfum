@@ -1302,6 +1302,25 @@ try {
     else localStorage.removeItem("jp_ref_tel");
   }
 } catch(e){}
+function normalizarTelefonoReferido(telefono){
+  let numero = String(telefono || "").replace(/\D/g, "");
+  if(numero.startsWith("593")) numero = numero.slice(3);
+  if(numero.startsWith("0")) numero = numero.slice(1);
+  return numero;
+}
+/* Evita marcar al propio negocio como recomendador si se abrió su enlace personal. */
+function limpiarAutorreferido(){
+  try{
+    const nombreRef = localStorage.getItem(LS_REF);
+    const telefonoRef = normalizarTelefonoReferido(localStorage.getItem("jp_ref_tel")) || normalizarTelefonoReferido(nombreRef);
+    const telefonoTienda = normalizarTelefonoReferido(CONFIG.whatsapp);
+    if(telefonoRef && telefonoTienda && telefonoRef === telefonoTienda){
+      localStorage.removeItem(LS_REF);
+      localStorage.removeItem("jp_ref_tel");
+    }
+  }catch(e){}
+}
+limpiarAutorreferido();
 function referido(){
   try { return localStorage.getItem(LS_REF) || ""; } catch(e){ return ""; }
 }
