@@ -55,15 +55,15 @@
     { "@type":"Question", "name":"¿Cuánto dura el aroma?",
       "acceptedAnswer": { "@type":"Answer", "text":"Entre 8 y 12 horas en piel, según la familia olfativa. Los cítricos se sienten más al inicio; los ambarados y gourmand duran más." } },
     { "@type":"Question", "name":"¿Cuánto cuesta el envío y cuánto demora?",
-      "acceptedAnswer": { "@type":"Answer", "text":"Guayaquil $5.00 con entrega solo en centros comerciales. Otras provincias por Servientrega $7.00. Envío gratis desde $50 después del descuento. El tiempo de entrega se confirma por WhatsApp según la ciudad." } },
+      "acceptedAnswer": { "@type":"Answer", "text":"Guayaquil $5.00 con entrega coordinada en centros comerciales. Provincias por Servientrega $7.00, a domicilio o retiro en agencia, con número de guía y un tiempo estimado de 24 a 48 horas laborables según la ciudad. Envío gratis desde $60 después del descuento." } },
     { "@type":"Question", "name":"¿Cuáles son los precios por tamaño?",
       "acceptedAnswer": { "@type":"Answer", "text":"30 ml $12.50, 50 ml $15.50 y 100 ml $24.00. El de 100 ml es el más pedido y el de mejor precio por mililitro." } },
     { "@type":"Question", "name":"¿Cómo funciona el descuento por combos?",
       "acceptedAnswer": { "@type":"Answer", "text":"Se agrupa por tamaño: 2 o 3 frascos del mismo tamaño tienen 15% de descuento y 4 o más tienen 20%. Puedes combinar fragancias distintas." } },
     { "@type":"Question", "name":"¿Cómo pago el pedido?",
-      "acceptedAnswer": { "@type":"Answer", "text":"El pago se coordina al confirmar el pedido por WhatsApp o TikTok, por transferencia o el método acordado. No se piden datos de tarjeta dentro de la página." } },
+      "acceptedAnswer": { "@type":"Answer", "text":"El pago se coordina por WhatsApp o TikTok al confirmar: transferencia a Banco Pichincha, Banco Guayaquil o Banco del Pacífico; Deuna!; o efectivo contra entrega únicamente en entregas presenciales coordinadas en centros comerciales de Guayaquil. No pedimos datos de tarjeta en la web." } },
     { "@type":"Question", "name":"¿Dónde entregan?",
-      "acceptedAnswer": { "@type":"Answer", "text":"Desde Guayaquil, Ecuador, con entregas en centros comerciales de la ciudad y envíos a todas las provincias del país." } }
+      "acceptedAnswer": { "@type":"Answer", "text":"En Guayaquil coordinamos entregas en San Marino, Policentro, CityMall, Riocentro Ceibos, Mall del Sur y Riocentro Sur. A provincias enviamos por Servientrega a domicilio o agencia, con número de guía." } }
   ]
 }
 </script>
@@ -83,7 +83,7 @@
       "sameAs": ["https://www.tiktok.com/@jesusparfumec"],
       "priceRange": "$12.50 - $24.00",
       "currenciesAccepted": "USD",
-      "paymentAccepted": "Efectivo, Transferencia bancaria",
+      "paymentAccepted": "Transferencia bancaria (Banco Pichincha, Banco Guayaquil y Banco del Pacífico), Deuna!, efectivo contra entrega en entregas presenciales coordinadas en centros comerciales de Guayaquil",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Guayaquil",
@@ -656,6 +656,39 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
 .nota-tk{text-align:center;color:var(--tenue);font-size:.82rem;margin-top:12px}
 .tk-link{color:var(--oro-claro);font-weight:700;text-decoration:none;white-space:nowrap}
 .tk-link:hover{text-decoration:underline}
+
+
+/* ---------- FILTROS, TOP ECUADOR, QUIZ Y ENTREGAS ---------- */
+.filtros-titulo{text-align:center;color:#e8ca62;font-size:.76rem;font-weight:800;margin:13px 0 7px}
+.filtro-uso{margin-top:0}
+.filtro-ayuda{text-align:center;color:var(--tenue);font-size:.68rem;margin:7px 0 0}
+.top-sello{display:inline-block;margin-bottom:8px;color:#e8ca62;font-size:.7rem;font-weight:900;letter-spacing:1.5px}
+.top-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1100px;margin:0 auto}
+.top-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px;background:linear-gradient(145deg,#191710,#111);border:1px solid rgba(201,162,39,.34);border-radius:14px;min-height:210px}
+.top-card h3{color:#fff;font-family:var(--serif);font-size:1.1rem;line-height:1.25}
+.top-card p{color:#c3bfb7;font-size:.8rem;line-height:1.55;margin:0;flex:1}
+.top-etiqueta{display:inline-flex;padding:5px 9px;border-radius:99px;background:rgba(201,162,39,.13);color:#e8ca62;font-size:.65rem;font-weight:800;line-height:1.35}
+.top-card .btn-mini{margin-top:2px;text-align:center;text-decoration:none}
+.entregas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;max-width:1100px;margin:0 auto}
+.entrega-card{padding:21px;background:var(--panel);border:1px solid var(--linea);border-radius:var(--radio)}
+.entrega-card h3{color:var(--oro);font-size:.95rem;margin:7px 0 9px}
+.entrega-card p,.entrega-card li{color:#c3bfb7;font-size:.8rem;line-height:1.6}
+.entrega-card p+p{margin-top:8px}
+.entrega-card ul{padding-left:18px;margin-top:10px;display:grid;gap:5px}
+.entrega-icono{font-size:1.5rem}
+.entrega-card .puntos-lista{grid-template-columns:repeat(2,minmax(0,1fr));padding-left:0;list-style:none;gap:6px;margin-top:12px}
+.puntos-lista li{padding:8px 9px;background:#111;border:1px solid #2a2a2a;border-radius:8px;text-align:center;font-size:.72rem}
+.quiz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.quiz-grupo{min-width:0;padding:14px;border:1px solid #38342a;border-radius:11px;background:#101010}
+.quiz-grupo legend{padding:0 5px;color:#e8ca62;font-size:.8rem;font-weight:800}
+.quiz-opciones{display:flex;flex-wrap:wrap;gap:7px}
+.quiz-opciones label{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid #343434;border-radius:99px;background:#191919;color:#eee;font-size:.75rem;cursor:pointer}
+.quiz-opciones label:has(input:checked){border-color:var(--oro);background:rgba(201,162,39,.16);color:#f4dda0}
+.quiz-opciones input{accent-color:var(--oro)}
+.quiz-form>.btn{margin-top:14px;cursor:pointer}
+@media(max-width:760px){.top-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quiz-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.top-grid,.entregas-grid{grid-template-columns:1fr}.top-card{min-height:0}.entrega-card{padding:17px}.filtros-titulo{margin-top:11px}}
+
 </style>
 </head>
 <body>
@@ -663,7 +696,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
 <a class="saltar" href="#catalogo">Saltar al catálogo</a>
 
 <div class="bienvenida" id="bienvenida">
-  ✨ Envío <b>GRATIS</b> desde $50 · Guayaquil $5.00 (solo centros comerciales) · Provincias $7.00
+  ✨ Envío <b>GRATIS</b> desde $60 · Guayaquil $5.00 (solo centros comerciales) · Provincias $7.00
   <button id="cerrarBienvenida" aria-label="Cerrar aviso">✕</button>
 </div>
 
@@ -673,6 +706,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
     <nav class="menu" aria-label="Menú principal">
       <a href="#catalogo">Catálogo</a>
       <a href="#precios">Precios</a>
+      <a href="#pagos-entregas">Envíos y pagos</a>
       <a href="recomendaciones/">Recomendaciones</a>
       <a href="#faq">Preguntas</a>
       <a href="#nosotros">Nosotros</a>
@@ -688,6 +722,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
     <a href="#catalogo">🛍️ Catálogo</a>
     <a href="#elige-perfume">🧪 Encuentra tu perfume</a>
     <a href="#precios">💵 Precios</a>
+    <a href="#pagos-entregas">🚚 Envíos y pagos</a>
     <a href="recomendaciones/">⭐ Recomendaciones</a>
     <a href="#faq">❓ Preguntas</a>
     <a href="#nosotros">👤 Nosotros</a>
@@ -717,12 +752,13 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
   <section class="bloque contenedor" id="elige-perfume">
     <div class="titulo-sec">
       <h2>Encuentra el perfume que va contigo</h2>
-      <p>Responde el test o cuéntale al asistente qué aroma buscas. Te mostrará hasta tres opciones reales del catálogo.</p>
+      <p>Responde el test completo, prueba el quiz de 3 clics para pedir tres sugerencias por WhatsApp o cuéntale al asistente qué aroma buscas.</p>
     </div>
     <div class="reco-shell">
       <div class="reco-modos" role="group" aria-label="Elige cómo buscar tu perfume">
         <button type="button" class="reco-modo" aria-pressed="true" onclick="cambiarModoRecomendador('test',this)">🧪 Test de aromas</button>
         <button type="button" class="reco-modo" aria-pressed="false" onclick="cambiarModoRecomendador('chat',this)">💬 Chat inteligente local</button>
+        <button type="button" class="reco-modo" aria-pressed="false" onclick="cambiarModoRecomendador('quiz',this)">📲 Quiz de 3 clics</button>
       </div>
 
       <div class="reco-panel" id="recoPanelTest">
@@ -769,6 +805,38 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
         <div class="reco-salida" id="recoResultadoTest" aria-live="polite" hidden></div>
       </div>
 
+      <div class="reco-panel" id="recoPanelQuiz" hidden>
+        <p class="reco-privacidad">Elige una opción en cada grupo. Al continuar, WhatsApp se abrirá con tu consulta lista para enviar.</p>
+        <form id="formQuizRapido" class="quiz-form" onsubmit="enviarQuizRapido(event)">
+          <div class="quiz-grid">
+            <fieldset class="quiz-grupo">
+              <legend>1. ¿Para quién es?</legend>
+              <div class="quiz-opciones">
+                <label><input type="radio" name="quizPersona" value="Hombre" required><span>Hombre</span></label>
+                <label><input type="radio" name="quizPersona" value="Mujer"><span>Mujer</span></label>
+                <label><input type="radio" name="quizPersona" value="Unisex"><span>Unisex</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="quiz-grupo">
+              <legend>2. ¿Qué aroma prefieres?</legend>
+              <div class="quiz-opciones">
+                <label><input type="radio" name="quizAroma" value="Dulce" required><span>🍬 Dulce</span></label>
+                <label><input type="radio" name="quizAroma" value="Fresco"><span>☀️ Fresco</span></label>
+                <label><input type="radio" name="quizAroma" value="Amaderado"><span>🌳 Amaderado</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="quiz-grupo">
+              <legend>3. ¿Para qué momento?</legend>
+              <div class="quiz-opciones">
+                <label><input type="radio" name="quizMomento" value="Día y calor" required><span>☀️ Día y calor</span></label>
+                <label><input type="radio" name="quizMomento" value="Noche y fiesta"><span>🌙 Noche y fiesta</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <button class="btn btn-oro reco-submit" type="submit">📲 Pedir mis 3 recomendaciones por WhatsApp</button>
+        </form>
+      </div>
+
       <div class="reco-panel" id="recoPanelChat" hidden>
         <p class="reco-privacidad">Asistente local, no generativo: compara lo que escribes con las familias, nombres y notas del catálogo. No usa una IA externa ni guarda o envía tus respuestas.</p>
         <div class="reco-chat" id="recoChatMensajes" role="log" aria-label="Conversación con el asistente de perfumes">
@@ -788,6 +856,16 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
         <button class="reco-limpiar" type="button" onclick="reiniciarChatRecomendador()">Limpiar conversación</button>
       </div>
     </div>
+  </section>
+
+  <!-- SELECCIÓN ESTRELLA -->
+  <section class="bloque contenedor" id="top-ecuador">
+    <div class="titulo-sec">
+      <span class="top-sello">🔥 SELECCIÓN ESTRELLA</span>
+      <h2>Los más pedidos en Ecuador</h2>
+      <p>¿No sabes cuál elegir? Estos 6 nunca fallan.</p>
+    </div>
+    <div class="top-grid" id="topEcuador" aria-live="polite"></div>
   </section>
 
   <!-- VIDEO TIKTOK -->
@@ -859,7 +937,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
         probadas por cientos de clientes en Guayaquil y todo Ecuador. Pides por WhatsApp o TikTok, te asesoramos y llega a tu puerta.
       </p>
       <div class="promo-grid">
-        <div class="promo-item"><b>🚚 Envío gratis desde $50</b><span>Guayaquil $5.00 solo en centros comerciales · Provincias $7.00 con Servientrega.</span></div>
+        <div class="promo-item"><b>🚚 Envío gratis desde $60</b><span>Guayaquil $5.00 solo en centros comerciales · Provincias $7.00 con Servientrega.</span></div>
         <div class="promo-item"><b>🎁 Combos 15% / 20%</b><span>2 a 3 frascos del mismo tamaño: 15% OFF. 4 o más: 20% OFF.</span></div>
         <div class="promo-item"><b>💬 Asesoría real por WhatsApp</b><span>Te decimos qué aroma te queda según tu edad, clima y ocasión.</span></div>
         <div class="promo-item"><b>💎 Desde $12.50</b><span>30 ml para probar, 50 ml el equilibrio, 100 ml el mejor precio por ml.</span></div>
@@ -888,6 +966,40 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
     </div>
   </section>
 
+  <!-- PAGOS Y ZONAS DE ENTREGA -->
+  <section class="bloque contenedor" id="pagos-entregas">
+    <div class="titulo-sec">
+      <h2>Pagos y zonas de entrega</h2>
+      <p>Confirmas tu pedido por WhatsApp o TikTok; coordinamos contigo el pago y el punto o courier.</p>
+    </div>
+    <div class="entregas-grid">
+      <article class="entrega-card">
+        <span class="entrega-icono" aria-hidden="true">💳</span>
+        <h3>Métodos de pago aceptados</h3>
+        <p>No pedimos datos de tarjeta en esta web. Pagas directamente al confirmar tu pedido por WhatsApp o TikTok:</p>
+        <ul>
+          <li><b>Transferencia bancaria:</b> Banco Pichincha, Banco Guayaquil o Banco del Pacífico.</li>
+          <li><b>Deuna!:</b> pago desde tu celular, sin comisión.</li>
+          <li><b>Efectivo contra entrega:</b> solo en entregas presenciales coordinadas en centros comerciales de Guayaquil.</li>
+        </ul>
+      </article>
+      <article class="entrega-card">
+        <span class="entrega-icono" aria-hidden="true">📍</span>
+        <h3>Puntos de entrega en Guayaquil</h3>
+        <p><b>$5.00</b> o gratis desde <b>$60.00</b> (después de descuentos). Coordinamos día, hora y punto:</p>
+        <ul class="puntos-lista">
+          <li>San Marino</li><li>Policentro</li><li>CityMall</li><li>Riocentro Ceibos</li><li>Mall del Sur</li><li>Riocentro Sur</li>
+        </ul>
+      </article>
+      <article class="entrega-card">
+        <span class="entrega-icono" aria-hidden="true">🚚</span>
+        <h3>Envíos a provincias</h3>
+        <p><b>$7.00</b> por Servientrega, a domicilio o para retirar en agencia, con número de guía. Envío gratis desde <b>$60.00</b> después de descuentos.</p>
+        <p>Tiempo estimado: <b>24 a 48 horas laborables</b>, según la ciudad y la ruta del courier.</p>
+      </article>
+    </div>
+  </section>
+
   <!-- CATÁLOGO -->
   <section class="bloque" id="catalogo" style="padding-top:0">
     <div class="contenedor">
@@ -904,12 +1016,22 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
           <input type="search" id="buscador" placeholder="Buscar: Armaf, Lattafa, Sauvage, Khamrah..." aria-label="Buscar fragancia por nombre o marca" autocomplete="off">
           <button class="limpiar" id="btnLimpiar" aria-label="Borrar búsqueda">✕</button>
         </div>
-        <div class="filtros" role="group" aria-label="Filtrar por género">
+        <div class="filtros filtros-genero" id="filtrosGenero" role="group" aria-label="Filtrar por género">
           <button class="chip-filtro" data-f="todos" aria-pressed="true" onclick="setFiltro('todos',this)">Todos</button>
           <button class="chip-filtro" data-f="f" aria-pressed="false" onclick="setFiltro('f',this)">Mujer</button>
           <button class="chip-filtro" data-f="m" aria-pressed="false" onclick="setFiltro('m',this)">Hombre</button>
           <button class="chip-filtro" data-f="u" aria-pressed="false" onclick="setFiltro('u',this)">Unisex</button>
         </div>
+
+        <p class="filtros-titulo">Filtra por clima u ocasión</p>
+        <div class="filtros filtro-uso" id="filtrosUso" role="group" aria-label="Filtrar por clima u ocasión">
+          <button class="chip-filtro" data-uso="todos" aria-pressed="true" onclick="setFiltroUso('todos',this)">Todos los usos</button>
+          <button class="chip-filtro" data-uso="calor" aria-pressed="false" onclick="setFiltroUso('calor',this)">☀️ Calor / Diario</button>
+          <button class="chip-filtro" data-uso="noche" aria-pressed="false" onclick="setFiltroUso('noche',this)">🌙 Noche / Fiesta / Citas</button>
+          <button class="chip-filtro" data-uso="oficina" aria-pressed="false" onclick="setFiltroUso('oficina',this)">💼 Oficina / Elegante</button>
+          <button class="chip-filtro" data-uso="dulce" aria-pressed="false" onclick="setFiltroUso('dulce',this)">🍬 Dulces / Gourmand</button>
+        </div>
+        <p class="filtro-ayuda">Selección orientativa según las familias y notas descritas en cada ficha; la percepción puede variar.</p>
 
         <div class="aviso-pedido">
           <span class="aviso-ico" aria-hidden="true">✨</span>
@@ -975,16 +1097,16 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
   <!-- ============ GUÍA (contenido para Google) ============ -->
   <section class="bloque contenedor" id="guia">
     <div class="titulo-sec">
-      <h2>¿Cómo elegir tu fragancia?</h2>
-      <p>Una guía rápida para comprar sin equivocarte, escrita por nosotros.</p>
+      <h2>💧 Cómo hacer que tu perfume dure +12 horas</h2>
+      <p>Nuestras fragancias tienen alta concentración; estos tres trucos ayudan a sacarles el máximo rendimiento. La duración puede variar según la piel, el clima y el tejido.</p>
     </div>
     <div class="guia">
-      <h3>1. Piensa en la ocasión, no en la marca</h3>
-      <p>Para el día y el trabajo funcionan mejor las familias <b>cítricas y aromáticas</b>: Aqua di Gio, Light Blue, Polo Blue, Tommy. Son frescas, no invaden y aguantan el calor de Guayaquil. Para la noche o una cita, busca <b>ambaradas y gourmand</b>: Tobacco Vanille, Baccarat Rouge, Khamrah, 9PM. Con una o dos aplicaciones rinden 8 a 12 horas.</p>
-      <h3>2. Elige bien el tamaño</h3>
-      <p>Si es tu primera vez con un aroma, empieza en <b>30 ml ($12.50)</b>. Si ya sabes que lo vas a usar seguido, el <b>100 ml ($24.00)</b> es el que mejor precio por mililitro tiene — y el más pedido. El de <b>50 ml ($15.50)</b> es el punto medio con mejor relación calidad-precio frente al de 30 ml. Todos los tamaños entran en los combos: 15% desde 2 frascos y 20% desde 4 del mismo tamaño.</p>
-      <h3>3. Cómo cuidar tu fragancia</h3>
-      <p>Aplica sobre piel hidratada y en puntos de pulso (cuello, muñecas, detrás de las orejas) y <b>también puedes aplicar sobre la ropa</b>: en la tela el aroma se queda y <b>dura más de 24 horas</b> (mejor en algodón, lino o tejidos claros, y desde unos 20 cm de distancia para no manchar). Guarda el frasco lejos del sol y del baño: el calor y la humedad son los que dañan el perfume.</p>
+      <h3>1. Hidrata tu piel primero</h3>
+      <p>Aplica una crema hidratante sin olor antes de perfumarte. La piel hidratada puede ayudar a que el aroma se perciba durante más tiempo.</p>
+      <h3>2. Puntos de pulso, sin frotar</h3>
+      <p>Atomiza en el cuello, detrás de las orejas y en las muñecas. Evita frotar las muñecas entre sí: puede alterar cómo se perciben las notas de salida.</p>
+      <h3>3. Un toque en la ropa</h3>
+      <p>Aplica 1 o 2 atomizaciones a unos 20 cm de la camisa o chaqueta. Prueba primero en una zona poco visible y evita telas delicadas; en algunos tejidos el aroma puede percibirse hasta el día siguiente.</p>
       <p style="margin-top:14px">¿Buscas algo puntual? Escríbenos por <a href="#" id="waGuia" target="_blank" rel="noopener">WhatsApp</a> o revisa el <a href="#catalogo">catálogo completo</a>, el <a href="#precios">precio por tamaño</a> y las <a href="#faq">preguntas frecuentes</a>. Atendemos en Guayaquil y enviamos a todo Ecuador.</p>
     </div>
   </section>
@@ -1006,11 +1128,11 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       </details>
       <details>
         <summary>¿Cuánto cuesta el envío y cuánto demora?</summary>
-        <p>Guayaquil: <b>$5.00</b>, con entrega <b>únicamente en centros comerciales</b> de la ciudad. Otras provincias por Servientrega: <b>$7.00</b>. El envío es <b>gratis</b> en pedidos desde $50 (después del descuento). Los tiempos de entrega se confirman por WhatsApp o TikTok según tu ciudad.</p>
+        <p>Guayaquil: <b>$5.00</b>, con entrega presencial coordinada en centros comerciales. Otras provincias por Servientrega: <b>$7.00</b>, a domicilio o en agencia, con número de guía y un tiempo estimado de 24 a 48 horas laborables según la ciudad. El envío es <b>gratis</b> en pedidos desde $60 después del descuento.</p>
       </details>
       <details>
         <summary>¿Cómo pago?</summary>
-        <p>Coordinamos el pago por WhatsApp o TikTok al confirmar el pedido (transferencia o el método acordado). No te pedimos datos de tarjeta dentro de esta página.</p>
+        <p>Coordinamos el pago al confirmar por WhatsApp o TikTok: transferencia a Banco Pichincha, Banco Guayaquil o Banco del Pacífico; Deuna! desde tu celular sin comisión; o efectivo contra entrega solo en entregas presenciales coordinadas en centros comerciales de Guayaquil. No pedimos datos de tarjeta en esta web.</p>
       </details>
       <details>
         <summary>¿Cómo funciona el descuento por combos?</summary>
@@ -1033,13 +1155,13 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
     </div>
     <div class="guia">
       <h3>1. Envíos y entregas</h3>
-      <p><b>Guayaquil:</b> $5.00, con entrega <b>únicamente en centros comerciales</b> de la ciudad (coordinamos día, hora y punto por WhatsApp).
-      <b>Provincias:</b> $7.00 por Servientrega. <b>Gratis</b> en pedidos desde $50 después del descuento. El tiempo exacto se confirma por WhatsApp o TikTok según tu ciudad.</p>
+      <p><b>Guayaquil:</b> $5.00, con entrega presencial coordinada en San Marino, Policentro, CityMall, Riocentro Ceibos, Mall del Sur o Riocentro Sur (confirmamos día, hora y punto por WhatsApp).
+      <b>Provincias:</b> $7.00 por Servientrega, a domicilio o retiro en agencia, con número de guía. <b>Gratis</b> en pedidos desde $60 después del descuento. El tiempo estimado es de 24 a 48 horas laborables, según la ciudad y la ruta.</p>
       <h3>2. Cambios y devoluciones</h3>
       <p>Revisa tu frasco al recibirlo. Si llega <b>dañado, derramado o no es el que pediste</b>, escríbenos por WhatsApp <b>el mismo día de la entrega</b> con una foto y lo cambiamos sin costo.
       Por tratarse de un producto de uso personal, no hacemos cambios por cambio de opinión una vez abierto el frasco; si tienes dudas de un aroma, pide el de <b>30 ml</b> o solicítanos asesoría antes de comprar.</p>
       <h3>3. Precios y pagos</h3>
-      <p>Todos los precios están en <b>dólares (USD)</b> e incluyen impuestos. El pago se coordina por WhatsApp o TikTok al confirmar el pedido (transferencia o el método acordado). <b>No pedimos datos de tarjeta</b> dentro de la página. Los combos (15% en 2–3 frascos y 20% en 4 o más del mismo tamaño) se aplican automático en el pedido.</p>
+      <p>Todos los precios están en <b>dólares (USD)</b> e incluyen impuestos. Al confirmar por WhatsApp o TikTok puedes pagar por transferencia a Banco Pichincha, Banco Guayaquil o Banco del Pacífico, con Deuna! o en efectivo contra entrega únicamente en entregas presenciales coordinadas en centros comerciales de Guayaquil. <b>No pedimos datos de tarjeta</b> en esta web. Los combos (15% en 2–3 frascos y 20% en 4 o más del mismo tamaño) se aplican automáticamente en el pedido.</p>
       <h3>4. Datos personales (privacidad)</h3>
       <p>Los datos que nos envías por WhatsApp o TikTok (nombre, dirección, ciudad y teléfono) se usan <b>solo para entregar tu pedido</b> y no se comparten con terceros, salvo la empresa de courier para el envío.
       Esta página <b>no crea cuentas ni pide contraseñas</b>. Tus "me gusta", reseñas y el carrito se guardan <b>en tu propio navegador</b> y puedes borrarlos limpiando los datos del sitio. Los contadores de "me gusta" son públicos y anónimos: no guardan tu nombre ni tu número.</p>
@@ -1084,7 +1206,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
         </div>
       </div>
     </details>
-    <p>Envío Guayaquil $5.00 (solo centros comerciales) · Provincias (Servientrega) $7.00 · Gratis desde $50</p>
+    <p>Envío Guayaquil $5.00 (solo centros comerciales) · Provincias (Servientrega) $7.00 · Gratis desde $60</p>
     <p><a href="#legal" data-seccion="legal">Envíos, cambios y privacidad</a></p>
     <p class="legal">© <span id="anio">2026</span> JESÚS PARFUM. Fragancias inspiradas, no productos originales de las marcas mencionadas. Los nombres comerciales citados son propiedad de sus respectivos titulares y se usan solo como referencia olfativa.</p>
   </div>
@@ -1147,7 +1269,7 @@ const CONFIG = {
   whatsapp: "593996428137",        // número sin + ni espacios
   precios: { "30": 12.5, "50": 15.5, "100": 24 },   // precio por tamaño
   envio: { guayaquil: 5.0, provincia: 7.0 },
-  envioGratisDesde: 50,            // monto (después del descuento)
+  envioGratisDesde: 60,            // monto (después del descuento)
   promoPorGrupo: true,             // true = 15%/20% por cada tamaño; false = solo al tamaño con más frascos
   minimoDesc15: 2,                 // 2-3 frascos -> 15%
   minimoDesc20: 4,                 // 4+ frascos -> 20%
@@ -1540,6 +1662,21 @@ function fotoHTML(p, w, h){
 }
 const TAG = { f:"Mujer", m:"Hombre", u:"Unisex" };
 
+const CLAVES_FILTRO_USO={
+  calor:["fresco","fresca","citrico","citrica","acuatica","acuatico","aromatica","aromatico","verde","marina","marino","limon","lima","bergamota","toronja","pomelo","mandarina","yuzu","pepino","menta","romero","salvia","lavanda","neroli","notas marinas"],
+  noche:["oriental","gourmand","vainilla","tonka","ambar","oud","cuero","tabaco","incienso","especiada","especiado","miel","cacao","chocolate","cafe","pachuli","canela","intensa","intenso"],
+  oficina:["fresco","fresca","citrico","citrica","acuatica","acuatico","aromatica","aromatico","verde","limpio","limpia","almizcle blanco","bergamota","lavanda","neroli","iris","romero","salvia","pepino","notas marinas"],
+  dulce:["gourmand","vainilla","caramelo","algodon de azucar","praline","miel","tonka","cacao","chocolate","cafe","azucar","crema de coco","dulce"]
+};
+const CLAVES_INTENSAS_OFICINA=["gourmand","vainilla","caramelo","algodon de azucar","praline","miel","tonka","cacao","chocolate","oud","cuero","tabaco","incienso","ambar","resina"];
+function coincideFiltroUso(perfume,filtro){
+  const claves=CLAVES_FILTRO_USO[filtro];
+  if(!claves) return true;
+  const ficha=fichaDe(perfume),blob=norm([ficha.fam||"",ficha.notas||""].join(" "));
+  if(filtro==="oficina"&&CLAVES_INTENSAS_OFICINA.some(clave=>blob.includes(norm(clave)))) return false;
+  return claves.some(clave=>blob.includes(norm(clave)));
+}
+
 /* =====================================================================
    ESTADO + PERSISTENCIA
    ===================================================================== */
@@ -1549,6 +1686,7 @@ const LS_BANNER  = "jp_banner_v1";
 
 let pedido = [];
 let filtroActual = "todos";
+let filtroUsoActual = "todos";
 let query = "";
 
 function guardar(){
@@ -1597,6 +1735,26 @@ function frascoSVG(p, i, alto){
 /* se respetan los repetidos tal como vienen en la lista original */
 /* Conserva el ID 125, que ya pudo quedar guardado en "me gusta" antes de corregir el hueco del array. */
 const CATALOGO = perfumes.map((p, i) => Object.assign({id: i < 125 ? i : i + 1}, p));
+
+const TOP_ECUADOR = [
+  {nombre:"9PM AFNAN", etiqueta:"Top #1 Hombre · Noche / Fiesta", notas:"Manzana, canela, lavanda y vainilla dulce. Excelente proyección y duración."},
+  {nombre:"540 BACCARAT ROUGE", etiqueta:"Top #1 Unisex · Lujo / Eventos", notas:"Azafrán, jazmín y madera de ámbar. Elegante, adictivo y único."},
+  {nombre:"GOOD GIRL", etiqueta:"Top #1 Mujer · Seductor", notas:"Almendra, café, jazmín y cacao. Femenino, intenso y duradero."},
+  {nombre:"SAUVAGE DIOR", etiqueta:"Top Diario · Clima caluroso", notas:"Bergamota fresca, pimienta y ambroxan. Versátil para todo el día."},
+  {nombre:"CLOUD", etiqueta:"Top Dulce · Juvenil", notas:"Lavanda suave, crema de coco y praliné dulce. Muy halagado."},
+  {nombre:"ELIXIR LE MALE", etiqueta:"Top Citas · Intenso", notas:"Menta fresca, lavanda, miel dorada y haba tonka. Magnético."}
+];
+function pintarTopEcuador(){
+  const cont=document.getElementById("topEcuador");
+  if(!cont) return;
+  cont.innerHTML=TOP_ECUADOR.map(item=>{
+    const p=CATALOGO.find(perfume=>norm(perfume.n)===norm(item.nombre));
+    const accion=p
+      ? `<button type="button" class="btn-mini" onclick="abrirProducto(${Number(p.id)})" aria-label="Ver notas y tamaños de ${esc(item.nombre)}">Ver notas y tamaños</button>`
+      : `<a class="btn-mini" href="#catalogo">Buscar en el catálogo</a>`;
+    return `<article class="top-card"><span class="top-etiqueta">${esc(item.etiqueta)}</span><h3>${esc(item.nombre)}</h3><p>${esc(item.notas)}</p>${accion}</article>`;
+  }).join("");
+}
 
 /* Recomendador local: compara las preferencias con familia, inspiración y notas del catálogo. */
 const PERFILES_RECO = {
@@ -1710,7 +1868,19 @@ function resolverTestPerfume(evento){
 function cambiarModoRecomendador(modo,boton){
   document.getElementById("recoPanelTest").hidden=modo!=="test";
   document.getElementById("recoPanelChat").hidden=modo!=="chat";
+  document.getElementById("recoPanelQuiz").hidden=modo!=="quiz";
   document.querySelectorAll(".reco-modo").forEach(b=>b.setAttribute("aria-pressed",b===boton?"true":"false"));
+}
+function enviarQuizRapido(evento){
+  evento.preventDefault();
+  const datos=new FormData(evento.currentTarget);
+  const persona=String(datos.get("quizPersona")||"").trim();
+  const aroma=String(datos.get("quizAroma")||"").trim();
+  const momento=String(datos.get("quizMomento")||"").trim();
+  if(!persona||!aroma||!momento) return;
+  const momentoTexto=momento==="Día y calor"?"día con calor":"noche y fiesta";
+  const mensaje=`Hola Jesús Parfum, busco un perfume para ${persona}, aroma ${aroma}, para usar de ${momentoTexto}. ¿Cuáles 3 me recomiendan?`;
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(mensaje)}`,"_blank","noopener,noreferrer");
 }
 function agregarMensajeChatRecomendador(texto,tipo){
   const log=document.getElementById("recoChatMensajes");
@@ -1760,7 +1930,8 @@ function listaVisible(){
   const q = norm(query);
   let arr = CATALOGO.filter(p => {
     const okG = filtroActual === "todos" || p.g === filtroActual;
-    if(!okG) return false;
+    const okUso = filtroUsoActual === "todos" || coincideFiltroUso(p,filtroUsoActual);
+    if(!okG || !okUso) return false;
     if(!q) return true;
     const f = fichaDe(p);
     const blob = norm(p.n + " " + (f.fam||"") + " " + (p.insp||"") + " " + (f.notas||""));
@@ -1910,7 +2081,12 @@ function pintarCatalogo(){
 
 function setFiltro(f, btn){
   filtroActual = f;
-  document.querySelectorAll(".chip-filtro").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+  document.querySelectorAll("#filtrosGenero .chip-filtro").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+  pintarCatalogo();
+}
+function setFiltroUso(uso, btn){
+  filtroUsoActual=uso;
+  document.querySelectorAll("#filtrosUso .chip-filtro").forEach(b=>b.setAttribute("aria-pressed",b===btn?"true":"false"));
   pintarCatalogo();
 }
 
@@ -1923,7 +2099,7 @@ document.getElementById("buscador").addEventListener("input", e => {
     query = valor;
     if(query){                                // al buscar, se limpia el filtro para no ocultar resultados
       filtroActual = "todos";
-      document.querySelectorAll(".chip-filtro").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === "todos" ? "true" : "false"));
+      document.querySelectorAll("#filtrosGenero .chip-filtro").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === "todos" ? "true" : "false"));
     }
     requestAnimationFrame(pintarCatalogo);
   }, 140);
@@ -2099,6 +2275,17 @@ function calc(){
   return { subtotal, descuento, detalles, conDesc, envio, total: conDesc + envio, ciudad, frascos, descCodigo };
 }
 
+function envioGratisConUnFrasco30(){
+  const pedidoOriginal=pedido;
+  try{
+    pedido=pedidoOriginal.map(i=>Object.assign({},i));
+    const item30=pedido.find(i=>i.t==="30");
+    if(item30) item30.q+=1;
+    else pedido.push({n:"__prueba_envio_gratis__",t:"30",q:1});
+    return calc().conDesc>=CONFIG.envioGratisDesde;
+  }finally{pedido=pedidoOriginal;}
+}
+
 function renderCarrito(){
   const cont = document.getElementById("itemsCarrito");
   const pie = document.getElementById("pieCarrito");
@@ -2139,13 +2326,18 @@ function renderCarrito(){
   const c = calc();
   const falta = CONFIG.envioGratisDesde - c.conDesc;
   const pctBarra = Math.min(100, (c.conDesc / CONFIG.envioGratisDesde) * 100);
+  const fraseEnvio = falta <= 0
+    ? `<b>🎉 ¡FELICIDADES! Tu envío es GRATIS a cualquier parte de Ecuador.</b>`
+    : falta <= CONFIG.precios["30"]
+      ? (envioGratisConUnFrasco30()
+        ? `<b>🔥 ¡Estás a solo ${dinero(falta)} (1 frasco de 30 ml) del ENVÍO GRATIS!</b>`
+        : `<b>🔥 ¡Estás a solo ${dinero(falta)} del ENVÍO GRATIS!</b>`)
+      : `🚚 ¡Te faltan <b>${dinero(falta)}</b> para tener <b>ENVÍO GRATIS</b>!`;
   const ciudadActual = document.getElementById("ciudad") ? document.getElementById("ciudad").value : "guayaquil";
 
   pie.innerHTML = `
     <div class="envio-gratis">
-      ${falta > 0
-        ? `Te faltan <b>${dinero(falta)}</b> para el <b>envío gratis</b> 🚚`
-        : `<b>¡Envío gratis desbloqueado!</b> 🎉`}
+      ${fraseEnvio}
       <div class="progreso"><i style="width:${pctBarra}%"></i></div>
     </div>
     <label for="ciudad" class="etiqueta-sel">Ciudad de envío</label>
@@ -2435,7 +2627,7 @@ function mostrarReporteDiagnostico(id,pruebas){
 async function ejecutarDiagnostico(){
   const pruebas=[];
   const agregar=(estado,titulo,detalle)=>pruebas.push({estado,titulo,detalle});
-  const requeridos=["productos","buscador","modalCuerpo","overlayProducto","panelCarrito","itemsCarrito","pieCarrito","recoPanelTest","recoPanelChat","recoResultadoTest","recoChatMensajes","videoPropio","waHeader","waFooter"];
+  const requeridos=["productos","buscador","modalCuerpo","overlayProducto","panelCarrito","itemsCarrito","pieCarrito","recoPanelTest","recoPanelChat","recoPanelQuiz","formQuizRapido","recoResultadoTest","recoChatMensajes","topEcuador","filtrosUso","pagos-entregas","videoPropio","waHeader","waFooter"];
   const faltan=requeridos.filter(id=>!document.getElementById(id));
   agregar(faltan.length?"error":"ok","Estructura principal",faltan.length?`Faltan elementos: ${faltan.join(", ")}`:`Están presentes los ${requeridos.length} elementos principales.`);
 
@@ -2453,7 +2645,7 @@ async function ejecutarDiagnostico(){
   const tamanos=["30","50","100"],preciosOk=tamanos.every(t=>Number.isFinite(CONFIG.precios[t])&&CONFIG.precios[t]>0);
   agregar(preciosOk?"ok":"error","Precios y tamaños",preciosOk?"Los precios de 30, 50 y 100 ml están configurados.":"Falta un precio válido de 30, 50 o 100 ml.");
 
-  const funciones=["abrirProducto","renderCarrito","enviarWhatsApp","prepararPedidoTikTok","resolverTestPerfume","responderChatRecomendador"];
+  const funciones=["abrirProducto","renderCarrito","enviarWhatsApp","prepararPedidoTikTok","resolverTestPerfume","responderChatRecomendador","enviarQuizRapido","pintarTopEcuador","setFiltroUso"];
   const faltanFunciones=funciones.filter(n=>typeof window[n]!=="function");
   agregar(faltanFunciones.length?"error":"ok","Funciones de la tienda",faltanFunciones.length?`No se encontraron: ${faltanFunciones.join(", ")}`:"Compra, catálogo y recomendador están disponibles.");
 
@@ -2562,6 +2754,7 @@ function irArriba(){ window.scrollTo({ top:0, behavior:"smooth" }); }
     if(refUrl){ const r0 = referido(); if(r0) setTimeout(() => toast("👋 ¡Hola! Llegas recomendado por " + r0), 1200); }
   } catch(e){}
   pintarCatalogo();
+  pintarTopEcuador();
   renderCarrito();
   engancharLikes(document);
 
