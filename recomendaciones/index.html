@@ -195,6 +195,7 @@ p.conoce-p{color:#d7d2c9;font-size:.88rem;line-height:1.65;margin-bottom:10px}
 .resena .pie{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:6px}
 .resena .pie .like{padding:4px 9px;font-size:.7rem}
 .resenas-vacio{grid-column:1/-1;text-align:center;color:var(--tenue);font-size:.86rem;padding:26px 18px;border:1px dashed #333;border-radius:var(--radio)}
+.contador-resenas{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:0 auto 14px;padding:7px 14px;border:1px solid rgba(201,162,39,.4);border-radius:99px;background:rgba(201,162,39,.08);color:var(--oro-claro);font-size:.78rem;font-weight:800}
 .resena-form{background:#141414;border:1px solid var(--linea);border-radius:var(--radio);padding:18px;max-width:760px;margin:0 auto}
 .resena-form h3{font-size:.9rem;color:var(--oro);margin-bottom:12px}
 .resena-form .campos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
@@ -254,6 +255,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
   <section class="bloque contenedor" id="recomendaciones">
     <div class="titulo-sec">
       <h2>Lo que dicen nuestros clientes</h2>
+      <p class="contador-resenas" id="contadorResenas" role="status" aria-live="polite">Cargando recomendaciones…</p>
       <p>Recomendaciones reales de quienes ya pidieron. Puedes dar ❤ a las que te sirvan y dejar la tuya.</p>
     </div>
     <div class="resenas" id="listaResenas"></div>
@@ -492,6 +494,11 @@ function pintarResenas(){
   const publicas = resenasPublicas !== null ? RESENAS.concat(remotas) : RESENAS;
   const todas = publicas.map((r,i) => Object.assign({ id:"r-" + i, publicada:true }, r))
     .concat(resenasLocales().map((r,i) => Object.assign({}, r, { id:"l-" + i, publicada:false })));
+  const contador = document.getElementById("contadorResenas");
+  if(contador){
+    const total = publicas.length;
+    contador.textContent = `${total} ${total === 1 ? "recomendación publicada" : "recomendaciones publicadas"}`;
+  }
   if(!todas.length){
     cont.innerHTML = `<div class="resenas-vacio">
       Todavía no hay recomendaciones publicadas.<br><b style="color:#e8ca62">Sé el primero:</b> escribe la tuya abajo y la publicamos.
