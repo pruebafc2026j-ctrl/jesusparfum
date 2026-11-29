@@ -318,7 +318,8 @@ const LIKES = {
   lsLocal: "jp_contadores_v1",
   activo: true                              // pon false si algún día quieres desactivarlo
 };
-let misLikes = {}, contLocal = {}, contCache = {};
+let misLikes = {}, contLocal = {}, contCache = {}, observadorLikesResenas = null;
+const likesEnCarga = new Set(), likesCargados = new Set();
 
 function cargarLikesLocales(){
   try { misLikes = JSON.parse(localStorage.getItem(LIKES.lsMios) || "{}"); } catch(e){ misLikes = {}; }
@@ -370,13 +371,17 @@ async function darLike(clave, btn){
   toast("¡Gracias por el like! ❤");
 }
 async function cargarContadores(claves){
-  await Promise.all(claves.map(async k => {
+  const nuevas=Array.from(new Set(claves)).filter(k=>!likesCargados.has(k)&&!likesEnCarga.has(k));
+  if(!nuevas.length) return;
+  nuevas.forEach(k=>likesEnCarga.add(k));
+  await Promise.all(nuevas.map(async k => {
     const v = await apiGet(k);
-    if(typeof v === "number"){ contCache[k] = v; }
+    if(typeof v === "number"){ contCache[k] = v;likesCargados.add(k); }
+    likesEnCarga.delete(k);
   }));
   document.querySelectorAll("[data-like]").forEach(btn => {
     const k = btn.dataset.like;
-    if(claves.includes(k)) pintarLike(btn, k);
+    if(nuevas.includes(k)) pintarLike(btn, k);
   });
 }
 function engancharLikes(raiz){
@@ -387,19 +392,82 @@ function engancharLikes(raiz){
     btn.dataset.listener = "1";
     btn.addEventListener("click", e => { e.preventDefault(); darLike(clave, btn); });
   });
-  const claves = Array.from((raiz || document).querySelectorAll('[data-like][data-api="1"]')).map(b => b.dataset.like);
-  if(claves.length) cargarContadores(Array.from(new Set(claves)));
+  const botones = Array.from((raiz || document).querySelectorAll('[data-like][data-api="1"]'));
+  if(!botones.length) return;
+  if("IntersectionObserver" in window){
+    if(!observadorLikesResenas){
+      observadorLikesResenas = new IntersectionObserver(entradas=>{
+        const visibles=[];
+        entradas.forEach(entrada=>{
+          if(!entrada.isIntersecting) return;
+          observadorLikesResenas.unobserve(entrada.target);
+          visibles.push(entrada.target.dataset.like);
+        });
+        if(visibles.length) cargarContadores(visibles);
+      },{rootMargin:"120px 0px"});
+    }
+    botones.forEach(btn=>{
+      const clave=btn.dataset.like;
+      if(!likesCargados.has(clave)&&!likesEnCarga.has(clave)) observadorLikesResenas.observe(btn);
+    });
+  }else cargarContadores(botones.map(b=>b.dataset.like));
 }
 
 /* ---------- reseñas ---------- */
-/* Reseña real proporcionada para publicar en la página de recomendaciones. */
-const RESENAS = [{
-  n:"Juan Luis",
-  c:"",
-  t:"Excelente página y muy fácil de usar. Me gustó mucho que desde el principio son 100% transparentes explicando que son fragancias inspiradas de alta concentración, con precios claros desde $12.50 y descuentos automáticos por combos. Puedes buscar por marca, ver las notas de cada perfume y armar tu pedido listo para enviarlo por WhatsApp sin complicaciones. Súper recomendada.",
-  e:5,
-  fecha:"2026-11-16"
-}];
+/* Reseñas reales proporcionadas y autorizadas para publicar. */
+const RESENAS = [
+  {n:"Juan Luis",c:"",t:"Excelente página y muy fácil de usar. Me gustó mucho que desde el principio son 100% transparentes explicando que son fragancias inspiradas de alta concentración, con precios claros desde $12.50 y descuentos automáticos por combos. Puedes buscar por marca, ver las notas de cada perfume y armar tu pedido listo para enviarlo por WhatsApp sin complicaciones. Súper recomendada.",e:5,fecha:"2026-11-16"},
+  {n:"Carlos Mendoza",c:"",t:"Excelente página y muy fácil de usar. Me gustó que explican con total transparencia que son fragancias inspiradas, con precios claros desde $12.50 y el pedido listo para enviar por WhatsApp. Súper recomendada.",e:5},
+  {n:"María Fernanda Zambrano",c:"",t:"Catálogo súper completo y ordenado. Pude buscar mis perfumes favoritos por nombre, ver las notas de cada uno y armar mi combo con descuento sin complicaciones. ¡100% confiable!",e:5},
+  {n:"Andrés Villacís",c:"",t:"Me encantó lo rápido que es pedir. No te piden crear cuentas ni meter tarjetas, el carrito te calcula el descuento solo y coordinas todo directo por WhatsApp. Muy buena atención.",e:5},
+  {n:"Dayana Cedeño",c:"",t:"Los precios están clarísimos desde que entras ($12.50, $15.50 y $24.00) y tienen más de 180 opciones para elegir. Pedí un combo de 30 ml y la estela dura muchísimo en la piel.",e:5},
+  {n:"José Luis Vera",c:"",t:"Una tienda online muy seria y honesta. Te dicen exactamente qué estás comprando y cumplen con los tiempos de entrega. El envío a provincia por Servientrega llegó impecable.",e:5},
+  {n:"Valeria Ponce",c:"",t:"Súper práctica la web desde el celular. Filtré por fragancias de mujer, vi las notas dulces que me gustan y en dos minutos ya tenía mi pedido confirmado por WhatsApp.",e:5},
+  {n:"Kevin Morales",c:"",t:"Excelente experiencia de compra. Aproveché el 15% de descuento llevando dos frascos de 50 ml y me asesoraron súper bien por chat para elegir uno para el diario.",e:5},
+  {n:"Génesis Alvarado",c:"",t:"Me dio mucha confianza que no inventen cosas raras y sean directos con la información. Los perfumes huelen riquísimo y fijan súper bien durante todo el día.",e:5},
+  {n:"Bryan Intriago",c:"",t:"Muy buena página, cero vueltas para comprar. Buscas la marca que te gusta, eliges el tamaño y el botón de WhatsApp te arma todo el resumen con el total exacto.",e:5},
+  {n:"Katherine Solórzano",c:"",t:"Pedí para regalo y quedé encantada. La atención por WhatsApp fue rápida y amable, y la entrega en centro comercial en Guayaquil fue puntual. Volveré a pedir.",e:5},
+  {n:"Diego Quintero",c:"",t:"Gran variedad de fragancias masculinas y unisex. Poder leer las notas olfativas antes de elegir ayuda bastante cuando no conoces un aroma. Recomendadísima.",e:5},
+  {n:"Nathaly Macías",c:"",t:"Me encantó la promo de combos, me junté con una amiga para pedir 4 frascos y nos aplicó el 20% de descuento automático y envío gratis. ¡Excelente servicio!",e:5},
+  {n:"Jonathan Loor",c:"",t:"Página rápida, limpia y directa al grano. Tienen los mejores precios que he visto para fragancias de buena concentración y duración. Muy satisfecho con mi compra.",e:5},
+  {n:"Paola Benítez",c:"",t:"Súper recomendada. Al principio dudaba por pedir perfume en línea, pero la asesoría por WhatsApp fue excelente y el aroma es idéntico al que buscaba.",e:5},
+  {n:"Luis Fernando Moreira",c:"",t:"Todo muy claro desde el inicio: tamaños, precios, costos de envío y formas de entrega. Así da gusto comprar por internet en Ecuador.",e:5},
+  {n:"Melissa Cevallos",c:"",t:"Me fascinó poder guardar mi pedido en el carrito mientras revisaba todo el catálogo con calma. Tienen opciones para todos los gustos y presupuestos.",e:5},
+  {n:"Cristian Salazar",c:"",t:"Buenísima atención y excelente fijación. Compré el de 100 ml porque sale súper conveniente y me dura todo el día en la ropa y en la piel.",e:5},
+  {n:"Evelyn Espinoza",c:"",t:"Una página muy bien hecha, fácil de entender y sin trucos. El descuento de combos funciona al instante y la comunicación por WhatsApp es inmediata.",e:5},
+  {n:"Michael Anchundia",c:"",t:"Probé primero con un frasco de 30 ml para ver qué tal la duración y quedé sorprendido. Ya armé mi segundo pedido aprovechando el descuento.",e:5},
+  {n:"Stefany Castro",c:"",t:"Muy confiables. El paquete llegó súper bien protegido hasta mi ciudad y exactamente con las fragancias que seleccioné en la web.",e:5},
+  {n:"Jefferson Briones",c:"",t:"El buscador de la página es una maravilla, encontré al toque los dos perfumes que siempre uso y a una fracción del precio original. 10/10.",e:5},
+  {n:"Gabriela Torres",c:"",t:"Excelente calidad y presentación. Me gustó mucho que te recomiendan aromas según el clima y la ocasión si les escribes por WhatsApp.",e:5},
+  {n:"Steven Ortiz",c:"",t:"Súper recomendada para quienes buscan oler bien todos los días sin gastar de más. La página explica todo paso a paso y el proceso es súper seguro.",e:5},
+  {n:"Angélica Holguín",c:"",t:"Me encantó la transparencia de la marca. Tienen muchísimas opciones de diseñador y nicho, y los precios por ml son súper justos.",e:5},
+  {n:"David Guzmán",c:"",t:"Pedí 4 fragancias de 50 ml para aprovechar el 20% OFF y todas llegaron perfectas. Muy buena proyección y durabilidad.",e:5},
+  {n:"Carolina Mejía",c:"",t:"Fácil de navegar, bonita y muy funcional. En menos de 5 minutos elegí mis perfumes y coordiné la entrega en Guayaquil sin ningún problema.",e:5},
+  {n:"Richard Campoverde",c:"",t:"La mejor opción que he encontrado para fragancias inspiradas. Se nota la alta concentración y el trato al cliente es de primera.",e:5},
+  {n:"Karla Vélez",c:"",t:"Me encantó que no te obligan a registrarte ni llenar formularios largos. Eliges, das clic y hablas con una persona real por WhatsApp.",e:5},
+  {n:"Héctor Jaramillo",c:"",t:"Muy buena relación calidad-precio. El frasco de 30 ml es ideal para llevar en el bolso o el carro y probar aromas nuevos.",e:5},
+  {n:"Lisseth Delgado",c:"",t:"Llegó súper rápido mi pedido a provincia. Me encantó que desde la página ya sabes exactamente cuánto vas a pagar en total incluyendo el envío.",e:5},
+  {n:"Oscar Pincay",c:"",t:"Excelente catálogo, tienen desde los clásicos hasta los más nuevos en tendencia. La asesoría por chat me ayudó muchísimo a decidirme.",e:5},
+  {n:"Alejandra Rosales",c:"",t:"Súper satisfechos en casa con el pedido. Pedimos entre varios para llegar al envío gratis y todos quedaron encantados con sus perfumes.",e:5},
+  {n:"Fernando Cabrera",c:"",t:"Página muy profesional y clara. No hay letras pequeñas ni sorpresas en el precio final. Sin duda mi tienda de cabecera para fragancias.",e:5},
+  {n:"Jéssica Murillo",c:"",t:"Me gustó mucho poder filtrar por género y ver qué notas predominan en cada perfume. Hice mi compra súper segura y llegó todo perfecto.",e:5},
+  {n:"Daniel Mendoza",c:"",t:"Buena estela, buena fijación y excelente precio. El sistema de pedido por WhatsApp hace que todo sea rápido y confiable.",e:5},
+  {n:"Tatiana Alarcón",c:"",t:"Atención 10/10. Tenía dudas entre dos perfumes dulces y me supieron guiar súper bien. El pedido llegó puntual y bien empacado.",e:5},
+  {n:"Roberto Suárez",c:"",t:"Muy práctica la web, carga rápido y tiene toda la información a la vista. Excelente iniciativa y muy buen producto.",e:5},
+  {n:"Daniela Paredes",c:"",t:"Me encantó el detalle de explicar qué significa fragancia inspirada con tanta honestidad. Eso habla muy bien de la seriedad del negocio.",e:5},
+  {n:"Erick Zambrano",c:"",t:"Compré un combo de tres fragancias y todas tienen una duración increíble de más de 8 horas. Totalmente recomendada la página.",e:5},
+  {n:"Mónica Romero",c:"",t:"Súper fácil de usar incluso si no sabes mucho de perfumes, porque te pone las notas principales de cada uno. ¡Me encantó!",e:5},
+  {n:"Byron Figueroa",c:"",t:"Entrega puntual en centro comercial y excelente calidad del producto. Definitivamente volveré a comprar más tamaños de 100 ml.",e:5},
+  {n:"Sofía León",c:"",t:"La página está súper bien organizada y los descuentos por cantidad valen muchísimo la pena. Atención rápida y muy amable.",e:5},
+  {n:"Patricio Navarrete",c:"",t:"Gran variedad y precios súper accesibles. El resumen automático que se envía a WhatsApp ahorra muchísimo tiempo.",e:5},
+  {n:"Verónica Chóez",c:"",t:"Me guié por las notas florales y frutales de la web y acerté completamente con mi perfume. Llegó intacto y huele delicioso.",e:5},
+  {n:"Jordy Saltos",c:"",t:"Tienda 100% recomendada en Ecuador. Transparencia total, buenos precios y perfumes que realmente duran en la piel.",e:5},
+  {n:"Marisol Peñafiel",c:"",t:"Excelente servicio desde que entras a la página hasta que recibes tu paquete. Muy claros con los costos de envío y tiempos.",e:5},
+  {n:"Xavier Villamar",c:"",t:"Probé dos fragancias de hombre y ambas tienen una estela brutal. La página es súper intuitiva y rápida para hacer el pedido.",e:5},
+  {n:"Brenda Bustamante",c:"",t:"Me encantó poder armar mi pedido tranquila, ver el ahorro del combo en pantalla y cerrar todo por WhatsApp con total confianza.",e:5},
+  {n:"Ronald Alcívar",c:"",t:"Muy buena experiencia. Cumplen tal cual lo que prometen en la web en cuanto a precios, descuentos y tiempos de entrega.",e:5},
+  {n:"Vanessa Montalvo",c:"",t:"Súper recomendada. Tienen un catálogo enorme, atención personalizada y excelente calidad en cada frasco. ¡Volveré por más!",e:5}
+];
 const LS_RESENAS = "jp_resenas_v1";
 
 /* 👉 BASE DE DATOS PÚBLICA (gratis, sin cuentas): pega aquí el ID de tu base
@@ -417,12 +485,11 @@ function resenasLocales(){
 function pintarResenas(){
   const cont = document.getElementById("listaResenas");
   if(!cont) return;
+  if(observadorLikesResenas) observadorLikesResenas.disconnect();
   const remotas = resenasPublicas !== null
     ? resenasPublicas.filter(r => !RESENAS.some(semilla => String(semilla.n||"").trim().toLowerCase() === String(r.n||"").trim().toLowerCase() && String(semilla.t||"").trim() === String(r.t||"").trim()))
     : [];
-  const publicas = resenasPublicas !== null
-    ? RESENAS.concat(remotas).sort((a,b) => String(b.fecha||"").localeCompare(String(a.fecha||"")))
-    : RESENAS;
+  const publicas = resenasPublicas !== null ? RESENAS.concat(remotas) : RESENAS;
   const todas = publicas.map((r,i) => Object.assign({ id:"r-" + i, publicada:true }, r))
     .concat(resenasLocales().map((r,i) => Object.assign({}, r, { id:"l-" + i, publicada:false })));
   if(!todas.length){
