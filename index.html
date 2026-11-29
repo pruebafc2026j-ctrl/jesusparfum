@@ -477,8 +477,8 @@ p.conoce-ej{color:var(--oro-claro);font-size:.82rem;line-height:1.6}
 .lista-totales p{display:flex;justify-content:space-between;padding:5px 0}
 .lista-totales .desc{color:#7ddc9a}
 .lista-totales .tot{font-size:1.05rem;font-weight:900;color:var(--oro);border-top:1px solid var(--linea);margin-top:6px;padding-top:10px}
-select#ciudad{width:100%;padding:11px;border-radius:9px;border:1.5px solid #2c2c2c;background:#161616;color:#fff;font-size:.83rem;margin-bottom:6px}
-select#ciudad:focus{border-color:var(--oro);outline:none}
+select#ciudad,select#puntoEntrega{width:100%;padding:11px;border-radius:9px;border:1.5px solid #2c2c2c;background:#161616;color:#fff;font-size:.83rem;margin-bottom:6px}
+select#ciudad:focus,select#puntoEntrega:focus{border-color:var(--oro);outline:none}
 .nota-corta{font-size:.7rem;color:var(--tenue);margin-bottom:12px;display:block}
 .btn-confirmar{width:100%;background:var(--verde);color:#04331a;border:0;padding:15px;border-radius:12px;font-weight:900;font-size:.92rem;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn-confirmar:hover{filter:brightness(1.07)}
@@ -1682,24 +1682,47 @@ function coincideFiltroUso(perfume,filtro){
    ===================================================================== */
 const LS_CARRITO = "jp_carrito_v1";
 const LS_CIUDAD  = "jp_ciudad_v1";
+const LS_PUNTO_ENTREGA = "jp_punto_entrega_v1";
 const LS_BANNER  = "jp_banner_v1";
+const PUNTOS_ENTREGA_GUAYAQUIL = ["San Marino","Policentro","CityMall","Riocentro Ceibos","Mall del Sur","Riocentro Sur","Albán Borja"];
 
 let pedido = [];
 let filtroActual = "todos";
 let filtroUsoActual = "todos";
 let query = "";
+let puntoGuayaquilGuardado = "";
 
+function ciudadEnvioActual(){
+  const selector = document.getElementById("ciudad");
+  if(selector) return selector.value;
+  try{
+    const guardada = localStorage.getItem(LS_CIUDAD);
+    if(guardada === "guayaquil" || guardada === "provincia") return guardada;
+  }catch(e){}
+  return "guayaquil";
+}
+function puntoGuayaquilActual(){
+  const selector = document.getElementById("puntoEntrega");
+  const elegido = selector ? selector.value : puntoGuayaquilGuardado;
+  return PUNTOS_ENTREGA_GUAYAQUIL.includes(elegido) ? elegido : "";
+}
 function guardar(){
   try{
     localStorage.setItem(LS_CARRITO, JSON.stringify(pedido));
-    localStorage.setItem(LS_CIUDAD, document.getElementById("ciudad") ? document.getElementById("ciudad").value : "guayaquil");
+    localStorage.setItem(LS_CIUDAD, ciudadEnvioActual());
+    const selectorPunto = document.getElementById("puntoEntrega");
+    if(selectorPunto) puntoGuayaquilGuardado = selectorPunto.value;
+    if(!PUNTOS_ENTREGA_GUAYAQUIL.includes(puntoGuayaquilGuardado)) puntoGuayaquilGuardado = "";
+    localStorage.setItem(LS_PUNTO_ENTREGA, puntoGuayaquilGuardado);
   }catch(e){}
 }
 function cargar(){
   try{
     const raw = localStorage.getItem(LS_CARRITO);
     if(raw){ const d = JSON.parse(raw); if(Array.isArray(d)) pedido = d.filter(i => i && i.n && i.t && CONFIG.precios[i.t]); }
-  }catch(e){ pedido = []; }
+    const puntoGuardado = localStorage.getItem(LS_PUNTO_ENTREGA);
+    puntoGuayaquilGuardado = PUNTOS_ENTREGA_GUAYAQUIL.includes(puntoGuardado) ? puntoGuardado : "";
+  }catch(e){ pedido = []; puntoGuayaquilGuardado = ""; }
 }
 
 /* =====================================================================
@@ -2264,7 +2287,8 @@ function calc(){
     if(mejor && max >= CONFIG.minimoDesc15) evaluar(mejor, grupos[mejor]);
   }
 
-  const ciudad = document.getElementById("ciudad") ? document.getElementById("ciudad").value : "guayaquil";
+  const ciudad = ciudadEnvioActual();
+  const puntoEntrega = ciudad === "guayaquil" ? puntoGuayaquilActual() : "";
   let conDesc = subtotal - descuento;
   let descCodigo = 0;
   if(codigoAplicado && codigoValido(codigoAplicado)){
@@ -2273,7 +2297,7 @@ function calc(){
   }
   const envioGratis = ciudad === "guayaquil" && conDesc >= CONFIG.envioGratisDesde;
   const envio = envioGratis ? 0 : CONFIG.envio[ciudad];
-  return { subtotal, descuento, detalles, conDesc, envio, envioGratis, total: conDesc + envio, ciudad, frascos, descCodigo };
+  return { subtotal, descuento, detalles, conDesc, envio, envioGratis, total: conDesc + envio, ciudad, puntoEntrega, frascos, descCodigo };
 }
 
 function envioGratisConUnFrasco30(){
@@ -2337,7 +2361,7 @@ function renderCarrito(){
           ? `<b>🔥 ¡Estás a solo ${dinero(falta)} (1 frasco de 30 ml) del ENVÍO GRATIS en Guayaquil!</b>`
           : `<b>🔥 ¡Estás a solo ${dinero(falta)} del ENVÍO GRATIS en Guayaquil!</b>`)
         : `🚚 ¡Te faltan <b>${dinero(falta)}</b> para tener <b>ENVÍO GRATIS en Guayaquil</b>!`;
-  const ciudadActual = document.getElementById("ciudad") ? document.getElementById("ciudad").value : "guayaquil";
+  const ciudadActual = ciudadEnvioActual();
 
   pie.innerHTML = `
     <div class="envio-gratis">
@@ -2349,6 +2373,12 @@ function renderCarrito(){
       <option value="guayaquil"${ciudadActual === "guayaquil" ? " selected" : ""}>Guayaquil (centros comerciales) — ${dinero(CONFIG.envio.guayaquil)} · gratis desde ${dinero(CONFIG.envioGratisDesde)}</option>
       <option value="provincia"${ciudadActual === "provincia" ? " selected" : ""}>Otra provincia (Servientrega) — ${dinero(CONFIG.envio.provincia)} · tarifa fija</option>
     </select>
+    ${soloGuayaquil ? `<label for="puntoEntrega" class="etiqueta-sel">Punto de entrega acordado</label>
+    <select id="puntoEntrega" onchange="guardar();renderCarrito()" required aria-required="true">
+      <option value=""${c.puntoEntrega ? "" : " selected"}>Selecciona un centro comercial</option>
+      ${PUNTOS_ENTREGA_GUAYAQUIL.map(p => `<option value="${esc(p)}"${c.puntoEntrega === p ? " selected" : ""}>${esc(p)}</option>`).join("")}
+    </select>
+    <span class="nota-corta">Elige el punto donde coordinaremos la entrega, por ejemplo Albán Borja.</span>` : ""}
     <span class="nota-corta">${soloGuayaquil ? `Envío gratis desde ${dinero(CONFIG.envioGratisDesde)} después del descuento, solo en Guayaquil.` : `Envío provincial fijo: ${dinero(CONFIG.envio.provincia)} por Servientrega; no aplica envío gratis.`}</span>
     ${genAlEnviar ? `<p class="desc" style="margin:8px 0 0"><span>🎁 Al enviar se incluirá un código para tu cliente</span><button class="btn-mini" onclick="quitarGen()">Quitar</button></p>` : ""}
     <div class="fila-codigo">
@@ -2361,7 +2391,8 @@ function renderCarrito(){
       <p><span>Subtotal (${c.frascos} ${c.frascos === 1 ? "frasco" : "frascos"})</span><span>${dinero(c.subtotal)}</span></p>
       ${c.detalles.map(d => `<p class="desc"><span>Descuento ${d.pct}% · ${d.c} × ${d.tam} ml</span><span>−${dinero(d.d)}</span></p>`).join("")}
       ${c.descCodigo ? `<p class="desc"><span>Código ${codigoAplicado} (−${CONFIG.descuentoCodigo}%)</span><span>−${dinero(c.descCodigo)}</span></p>` : ""}
-      <p><span>Envío ${c.ciudad === "guayaquil" ? "(Guayaquil · centros comerciales)" : "(Provincia)"}</span><span>${c.envio === 0 ? "GRATIS" : dinero(c.envio)}</span></p>
+      <p><span>Envío ${c.ciudad === "guayaquil" ? "(Guayaquil)" : "(Provincia)"}</span><span>${c.envio === 0 ? "GRATIS" : dinero(c.envio)}</span></p>
+      ${c.ciudad === "guayaquil" ? `<p><span>Punto acordado</span><span>${esc(c.puntoEntrega || "Selecciona uno")}</span></p>` : ""}
       <p class="tot"><span>TOTAL</span><span>${dinero(c.total)}</span></p>
     </div>
     <div class="checkout-opciones" aria-label="Elige dónde enviar tu pedido">
@@ -2414,7 +2445,8 @@ function crearMensajePedido(canal){
   m += `Subtotal: ${dinero(c.subtotal)}\n`;
   c.detalles.forEach(d => { m += `Descuento ${d.pct}% (${d.c} frascos de ${d.tam} ml): −${dinero(d.d)}\n`; });
   if(c.descCodigo) m += `Código ${codigoAplicado} (−${CONFIG.descuentoCodigo}%): −${dinero(c.descCodigo)}\n`;
-  m += `Envío (${c.ciudad === "guayaquil" ? "Guayaquil — centros comerciales" : "Servientrega — provincia"}): ${c.envio === 0 ? "GRATIS" : dinero(c.envio)}\n`;
+  m += `Envío (${c.ciudad === "guayaquil" ? "Guayaquil" : "Servientrega — provincia"}): ${c.envio === 0 ? "GRATIS" : dinero(c.envio)}\n`;
+  if(c.ciudad === "guayaquil") m += `📍 Punto de entrega acordado: ${c.puntoEntrega || "Por seleccionar"}\n`;
   m += `${resaltar(`TOTAL: ${dinero(c.total)}`)}\n\n`;
   /* GENERA-2: incluye un código al azar en el mensaje enviado por cualquier canal. */
   if(genAlEnviar){
@@ -2429,8 +2461,18 @@ function crearMensajePedido(canal){
   if(c.descCodigo) marcarUsado(codigoAplicado);
   return m;
 }
+function validarPuntoGuayaquil(){
+  const ciudad = document.getElementById("ciudad");
+  if(!ciudad || ciudad.value !== "guayaquil") return true;
+  const selector = document.getElementById("puntoEntrega");
+  if(selector && PUNTOS_ENTREGA_GUAYAQUIL.includes(selector.value)) return true;
+  toast("Selecciona el punto de entrega acordado para Guayaquil.");
+  if(selector) selector.focus();
+  return false;
+}
 function enviarWhatsApp(){
   if(!pedido.length){ toast("Agrega al menos una fragancia 😉"); return; }
+  if(!validarPuntoGuayaquil()) return;
   const panelMensaje = document.getElementById("respaldoTikTok");
   const estado = document.getElementById("estadoTikTok");
   if(panelMensaje) panelMensaje.hidden = true;
@@ -2440,6 +2482,7 @@ function enviarWhatsApp(){
 }
 function prepararPedidoTikTok(){
   if(!pedido.length){ toast("Agrega al menos una fragancia 😉"); return; }
+  if(!validarPuntoGuayaquil()) return;
   const mensaje = crearMensajePedido("tiktok");
   const estado = document.getElementById("estadoTikTok");
   const panelMensaje = document.getElementById("respaldoTikTok");
