@@ -894,7 +894,6 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       <div class="titulo-sec">
         <h2>Nuestro catálogo</h2>
         <p>Busca por nombre o marca. Toca una fragancia para ver notas, duración y tamaños. <a class="reco-inline" href="#elige-perfume">¿No sabes cuál elegir? Haz el test.</a></p>
-        <p id="likesTotalesCatalogo" style="margin-top:8px;color:var(--oro-claro);font-size:.82rem;font-weight:700">❤️ 50 likes reales acumulados entre todas las fragancias.</p>
       </div>
     </div>
 
@@ -2354,6 +2353,11 @@ async function apiHit(clave){
 function valorMostrado(clave){
   const cache = contCache[clave];
   const local = contLocal[clave] || 0;
+  if(clave === "tienda"){
+    // El total confirmado es 50; la API de la tienda mostraba 12 antes del ajuste.
+    const apiInicial=12,totalInicial=50,actualApi=typeof cache === "number"?cache:apiInicial;
+    return totalInicial + Math.max(0,actualApi-apiInicial);
+  }
   if(typeof cache === "number") return Math.max(cache, local);
   return local;
 }
