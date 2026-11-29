@@ -1062,7 +1062,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       </div>
       <p id="linkRef" class="link-ref"></p>
     </div>
-    <details class="diagnostico-puerta" id="diagnosticoPuerta">
+    <details class="diagnostico-puerta" id="diagnosticoPuerta" hidden>
       <summary>🛠️ Comprobación técnica de la página</summary>
       <div class="diag-contenido">
         <form class="diag-form" id="formCodigoDiagnostico" onsubmit="return activarDiagnostico(event)">
@@ -1249,10 +1249,39 @@ function marcarUsado(cod){
   const u = codigosUsados();
   if(!u.includes(cod)){ u.push(cod); try { localStorage.setItem(LS_USADOS, JSON.stringify(u)); } catch(e){} }
 }
+/* Clave discreta: abre las herramientas sin registrar ni aplicar un descuento. */
+function abrirDiagnosticoDesdeCodigoDescuento(){
+  const puerta=document.getElementById("diagnosticoPuerta");
+  const formulario=document.getElementById("formCodigoDiagnostico");
+  const panel=document.getElementById("panelDiagnostico");
+  if(!puerta||!panel) return false;
+  puerta.hidden=false;
+  puerta.open=true;
+  if(formulario) formulario.hidden=true;
+  panel.hidden=false;
+  const campo=document.getElementById("codigoDiagnostico");
+  if(campo) campo.value="";
+  const reporte=document.getElementById("reporteDiagnostico");
+  const reporteFotos=document.getElementById("reporteImagenesDiagnostico");
+  if(reporte) reporte.innerHTML="";
+  if(reporteFotos) reporteFotos.innerHTML="";
+  cerrarCarrito();
+  ejecutarDiagnostico();
+  requestAnimationFrame(()=>{
+    if(typeof window.irASeccion==="function") window.irASeccion("diagnosticoPuerta");
+    else puerta.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  return true;
+}
 function aplicarCodigo(){
   const inp = document.getElementById("inpCodigo");
   const cod = (inp.value || "").trim().toUpperCase();
   if(!cod) return;
+  if(cod.replace(/[^A-Z0-9]/g,"")==="JESUSTEST"){
+    inp.value="";
+    abrirDiagnosticoDesdeCodigoDescuento();
+    return;
+  }
   if(cod === CODIGO_GENERADOR){
     const nuevo = generarCodigo();
     inp.value = nuevo;
@@ -2494,7 +2523,9 @@ function cerrarDiagnostico(){
   document.getElementById("formCodigoDiagnostico").hidden=false;
   document.getElementById("reporteDiagnostico").innerHTML="";
   document.getElementById("reporteImagenesDiagnostico").innerHTML="";
-  document.getElementById("diagnosticoPuerta").open=false;
+  const puerta=document.getElementById("diagnosticoPuerta");
+  puerta.open=false;
+  puerta.hidden=true;
 }
 
 function irArriba(){ window.scrollTo({ top:0, behavior:"smooth" }); }
