@@ -392,9 +392,14 @@ function engancharLikes(raiz){
 }
 
 /* ---------- reseñas ---------- */
-/* 👉 PON AQUÍ TUS RESEÑAS REALES cuando las tengas (esta es la página de recomendaciones):
-   { n:"Nombre", c:"Ciudad", t:"texto", e:5 }                                  */
-const RESENAS = [];
+/* Reseña real proporcionada para publicar en la página de recomendaciones. */
+const RESENAS = [{
+  n:"Juan Luis",
+  c:"",
+  t:"Excelente página y muy fácil de usar. Me gustó mucho que desde el principio son 100% transparentes explicando que son fragancias inspiradas de alta concentración, con precios claros desde $12.50 y descuentos automáticos por combos. Puedes buscar por marca, ver las notas de cada perfume y armar tu pedido listo para enviarlo por WhatsApp sin complicaciones. Súper recomendada.",
+  e:5,
+  fecha:"2026-11-16"
+}];
 const LS_RESENAS = "jp_resenas_v1";
 
 /* 👉 BASE DE DATOS PÚBLICA (gratis, sin cuentas): pega aquí el ID de tu base
@@ -412,7 +417,12 @@ function resenasLocales(){
 function pintarResenas(){
   const cont = document.getElementById("listaResenas");
   if(!cont) return;
-  const publicas = (resenasPublicas !== null ? resenasPublicas : RESENAS);
+  const remotas = resenasPublicas !== null
+    ? resenasPublicas.filter(r => !RESENAS.some(semilla => String(semilla.n||"").trim().toLowerCase() === String(r.n||"").trim().toLowerCase() && String(semilla.t||"").trim() === String(r.t||"").trim()))
+    : [];
+  const publicas = resenasPublicas !== null
+    ? RESENAS.concat(remotas).sort((a,b) => String(b.fecha||"").localeCompare(String(a.fecha||"")))
+    : RESENAS;
   const todas = publicas.map((r,i) => Object.assign({ id:"r-" + i, publicada:true }, r))
     .concat(resenasLocales().map((r,i) => Object.assign({}, r, { id:"l-" + i, publicada:false })));
   if(!todas.length){
