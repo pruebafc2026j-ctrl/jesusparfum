@@ -1057,7 +1057,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       <article class="entrega-card">
         <span class="entrega-icono" aria-hidden="true">🚚</span>
         <h3>Envíos a provincias</h3>
-        <p><b>$7.00</b> por Servientrega, a domicilio o para retirar en agencia, con número de guía. La tarifa provincial es fija; el envío gratis desde $50 aplica solo en Guayaquil.</p>
+        <p><b>$7.00</b> por Servientrega, a domicilio o para retirar en agencia, con número de guía. La tarifa provincial es fija; el envío gratis desde $60 aplica solo en Guayaquil.</p>
         <p>Tiempo estimado: <b>24 a 48 horas laborables</b>, según la ciudad y la ruta del courier.</p>
       </article>
     </div>
@@ -1329,7 +1329,7 @@ const CONFIG_BASE = {
   whatsapp: "593996428137",
   precios: { "30": 12.5, "50": 15.5, "100": 24 },
   envio: { guayaquil: 5.0, provincia: 7.0 },
-  envioGratisDesde: 50,
+  envioGratisDesde: 60,
   promoPorGrupo: true,
   minimoDesc15: 2,
   minimoDesc20: 4,
@@ -2898,7 +2898,7 @@ function aplicarDatosExcel(){
     };
   const reemplazarValores=valor=>String(valor)
     .replace(/\$(12\.50|15\.50|24\.00|5\.00|7\.00)(?!\d)/g,(_,monto)=>montos[monto])
-    .replace(/\$50(?:\.00)?(?!\d)/g,montoCorto(CONFIG.envioGratisDesde))
+    .replace(/\$(?:50|60)(?:\.00)?(?!\d)/g,montoCorto(CONFIG.envioGratisDesde))
     .replace(/\b15\s*%/g,`${porcentual(CONFIG.descuentoCombo15)}%`)
     .replace(/\b20\s*%/g,`${porcentual(CONFIG.descuentoCombo20)}%`)
     .replace(/\b5\s*%/g,`${porcentual(CONFIG.descuentoCodigo)}%`)
