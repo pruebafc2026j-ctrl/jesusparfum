@@ -2,9 +2,10 @@
    Guarda la tienda en el dispositivo: después de la primera visita,
    la página abre sin internet. Los enlaces a WhatsApp/TikTok y los
    datos en vivo (reseñas, contadores) sí necesitan conexión. */
-const CACHE = "jesusparfum-v15";
+const CACHE = "jesusparfum-v16";
 const CORE = [
   "./",
+  "datos-tienda.js",
   "recomendaciones/",
   "manifest.json",
   "icon-192.png",
@@ -33,6 +34,10 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return; // APIs externas: solo red
+  if (url.pathname.endsWith("/datos-tienda.js")) {
+    e.respondWith(fetch(req, {cache:"no-store"}).catch(() => caches.match(req)));
+    return;
+  }
   if (req.headers.has("Range")) return;        // rangos del video: solo red (no romper reproducción)
   if (req.destination === "video" || req.destination === "audio") return;
 
