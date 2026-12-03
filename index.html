@@ -574,6 +574,9 @@ select#ciudad:focus,select#puntoEntrega:focus{border-color:var(--oro);outline:no
 .frasco .like{position:absolute;top:9px;right:9px;z-index:5;padding:4px 8px;font-size:.66rem;background:rgba(20,20,20,.92)}
 .like .n[data-cero="1"]{display:none}
 .badge-top{position:absolute;top:9px;left:9px;z-index:5;background:linear-gradient(135deg,#e8ca62,#c9a227);color:#111;font-size:.62rem;font-weight:900;letter-spacing:.4px;padding:3px 8px;border-radius:99px;text-transform:uppercase;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.quick-add{display:flex;gap:5px;margin:8px 0 6px}
+.quick-add button{flex:1;min-width:0;background:#1a1a1a;border:1px solid #302b1b;color:#e8ca62;border-radius:8px;padding:6px 4px;font-size:.7rem;font-weight:800;cursor:pointer;transition:.15s}
+.quick-add button:hover{background:#c9a227;color:#111;border-color:#c9a227}
 .pagos-locales{margin:16px auto 0;max-width:760px;background:#141414;border:1px solid #2b2616;border-radius:14px;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;font-size:.8rem;color:#d7d2c9}
 .pagos-locales b{color:#e8ca62}
 
@@ -2077,6 +2080,10 @@ const TANDA = 48;   /* tarjetas que se dibujan por tanda (render progresivo) */
 
 const TOP_VENTAS_NUMS = new Set(["001","005","026","039","056","091","092","096","098","100","101","118"]);
 function ES_TOP_VENTA(p){ return TOP_VENTAS_NUMS.has(String(p.num)); }
+function agregarRapido(id, tam){
+  const p=CATALOGO.find(x=>x.id===id),tamano=String(tam);
+  if(p&&["30","50","100"].includes(tamano)) agregarAlPedido(p.n,tamano,1);
+}
 function tarjetaHTML(p){
   const f = fichaDe(p);
   const notas = f.notas ? f.notas : (f.sal ? `${f.sal} · ${f.cor||""}` : "Pirámide olfativa a pedido");
@@ -2091,6 +2098,11 @@ function tarjetaHTML(p){
         <h3>${esc(p.n)}</h3>
         <span class="card-fam">${esc(f.fam)}</span>
         <p class="card-notas">${esc(notas)}</p>
+        <div class="quick-add" role="group" aria-label="Agregar ${esc(p.n)} al pedido por tamaño">
+          <button type="button" onclick="agregarRapido(${p.id},'30')" aria-label="Agregar ${esc(p.n)} de 30 ml">+30 ml</button>
+          <button type="button" onclick="agregarRapido(${p.id},'50')" aria-label="Agregar ${esc(p.n)} de 50 ml">+50 ml</button>
+          <button type="button" onclick="agregarRapido(${p.id},'100')" aria-label="Agregar ${esc(p.n)} de 100 ml">+100 ml</button>
+        </div>
         <div class="card-pie">
           <span class="precio-desde">${dinero(CONFIG.precios["30"])}<small>desde 30 ml</small></span>
           <button class="btn-mini" onclick="abrirProducto(${p.id})">Ver más</button>
