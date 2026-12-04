@@ -580,6 +580,18 @@ select#ciudad:focus,select#puntoEntrega:focus{border-color:var(--oro);outline:no
 .pagos-locales{margin:16px auto 0;max-width:760px;background:#141414;border:1px solid #2b2616;border-radius:14px;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;font-size:.8rem;color:#d7d2c9}
 .pagos-locales b{color:#e8ca62}
 
+.float-meta{font-size:.72rem;font-weight:700;color:#ffe699;margin-left:4px;white-space:nowrap}
+.barra-envio-live{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:85;background:rgba(18,18,18,.96);border:1px solid rgba(201,162,39,.55);border-radius:99px;padding:8px 16px;display:none;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.6);cursor:pointer;backdrop-filter:blur(8px);max-width:92vw}
+.barra-envio-live.visible{display:inline-flex}
+.barra-envio-live .prog-track{display:block;width:76px;height:6px;background:#2a2a2a;border-radius:99px;overflow:hidden;flex-shrink:0}
+.barra-envio-live .prog-fill{display:block;height:100%;background:linear-gradient(90deg,#c9a227,#f3d97d);border-radius:99px;transition:width .25s ease}
+.barra-envio-live>span:last-child{font-size:.76rem;color:#f3efe6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra-envio-live b{color:#e8ca62}
+@media(max-width:860px){.barra-envio-live{display:none!important}}
+.card{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(201,162,39,.45);box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.quick-add button.ok{background:#238636!important;border-color:#2ea043!important;color:#fff!important}
+
 /* ---------- RECOMENDACIONES ---------- */
 .resenas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:18px}
 .resena{background:var(--panel);border:1px solid var(--linea);border-radius:var(--radio);padding:18px;display:flex;flex-direction:column;gap:8px}
@@ -1130,15 +1142,15 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
     <div class="precios">
       <div class="precio-card">
         <h3>30 ml</h3><div class="monto">$12.50</div><div class="ml">Ideal para probar</div>
-        <ul><li>Formato de bolsillo</li><li>Combos desde 2 frascos</li></ul>
+        <ul><li>Formato de bolsillo</li><li>Combo de 2–3 frascos del mismo tamaño: 15% OFF</li><li>Combo de 4+ frascos del mismo tamaño: <b>$10.00 c/u</b> (20% OFF)</li></ul>
       </div>
       <div class="precio-card">
         <h3>50 ml</h3><div class="monto">$15.50</div><div class="ml">Mejor relación calidad-precio</div>
-        <ul><li>Más ml y más rendimiento que el de 30 ml</li><li>Combos desde 2 frascos</li></ul>
+        <ul><li>Más ml y más rendimiento que el de 30 ml</li><li>Combo de 2–3 frascos del mismo tamaño: 15% OFF</li><li>Combo de 4+ frascos del mismo tamaño: <b>$12.40 c/u</b> (20% OFF)</li></ul>
       </div>
       <div class="precio-card destacado">
         <h3>100 ml</h3><div class="monto">$24.00</div><div class="ml">⭐ El más pedido</div>
-        <ul><li>El mejor precio por ml</li><li>Máxima duración</li><li>Combos desde 2 frascos</li></ul>
+        <ul><li>El mejor precio por ml</li><li>Máxima duración</li><li>Combo de 2–3 frascos del mismo tamaño: 15% OFF</li><li>Combo de 4+ frascos del mismo tamaño: <b>$19.20 c/u</b> (20% OFF)</li></ul>
       </div>
     </div>
     <div class="pagos-locales" aria-label="Métodos de pago aceptados">
@@ -1273,7 +1285,8 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
   </div>
 </footer>
 
-<button class="float-carrito" onclick="abrirCarrito()">🛒 Mi pedido · <span id="floatTotal">$0.00</span></button>
+<button type="button" id="barraProgresoEnvio" class="barra-envio-live" onclick="abrirCarrito()" aria-live="polite"><span class="prog-track" aria-hidden="true"><span class="prog-fill" id="progFillLive" style="width:0%"></span></span><span id="progTxtLive"></span></button>
+<button class="float-carrito" onclick="abrirCarrito()">🛒 Mi pedido · <span id="floatTotal">$0.00</span><span id="floatMeta" class="float-meta"></span></button>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <!-- MODAL PRODUCTO -->
@@ -2080,9 +2093,22 @@ const TANDA = 48;   /* tarjetas que se dibujan por tanda (render progresivo) */
 
 const TOP_VENTAS_NUMS = new Set(["001","005","026","039","056","091","092","096","098","100","101","118"]);
 function ES_TOP_VENTA(p){ return TOP_VENTAS_NUMS.has(String(p.num)); }
-function agregarRapido(id, tam){
+const quickAddTimers = new WeakMap();
+function agregarRapido(id, tam, boton){
   const p=CATALOGO.find(x=>x.id===id),tamano=String(tam);
-  if(p&&["30","50","100"].includes(tamano)) agregarAlPedido(p.n,tamano,1);
+  if(!p||!["30","50","100"].includes(tamano)) return;
+  agregarAlPedido(p.n,tamano,1);
+  if(!boton) return;
+  if(!boton.dataset.jpQuickAddLabel) boton.dataset.jpQuickAddLabel=boton.textContent;
+  boton.classList.add("ok");
+  boton.textContent="✓";
+  const timerAnterior=quickAddTimers.get(boton);
+  if(timerAnterior) clearTimeout(timerAnterior);
+  quickAddTimers.set(boton,setTimeout(()=>{
+    boton.classList.remove("ok");
+    boton.textContent=boton.dataset.jpQuickAddLabel;
+    quickAddTimers.delete(boton);
+  },700));
 }
 function tarjetaHTML(p){
   const f = fichaDe(p);
@@ -2099,9 +2125,9 @@ function tarjetaHTML(p){
         <span class="card-fam">${esc(f.fam)}</span>
         <p class="card-notas">${esc(notas)}</p>
         <div class="quick-add" role="group" aria-label="Agregar ${esc(p.n)} al pedido por tamaño">
-          <button type="button" onclick="agregarRapido(${p.id},'30')" aria-label="Agregar ${esc(p.n)} de 30 ml">+30 ml</button>
-          <button type="button" onclick="agregarRapido(${p.id},'50')" aria-label="Agregar ${esc(p.n)} de 50 ml">+50 ml</button>
-          <button type="button" onclick="agregarRapido(${p.id},'100')" aria-label="Agregar ${esc(p.n)} de 100 ml">+100 ml</button>
+          <button type="button" onclick="agregarRapido(${p.id},'30',this)" aria-label="Agregar ${esc(p.n)} de 30 ml">+30 ml</button>
+          <button type="button" onclick="agregarRapido(${p.id},'50',this)" aria-label="Agregar ${esc(p.n)} de 50 ml">+50 ml</button>
+          <button type="button" onclick="agregarRapido(${p.id},'100',this)" aria-label="Agregar ${esc(p.n)} de 100 ml">+100 ml</button>
         </div>
         <div class="card-pie">
           <span class="precio-desde">${dinero(CONFIG.precios["30"])}<small>desde 30 ml</small></span>
@@ -2438,7 +2464,30 @@ function renderCarrito(){
   const contador = document.getElementById("contadorCarrito");
   contador.textContent = total;
   contador.dataset.vacio = total ? "0" : "1";
-  document.getElementById("floatTotal").textContent = dinero(calc().total);
+  const _cFloat = calc();
+  document.getElementById("floatTotal").textContent = dinero(_cFloat.total);
+  const _fm = document.getElementById("floatMeta");
+    const _barLive = document.getElementById("barraProgresoEnvio");
+  const _fillLive = document.getElementById("progFillLive");
+  const _txtLive = document.getElementById("progTxtLive");
+  if(_barLive && _fillLive && _txtLive){
+    if(!pedido.length || _cFloat.ciudad !== "guayaquil"){
+      _barLive.classList.remove("visible");
+    } else {
+      _barLive.classList.add("visible");
+      const pct = Math.min(100, Math.round((_cFloat.conDesc / CONFIG.envioGratisDesde) * 100));
+      _fillLive.style.width = pct + "%";
+      _txtLive.innerHTML = _cFloat.envioGratis
+        ? `🎉 <b>¡Envío GRATIS en Guayaquil!</b> · Ver pedido (${total})`
+        : `🚚 Te faltan <b>${dinero(CONFIG.envioGratisDesde - _cFloat.conDesc)}</b> para envío gratis · Ver pedido (${total})`;
+    }
+  }
+  if(_fm){
+    if(!pedido.length){ _fm.textContent = ""; }
+    else if(_cFloat.ciudad === "guayaquil"){
+      _fm.textContent = _cFloat.envioGratis ? " · ¡Envío GRATIS!" : ` · Faltan ${dinero(CONFIG.envioGratisDesde - _cFloat.conDesc)} p/ envío gratis`;
+    } else { _fm.textContent = ""; }
+  }
 
   if(!pedido.length){
     cont.innerHTML = `<div class="vacio"><span>🛍️</span>Tu pedido está vacío.<br>Elige una fragancia del catálogo.</div>`;
