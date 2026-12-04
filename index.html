@@ -59,7 +59,7 @@
     { "@type":"Question", "name":"¿Cuáles son los precios por tamaño?",
       "acceptedAnswer": { "@type":"Answer", "text":"30 ml $12.50, 50 ml $15.50 y 100 ml $24.00. El de 100 ml es el más pedido y el de mejor precio por mililitro." } },
     { "@type":"Question", "name":"¿Cómo funciona el descuento por combos?",
-      "acceptedAnswer": { "@type":"Answer", "text":"Se agrupa por tamaño: 2 o 3 frascos del mismo tamaño tienen 15% de descuento y 4 o más tienen 20%. Puedes combinar fragancias distintas." } },
+      "acceptedAnswer": { "@type":"Answer", "text":"Se agrupa por tamaño: 2 o 3 frascos del mismo tamaño tienen 15% de descuento y 4 o más frascos del mismo tamaño tienen 20%. Puedes combinar fragancias distintas dentro del mismo tamaño." } },
     { "@type":"Question", "name":"¿Cómo pago el pedido?",
       "acceptedAnswer": { "@type":"Answer", "text":"El pago se coordina por WhatsApp o TikTok al confirmar: transferencia a Banco Pichincha, Banco Guayaquil o Banco del Pacífico; Deuna!; o efectivo contra entrega únicamente en entregas presenciales coordinadas en centros comerciales de Guayaquil. No pedimos datos de tarjeta en la web." } },
     { "@type":"Question", "name":"¿Dónde entregan?",
@@ -591,6 +591,9 @@ select#ciudad:focus,select#puntoEntrega:focus{border-color:var(--oro);outline:no
 .card{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
 .card:hover{transform:translateY(-3px);border-color:rgba(201,162,39,.45);box-shadow:0 10px 26px rgba(0,0,0,.4)}
 .quick-add button.ok{background:#238636!important;border-color:#2ea043!important;color:#fff!important}
+.reco-vibras{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.reco-vibra-btn{background:#151515;border:1px solid #2f2a18;color:#e5e0d6;border-radius:99px;padding:6px 12px;font-size:.75rem;font-weight:700;cursor:pointer;transition:.15s}
+.reco-vibra-btn:hover,.reco-vibra-btn[aria-pressed="true"]{background:#c9a227;color:#111;border-color:#c9a227}
 
 /* ---------- RECOMENDACIONES ---------- */
 .resenas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:18px}
@@ -841,6 +844,17 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
 
       <div class="reco-panel" id="recoPanelTest">
         <form id="formTestPerfume" class="reco-form" onsubmit="resolverTestPerfume(event)">
+          <div class="reco-vibras" role="group" aria-label="Elegir vibra rápida">
+            <button type="button" class="reco-vibra-btn" aria-pressed="false" onclick="elegirVibraTest('sexy',this)">🔥 Sexy</button>
+            <button type="button" class="reco-vibra-btn" aria-pressed="false" onclick="elegirVibraTest('seductor',this)">💘 Seductor</button>
+            <button type="button" class="reco-vibra-btn" aria-pressed="false" onclick="elegirVibraTest('sexy_avainillado',this)">🍦 Sexy avainillado</button>
+            <button type="button" class="reco-vibra-btn" aria-pressed="false" onclick="elegirVibraTest('sexy_amaderado',this)">🪵 Sexy amaderado</button>
+            <button type="button" class="reco-vibra-btn" aria-pressed="false" onclick="elegirVibraTest('jovial',this)">✨ Jovial</button>
+            <button type="button" class="reco-vibra-btn" aria-pressed="false" onclick="elegirVibraTest('juvenil',this)">🎒 Juvenil</button>
+            <button type="button" class="reco-vibra-btn" aria-pressed="false" onclick="elegirVibraTest('maduro',this)">🎩 Maduro</button>
+            <button type="button" class="reco-vibra-btn" aria-pressed="false" onclick="elegirVibraTest('elegante',this)">💎 Elegante</button>
+            <button type="button" class="reco-vibra-btn" aria-pressed="false" onclick="elegirVibraTest('oriental_oud',this)">🕌 Árabe / Oud</button>
+          </div>
           <div class="reco-form-grid">
             <label>¿Para quién es?
               <select name="genero">
@@ -850,25 +864,41 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
                 <option value="u">Unisex</option>
               </select>
             </label>
-            <label>¿Qué tipo de aroma prefieres?
-              <select name="aroma" required>
+            <label>¿Qué tipo de aroma o vibra prefieres?
+              <select name="aroma" id="selectAromaTest" required>
                 <option value="">Elige una opción</option>
-                <option value="fresco">Fresco o cítrico</option>
-                <option value="dulce">Dulce o avainillado</option>
-                <option value="floral">Floral</option>
-                <option value="frutal">Frutal</option>
-                <option value="amaderado">Amaderado</option>
-                <option value="acuatico">Acuático / limpio</option>
-                <option value="especiado">Especiado</option>
-                <option value="intenso">Intenso / para destacar</option>
+                <optgroup label="✨ Por estilo, edad y vibra">
+                  <option value="sexy">Sexy / Atractivo</option>
+                  <option value="seductor">Seductor / Irresistible</option>
+                  <option value="sexy_avainillado">Sexy avainillado / Cremoso</option>
+                  <option value="sexy_amaderado">Sexy amaderado / Elegante</option>
+                  <option value="jovial">Jovial / Alegre y luminoso</option>
+                  <option value="juvenil">Juvenil / Moderno</option>
+                  <option value="maduro">Maduro / Clásico y distinguido</option>
+                  <option value="elegante">Elegante / Ejecutivo de lujo</option>
+                </optgroup>
+                <optgroup label="🌿 Por familia olfativa">
+                  <option value="fresco">Fresco o cítrico</option>
+                  <option value="dulce">Dulce o avainillado</option>
+                  <option value="floral">Floral</option>
+                  <option value="frutal">Frutal</option>
+                  <option value="tropical">Tropical / Verano</option>
+                  <option value="amaderado">Amaderado</option>
+                  <option value="acuatico">Acuático / Limpio</option>
+                  <option value="especiado">Especiado</option>
+                  <option value="oriental_oud">Árabe / Oriental y Oud</option>
+                  <option value="aromatico">Aromático / Herbal</option>
+                  <option value="intenso">Intenso / Para destacar</option>
+                </optgroup>
               </select>
             </label>
             <label>¿En qué momento lo usarás?
               <select name="ocasion">
                 <option value="cualquiera">Cualquier ocasión</option>
                 <option value="dia">Día, calor u oficina</option>
-                <option value="noche">Noche, cita o salida</option>
-                <option value="especial">Evento especial o regalo</option>
+                <option value="noche">Noche, cita romántica o fiesta</option>
+                <option value="especial">Evento especial, boda o regalo</option>
+                <option value="casual">Universidad, gimnasio o diario casual</option>
               </select>
             </label>
             <label>¿Qué notas te gustan? <span>(opcional)</span>
@@ -982,7 +1012,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
           <tr><td>50 ml</td><td>$15.50</td></tr>
           <tr><td>100 ml</td><td>$24.00</td></tr>
         </table>
-        <p class="conoce-ej">Ejemplo: si compras 2 o 3 frascos del mismo tamaño te hacen 15 % de descuento y si compras 4 o más te hacen 20 %.</p>
+        <p class="conoce-ej">Ejemplo: si compras 2 o 3 frascos del mismo tamaño, obtienes 15 % de descuento; con 4 o más frascos del mismo tamaño, obtienes 20 %.</p>
       </div>
       <div class="paso">
         <b>3</b>
@@ -996,7 +1026,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
   <div class="contenedor">
     <section class="beneficios" id="beneficios" aria-label="Beneficios">
       <div><span class="ico">🚚</span><h3>Envíos nacionales</h3><p>Guayaquil $5.00 o gratis desde $60 · Provincias $7.00 (tarifa fija)</p></div>
-      <div><span class="ico">🎁</span><h3>Combos</h3><p>15% en 2–3 · 20% en 4+ del mismo tamaño</p></div>
+      <div><span class="ico">🎁</span><h3>Combos</h3><p>15% en 2–3 frascos del mismo tamaño · 20% en 4+ frascos del mismo tamaño</p></div>
       <div><span class="ico">💎</span><h3>Calidad premium</h3><p>Inspiradas en las fragancias más vendidas</p></div>
       <div><span class="ico">💬</span><h3>Pedido directo</h3><p>Confirmas por WhatsApp o TikTok sin registros</p></div>
     </section>
@@ -1016,7 +1046,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       </p>
       <div class="promo-grid">
         <div class="promo-item"><b>🚚 Envío gratis en Guayaquil desde $60</b><span>Guayaquil: $5.00 o gratis desde $60; provincias: $7.00 con Servientrega, tarifa fija.</span></div>
-        <div class="promo-item"><b>🎁 Combos 15% / 20%</b><span>2 a 3 frascos del mismo tamaño: 15% OFF. 4 o más: 20% OFF.</span></div>
+        <div class="promo-item"><b>🎁 Combos 15% / 20%</b><span>2 a 3 frascos del mismo tamaño: 15% OFF. 4 o más frascos del mismo tamaño: 20% OFF.</span></div>
         <div class="promo-item"><b>💬 Asesoría real por WhatsApp</b><span>Te decimos qué aroma te queda según tu edad, clima y ocasión.</span></div>
         <div class="promo-item"><b>💎 Desde $12.50</b><span>30 ml para probar, 50 ml el equilibrio, 100 ml el mejor precio por ml.</span></div>
       </div>
@@ -1218,7 +1248,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       </details>
       <details>
         <summary>¿Cómo funciona el descuento por combos?</summary>
-        <p>Se agrupa por tamaño: 2 o 3 frascos del <b>mismo tamaño</b> tienen 15% de descuento y 4 o más tienen 20%. Puedes combinar fragancias distintas, solo cuentan el tamaño. El descuento se calcula solo en tu pedido.</p>
+        <p>Se agrupa por tamaño: 2 o 3 frascos del mismo tamaño tienen 15% de descuento y 4 o más frascos del mismo tamaño tienen 20%. Puedes combinar fragancias distintas dentro del mismo tamaño. El descuento se calcula solo en tu pedido.</p>
       </details>
       <details>
         <summary>¿Y si el frasco llega dañado?</summary>
@@ -1243,7 +1273,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       <p>Revisa tu frasco al recibirlo. Si llega <b>dañado, derramado o no es el que pediste</b>, escríbenos por WhatsApp <b>el mismo día de la entrega</b> con una foto y lo cambiamos sin costo.
       Por tratarse de un producto de uso personal, no hacemos cambios por cambio de opinión una vez abierto el frasco; si tienes dudas de un aroma, pide el de <b>30 ml</b> o solicítanos asesoría antes de comprar.</p>
       <h3>3. Precios y pagos</h3>
-      <p>Todos los precios están en <b>dólares (USD)</b> e incluyen impuestos. Al confirmar por WhatsApp o TikTok puedes pagar por transferencia a Banco Pichincha, Banco Guayaquil o Banco del Pacífico, con Deuna! o en efectivo contra entrega únicamente en entregas presenciales coordinadas en centros comerciales de Guayaquil. <b>No pedimos datos de tarjeta</b> en esta web. Los combos (15% en 2–3 frascos y 20% en 4 o más del mismo tamaño) se aplican automáticamente en el pedido.</p>
+      <p>Todos los precios están en <b>dólares (USD)</b> e incluyen impuestos. Al confirmar por WhatsApp o TikTok puedes pagar por transferencia a Banco Pichincha, Banco Guayaquil o Banco del Pacífico, con Deuna! o en efectivo contra entrega únicamente en entregas presenciales coordinadas en centros comerciales de Guayaquil. <b>No pedimos datos de tarjeta</b> en esta web. Los combos (15% en 2–3 frascos del mismo tamaño y 20% en 4 o más frascos del mismo tamaño) se aplican automáticamente en el pedido.</p>
       <h3>4. Datos personales (privacidad)</h3>
       <p>Los datos que nos envías por WhatsApp o TikTok (nombre, dirección, ciudad y teléfono) se usan <b>solo para entregar tu pedido</b> y no se comparten con terceros, salvo la empresa de courier para el envío.
       Esta página <b>no crea cuentas ni pide contraseñas</b>. Tus "me gusta", reseñas y el carrito se guardan <b>en tu propio navegador</b> y puedes borrarlos limpiando los datos del sitio. Los contadores de "me gusta" son públicos y anónimos: no guardan tu nombre ni tu número.</p>
@@ -1910,9 +1940,19 @@ const PERFILES_RECO = {
   acuatico:{ etiqueta:"acuático o limpio", disparadores:["acuatico","acuatica","marino","marina","agua","salino","salina"], claves:["acuat","marin","agua","salin","fresc","lima","bergamota"] },
   especiado:{ etiqueta:"especiado", disparadores:["especiado","especiada","especias","pimienta","cardamomo","canela","azafran","jengibre","incienso"], claves:["especiad","pimienta","cardamomo","canela","azafran","jengibre","incienso","clavo","nuez","anis"] },
   intenso:{ etiqueta:"intenso", disparadores:["intenso","intensa","potente","fuerte","noche","fiesta","destacar","presencia"], claves:["oriental","gourmand","oud","ambar","incienso","cuero","tabaco","especiad","amaderad","vainilla"] },
-  aromatico:{ etiqueta:"aromático", disparadores:["aromatico","aromatica","lavanda","romero","salvia","hierbas"], claves:["aromatic","lavanda","romero","salvia","hierbas","menta","verde"] }
+  aromatico:{ etiqueta:"aromático", disparadores:["aromatico","aromatica","lavanda","romero","salvia","hierbas"], claves:["aromatic","lavanda","romero","salvia","hierbas","menta","verde"] },
+  sexy:{ etiqueta:"sexy y atractivo", disparadores:["sexy","atractivo","atractiva","provocativo","irresistible"], claves:["oriental","vainilla","ambar","azafran","tonka","canela","almendra","cafe","jazmin","tuberosa","gourmand"] },
+  seductor:{ etiqueta:"seductor", disparadores:["seductor","seductora","conquista","misterioso","sensual"], claves:["oriental","cuero","tabaco","oud","especiad","incienso","ron","whisky","tonka","ambar","pachuli"] },
+  sexy_avainillado:{ etiqueta:"sexy avainillado", disparadores:["sexy avainillado","avainillado","vainilla sexy","cremoso"], claves:["vainilla","tonka","caramelo","praline","almendra","cacao","cafe","malvavisco","miel","oriental"] },
+  sexy_amaderado:{ etiqueta:"sexy amaderado", disparadores:["sexy amaderado","amaderado sexy","maderas sexys"], claves:["amaderad","sandalo","cedro","oud","cuero","vetiver","ambar","pachuli","tabaco","incienso"] },
+  jovial:{ etiqueta:"jovial y alegre", disparadores:["jovial","alegre","vibrante","energico","divertido"], claves:["frutal","citr","fresc","pera","mandarina","pina","mango","fresa","maracuya","manzana","bergamota"] },
+  juvenil:{ etiqueta:"juvenil y moderno", disparadores:["juvenil","joven","moderno","moderna","universidad","trendy"], claves:["gourmand","frutal","chicle","algodon","coco","vainilla","pera","manzana","lavanda","caramelo"] },
+  maduro:{ etiqueta:"maduro y clásico", disparadores:["maduro","maduros","madura","clasico","distinguido","senorial"], claves:["chipre","fougere","cuero","vetiver","iris","musgo","incienso","tabaco","sandalo","cedro","rosa"] },
+  elegante:{ etiqueta:"elegante de lujo", disparadores:["elegante","ejecutivo","lujo","fino","exclusivo","boda"], claves:["iris","azafran","ambar","rosa","jazmin","cedro","vetiver","bergamota","almizcle"] },
+  oriental_oud:{ etiqueta:"árabe / oriental y oud", disparadores:["arabe","oud","dubai","exotico","mirra"], claves:["oud","azafran","incienso","ambar","rosa","datil","mirra","oriental","canela"] },
+  tropical:{ etiqueta:"tropical y de verano", disparadores:["tropical","verano","playa","coco","mango"], claves:["coco","mango","pina","maracuya","kiwi","citr","acuat","marin"] }
 };
-const RECO_STOP = new Set(["quiero","quisiera","busco","buscar","recomiendame","recomienda","dime","perfume","perfumes","fragancia","fragancias","aroma","aromas","algo","para","con","que","como","cuando","donde","del","de","el","la","los","las","un","una","unos","unas","y","o","en","me","mi","mis","gusta","gustan","gustaria","por","favor","muy","mas","pero","tambien","soy","uso","usar","dia","noche","hombre","mujer","masculino","femenino","unisex","novia","novio","madre","padre","oficina","regalo"]);
+const RECO_STOP = new Set(["quiero","quisiera","busco","buscar","recomiendame","recomienda","dime","perfume","perfumes","fragancia","fragancias","aroma","aromas","algo","para","con","que","como","cuando","donde","del","de","el","la","los","las","un","una","unos","unas","y","o","en","me","mi","mis","gusta","gustan","gustaria","por","favor","muy","mas","pero","tambien","soy","uso","usar","dia","noche","casual","diario","cotidiano","universidad","gimnasio","gym","hombre","mujer","masculino","femenino","unisex","novia","novio","madre","padre","oficina","regalo"]);
 function categoriasRecomendadorDeTexto(texto){
   const t=norm(texto);
   return Object.keys(PERFILES_RECO).filter(k=>PERFILES_RECO[k].disparadores.some(p=>t.includes(norm(p))));
@@ -1935,7 +1975,8 @@ function generoRecomendador(texto){
 function ocasionRecomendador(texto){
   const t=norm(texto);
   if(/\b(noche|cita|fiesta|salida|evento nocturno)\b/.test(t)) return "noche";
-  if(/\b(dia|diario|trabajo|oficina|universidad|calor|manana)\b/.test(t)) return "dia";
+  if(/\b(casual|universidad|gimnasio|gym|dia a dia|cotidiano)\b/.test(t)) return "casual";
+  if(/\b(dia|diario|trabajo|oficina|calor|manana)\b/.test(t)) return "dia";
   if(/\b(regalo|especial|celebracion|evento)\b/.test(t)) return "especial";
   return "cualquiera";
 }
@@ -1967,6 +2008,7 @@ function calcularRecomendaciones(solicitud){
     dia:["citr","fresc","acuat","aromatic","verde","frutal","floral"],
     noche:["oriental","gourmand","especiad","amaderad","cuero","oud","ambar","tabaco"],
     especial:["oriental","floral","gourmand","ambar","oud","amaderad"],
+    casual:["citr","fresc","acuat","frutal","verde","aromatic","lavanda"],
     cualquiera:[]
   };
   return CATALOGO.map(p=>{
@@ -1986,7 +2028,7 @@ function calcularRecomendaciones(solicitud){
       if(c.coincide){puntos+=c.puntos;motivos.push(PERFILES_RECO[k].etiqueta);}
     });
     const ajuste=compatibilidad[solicitud.ocasion]||[];
-    if(ajuste.some(k=>blob.includes(k))){puntos+=1.5;motivos.push(solicitud.ocasion==="dia"?"para el día":solicitud.ocasion==="noche"?"para la noche":"para una ocasión especial");}
+    if(ajuste.some(k=>blob.includes(k))){puntos+=1.5;motivos.push(solicitud.ocasion==="dia"?"para el día":solicitud.ocasion==="noche"?"para la noche":solicitud.ocasion==="casual"?"para el día a día":"para una ocasión especial");}
     solicitud.terminos.forEach(t=>{if(blob.includes(t)){puntos+=1.5;motivos.push(`nota o referencia “${t}”`);}});
     return {p,puntos,motivos:Array.from(new Set(motivos)).slice(0,3)};
   }).filter(x=>x&&x.puntos>0).sort((a,b)=>b.puntos-a.puntos||a.p.n.localeCompare(b.p.n,"es")).slice(0,3);
@@ -2004,6 +2046,16 @@ function mostrarResultadoTest(solicitud){
     : `<h3>Necesitamos una pista más</h3><p>Elige un tipo de aroma o escribe alguna nota que te guste para comparar las fichas.</p>`;
   salida.hidden=false;
 }
+function elegirVibraTest(valor, btn){
+  const sel=document.getElementById("selectAromaTest"),form=document.getElementById("formTestPerfume");
+  if(sel) sel.value=valor;
+  document.querySelectorAll(".reco-vibra-btn").forEach(b=>b.setAttribute("aria-pressed",b===btn?"true":"false"));
+  if(form) resolverTestPerfume({preventDefault(){},currentTarget:form});
+}
+const selectAromaTest=document.getElementById("selectAromaTest");
+if(selectAromaTest) selectAromaTest.addEventListener("change",()=>{
+  document.querySelectorAll(".reco-vibra-btn").forEach(b=>b.setAttribute("aria-pressed","false"));
+});
 function resolverTestPerfume(evento){
   evento.preventDefault();
   const datos=new FormData(evento.currentTarget);
