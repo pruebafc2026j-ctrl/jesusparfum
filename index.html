@@ -721,6 +721,66 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
 @media(max-width:760px){.top-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quiz-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.top-grid,.entregas-grid{grid-template-columns:1fr}.top-card{min-height:0}.entrega-card{padding:17px}.filtros-titulo{margin-top:11px}}
 
+/* Móvil: conserva la estética y la cuadrícula de escritorio, con controles compactos y legibles. */
+@media(max-width:700px){
+  .barra{height:60px;gap:5px}
+  .logo{min-width:0;font-size:clamp(.84rem,3.4vw,.95rem);letter-spacing:1.2px}
+  .logo span{font-size:.47rem;letter-spacing:1.1px}
+  .btn-menu{width:38px;height:38px;flex:0 0 38px}
+  .btn-wa span.txt,.btn-tk span.txt,.btn-carrito .txt{display:none}
+  .btn-wa,.btn-tk{width:38px;height:38px;padding:0;justify-content:center;flex:0 0 38px}
+  .btn-carrito{min-width:40px;height:38px;padding:0 5px;justify-content:center;gap:3px;flex:0 0 auto}
+  .menu-movil.abierto{max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px)}
+  .catalogo-cab{top:60px;padding:8px 0 6px}
+  .catalogo-cab .contenedor{padding-inline:12px}
+  .catalogo-cab .buscador-caja{margin:0 auto 6px}
+  .catalogo-cab #buscador{padding-top:9px;padding-bottom:9px}
+  .catalogo-cab .filtros{
+    justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#5b4c1c #181818;
+    padding:0 2px 5px;gap:6px;-webkit-overflow-scrolling:touch
+  }
+  .catalogo-cab .filtros::-webkit-scrollbar{height:3px}
+  .catalogo-cab .filtros::-webkit-scrollbar-track{background:#181818;border-radius:99px}
+  .catalogo-cab .filtros::-webkit-scrollbar-thumb{background:#5b4c1c;border-radius:99px}
+  .catalogo-cab .chip-filtro{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start;padding:6px 11px;font-size:.72rem}
+  .catalogo-cab .filtros-titulo{text-align:left;margin:4px 2px;font-size:.71rem}
+  #buscador{font-size:16px}
+  .reco-form-grid input,.reco-form-grid select,.reco-chat-form textarea,.fila-codigo input,
+  select#ciudad,select#puntoEntrega,.diag-form input{font-size:16px}
+}
+@media(max-width:560px){
+  section.bloque{padding:40px 0}
+  .hero{padding:54px 16px 46px}
+  .hero h1{font-size:clamp(1.9rem,8vw,2.5rem)}
+  .hero p.sub{font-size:.92rem;margin-bottom:20px}
+  .hero .acciones{gap:9px}
+  .hero .acciones .btn{width:100%;max-width:360px;justify-content:center;padding:12px 16px}
+  .chips{gap:8px 12px;margin-top:22px;font-size:.72rem}
+  .titulo-sec{margin-bottom:22px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .card,.card-txt{min-width:0}
+  .card-txt{padding:10px 9px 12px}
+  .card-txt h3{font-size:.8rem;overflow-wrap:anywhere}
+  .card-fam{font-size:.62rem;letter-spacing:.45px;overflow-wrap:anywhere}
+  .card-notas{font-size:.68rem}
+  .quick-add{gap:3px}
+  .quick-add button{min-height:38px;padding:5px 2px;font-size:.68rem;line-height:1.15}
+  .card-pie{gap:5px}
+  .card-pie .btn-mini{min-height:36px;padding:7px 8px;font-size:.7rem}
+  .precio-desde{font-size:.84rem}
+  .precio-desde small{font-size:.58rem}
+  #recomienda .fila-codigo{display:grid;grid-template-columns:1fr}
+  #recomienda .fila-codigo .btn-mini{width:100%}
+}
+@media(max-width:360px){
+  .contenedor{padding-left:12px;padding-right:12px}
+  .barra{gap:4px}
+  .catalogo-cab .contenedor{padding-inline:10px}
+  .reco-shell{padding:8px}
+  .reco-panel{padding:10px}
+}
+
 </style>
 </head>
 <body>
@@ -765,8 +825,8 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       </details>
     </nav>
     <button class="btn-menu" id="btnMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuMovil">☰</button>
-    <a class="btn-wa" id="waHeader" href="#" target="_blank" rel="noopener">💬 <span class="txt">WhatsApp</span></a>
-    <a class="btn-tk" href="https://www.tiktok.com/@jesusparfumec" target="_blank" rel="noopener">🎵 <span class="txt">TikTok</span></a>
+    <a class="btn-wa" id="waHeader" href="#" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">💬 <span class="txt">WhatsApp</span></a>
+    <a class="btn-tk" href="https://www.tiktok.com/@jesusparfumec" target="_blank" rel="noopener" aria-label="Visitar TikTok de Jesús Parfum">🎵 <span class="txt">TikTok</span></a>
     <button class="btn-carrito" onclick="abrirCarrito()" aria-label="Ver mi pedido">
       🛒 <span class="txt">Pedido</span> <span id="contadorCarrito" data-vacio="1">0</span>
     </button>
@@ -1142,13 +1202,15 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
           <button class="chip-filtro" data-uso="oficina" aria-pressed="false" onclick="setFiltroUso('oficina',this)">💼 Oficina / Elegante</button>
           <button class="chip-filtro" data-uso="dulce" aria-pressed="false" onclick="setFiltroUso('dulce',this)">🍬 Dulces / Gourmand</button>
         </div>
-        <p class="filtro-ayuda">Selección orientativa según las familias y notas descritas en cada ficha; la percepción puede variar.</p>
+      </div>
+    </div>
 
-        <div class="aviso-pedido">
-          <span class="aviso-ico" aria-hidden="true">✨</span>
-          <p><b>¿Tu perfume en especial no está en la lista?</b> Escríbenos y lo conseguimos por ti: tenemos acceso a muchas más fragancias.</p>
-          <a class="btn-aviso" id="waAviso" href="#" target="_blank" rel="noopener">💬 Hablar con nosotros</a>
-        </div>
+    <div class="contenedor">
+      <p class="filtro-ayuda">Selección orientativa según las familias y notas descritas en cada ficha; la percepción puede variar.</p>
+      <div class="aviso-pedido">
+        <span class="aviso-ico" aria-hidden="true">✨</span>
+        <p><b>¿Tu perfume en especial no está en la lista?</b> Escríbenos y lo conseguimos por ti: tenemos acceso a muchas más fragancias.</p>
+        <a class="btn-aviso" id="waAviso" href="#" target="_blank" rel="noopener">💬 Hablar con nosotros</a>
       </div>
     </div>
 
