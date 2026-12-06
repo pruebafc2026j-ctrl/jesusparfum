@@ -609,14 +609,13 @@ select#ciudad:focus,select#puntoEntrega:focus{border-color:var(--oro);outline:no
 .regalo-check{display:flex;align-items:center;gap:8px;font-size:.78rem;color:#f3efe6;cursor:pointer;font-weight:700}
 .regalo-check input{accent-color:#c9a227;width:16px;height:16px;flex:0 0 16px}
 .regalo-nota{width:100%;margin-top:8px;background:#0e0e0e;border:1px solid #333;border-radius:8px;color:#fff;padding:8px 10px;font:inherit;font-size:.76rem}
-.tarjeta-regalo-preview{margin-top:10px;background:#070707;border:1px solid #c9a227;border-radius:12px;padding:12px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.55)}
+.tarjeta-regalo-preview{aspect-ratio:1 / 1;display:flex;flex-direction:column;justify-content:center;overflow:hidden;margin-top:10px;background:#070707;border:1px solid #c9a227;border-radius:12px;padding:12px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.55)}
 .tarjeta-regalo-preview img{width:128px;height:128px;object-fit:contain;border-radius:8px;border:1px solid rgba(201,162,39,.45);margin:0 auto 8px;display:block}
 .tarjeta-regalo-preview .tr-linea{height:1px;background:linear-gradient(90deg,transparent,#c9a227,transparent);margin:6px auto 8px;width:75%}
 .tarjeta-regalo-preview .tr-texto{font-family:var(--serif);font-style:italic;font-size:.86rem;color:#f4e8c1;line-height:1.45;overflow-wrap:anywhere}
 .tarjeta-regalo-preview .tr-pie{margin-top:6px;font-size:.64rem;letter-spacing:1px;text-transform:uppercase;color:#9d9276}
-.tarjeta-regalo-acciones{display:grid;gap:7px;margin-top:12px}
+.tarjeta-regalo-acciones{margin-top:10px}
 .tarjeta-regalo-acciones .btn-mini{width:100%;min-height:40px;white-space:normal}
-.tarjeta-regalo-ayuda{margin:0;line-height:1.45;text-align:center}
 
 /* ---------- RECOMENDACIONES ---------- */
 .resenas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:18px}
@@ -1555,9 +1554,14 @@ function generarEnlaceRef(){
 
 /* Códigos especiales del dueño (reutilizables):
    - JESUS-GENERA: genera un código nuevo al instante (para copiar y enviar).
-   - JESUS-GENERA-2: al enviar el pedido por WhatsApp incluye un código al azar en el mensaje. */
+   - JESUS-GENERA-2: al enviar el pedido por WhatsApp incluye un código al azar en el mensaje.
+   - JESUS CODE: habilita la descarga manual de la tarjeta, sin aplicar descuento. */
 const CODIGO_GENERADOR = "JESUS-GENERA";
 const CODIGO_GENERADOR2 = "JESUS-GENERA-2";
+const CODIGO_DESCARGA_TARJETA = "JESUS CODE";
+const LS_TARJETA_DESCARGA = "jp_tarjeta_descarga_habilitada_v1";
+let tarjetaDescargaHabilitada = false;
+try { tarjetaDescargaHabilitada = localStorage.getItem(LS_TARJETA_DESCARGA) === "1"; } catch(e){}
 const LS_GEN_ENVIAR = "jp_gen_enviar";
 let genAlEnviar = false;
 try { genAlEnviar = localStorage.getItem(LS_GEN_ENVIAR) === "1"; } catch(e){}
@@ -1634,6 +1638,13 @@ function aplicarCodigo(){
   if(cod.replace(/[^A-Z0-9]/g,"")==="JESUSTEST"){
     inp.value="";
     abrirDiagnosticoDesdeCodigoDescuento();
+    return;
+  }
+  if(cod === CODIGO_DESCARGA_TARJETA){
+    tarjetaDescargaHabilitada=true;
+    try { localStorage.setItem(LS_TARJETA_DESCARGA,"1"); } catch(e){}
+    toast("✅ Descarga manual de tarjeta habilitada.");
+    renderCarrito();
     return;
   }
   if(cod === CODIGO_GENERADOR){
@@ -2624,12 +2635,6 @@ function upsellComboHTML(){
   return `<div class="carrito-upsell"><h4>${titulo}</h4>${candidatos.map(p => `<div class="upsell-fila"><span><b>${esc(p.n)}</b><small>${esc(fichaDe(p).fam)} · ${dinero(CONFIG.precios[tamRef])}</small></span><button type="button" class="upsell-btn" onclick="agregarSugerenciaCombo(${Number(p.id)},'${tamRef}')">+ ${tamRef} ml</button></div>`).join("")}</div>`;
 }
 const ARCHIVO_TARJETA_REGALO = "tarjeta-dedicatoria-jesus-parfum-cuadrada.png";
-function telefonoWhatsAppVisible(){
-  const numero=String(CONFIG.whatsapp || "").replace(/\D/g,"");
-  return numero.startsWith("593") && numero.length === 12
-    ? `+593 ${numero.slice(3,5)} ${numero.slice(5,8)} ${numero.slice(8)}`
-    : `+${numero}`;
-}
 function envolverTextoCanvas(ctx,texto,ancho){
   const lineas=[];
   let linea="";
@@ -2683,6 +2688,7 @@ function agregarResolucion300Ppp(png){
   return resultado;
 }
 function crearArchivoTarjetaRegalo(){
+  if(!esRegaloPedido) throw new Error("Marca “¿Es para regalo?” para preparar la tarjeta.");
   const imagen=document.querySelector(".tarjeta-regalo-preview img");
   if(!imagen || !imagen.complete || !imagen.naturalWidth) throw new Error("La imagen de la tarjeta todavía no está lista.");
   const campo=document.querySelector(".regalo-nota");
@@ -2749,6 +2755,8 @@ function descargarArchivoTarjeta(archivo){
   setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 function descargarTarjetaRegalo(){
+  if(!tarjetaDescargaHabilitada){ toast("Aplica JESUS CODE para habilitar la descarga."); return; }
+  if(!esRegaloPedido){ toast("Marca “¿Es para regalo?” para preparar la tarjeta."); return; }
   try{
     const archivo=crearArchivoTarjetaRegalo();
     descargarArchivoTarjeta(archivo);
@@ -2756,31 +2764,6 @@ function descargarTarjetaRegalo(){
   }catch(error){
     toast(error && error.message ? error.message : "No se pudo generar la tarjeta. Intenta nuevamente.");
   }
-}
-function accionWhatsAppPedido(){
-  if(esRegaloPedido) compartirTarjetaYPedido();
-  else enviarWhatsApp();
-}
-function compartirTarjetaYPedido(){
-  if(!esRegaloPedido){ toast("Marca “¿Es para regalo?” para preparar la tarjeta."); return; }
-  let archivo;
-  try{ archivo=crearArchivoTarjetaRegalo(); }
-  catch(error){ toast(error && error.message ? error.message : "No se pudo preparar la foto personalizada."); return; }
-  if(typeof navigator.share === "function" && typeof navigator.canShare === "function"){
-    try{
-      if(navigator.canShare({files:[archivo]})){
-        const mensaje=crearMensajePedido("whatsapp");
-        const compartir=navigator.share({files:[archivo],title:"JESÚS PARFUM · Tarjeta cuadrada",text:mensaje});
-        Promise.resolve(compartir).catch(error=>{
-          if(error && error.name === "AbortError") return;
-          toast("No se pudo compartir la foto. Usa el botón WhatsApp y adjunta el PNG en el chat directo.");
-        });
-        toast(`En WhatsApp, selecciona JESÚS PARFUM (${telefonoWhatsAppVisible()}) para enviar la foto con el mensaje.`);
-        return;
-      }
-    }catch(error){}
-  }
-  enviarWhatsApp();
 }
 function crearVistaPreviaRegalo(){
   const composicion = document.createElement("div");
@@ -2807,19 +2790,17 @@ function crearVistaPreviaRegalo(){
   pie.textContent = "JESÚS PARFUM · Guayaquil, Ecuador";
   tarjeta.appendChild(pie);
   composicion.appendChild(tarjeta);
-  const acciones = document.createElement("div");
-  acciones.className = "tarjeta-regalo-acciones";
-  const descargar = document.createElement("button");
-  descargar.type = "button";
-  descargar.className = "btn-mini tarjeta-regalo-descargar";
-  descargar.textContent = "⬇️ Descargar tarjeta cuadrada para imprimir";
-  descargar.addEventListener("click",descargarTarjetaRegalo);
-  acciones.appendChild(descargar);
-  const ayuda = document.createElement("span");
-  ayuda.className = "nota-corta tarjeta-regalo-ayuda";
-  ayuda.textContent = `La foto es cuadrada 1:1 (1500×1500 px, 300 ppp) e incluye tu dedicatoria. Al pulsar WhatsApp, elige JESÚS PARFUM (${telefonoWhatsAppVisible()}) para enviar foto y pedido juntos. Si no aparece compartir, se abrirá el chat directo y adjuntarás el PNG descargado.`;
-  acciones.appendChild(ayuda);
-  composicion.appendChild(acciones);
+  if(tarjetaDescargaHabilitada){
+    const acciones=document.createElement("div");
+    acciones.className="tarjeta-regalo-acciones";
+    const descargar=document.createElement("button");
+    descargar.type="button";
+    descargar.className="btn-mini tarjeta-regalo-descargar";
+    descargar.textContent="⬇️ Descargar tarjeta cuadrada para imprimir";
+    descargar.addEventListener("click",descargarTarjetaRegalo);
+    acciones.appendChild(descargar);
+    composicion.appendChild(acciones);
+  }
   return composicion;
 }
 function toggleRegaloPedido(chk){
@@ -2958,10 +2939,9 @@ function renderCarrito(){
           <p class="tr-texto" id="previewDedicatoriaTxt">${esc(notaRegaloPedido.trim() || DEDICATORIA_PREVIEW_DEFAULT)}</p>
           <div class="tr-pie">JESÚS PARFUM · Guayaquil, Ecuador</div>
         </div>
-        <div class="tarjeta-regalo-acciones">
+        ${tarjetaDescargaHabilitada ? `<div class="tarjeta-regalo-acciones">
           <button type="button" class="btn-mini tarjeta-regalo-descargar" onclick="descargarTarjetaRegalo()">⬇️ Descargar tarjeta cuadrada para imprimir</button>
-          <span class="nota-corta tarjeta-regalo-ayuda">La foto es cuadrada 1:1 (1500×1500 px, 300 ppp) e incluye tu dedicatoria. Al pulsar WhatsApp, elige JESÚS PARFUM (${esc(telefonoWhatsAppVisible())}) para enviar foto y pedido juntos. Si no aparece compartir, se abrirá el chat directo y adjuntarás el PNG descargado.</span>
-        </div>
+        </div>` : ""}
       </div>` : ""}
     </div>
     <div class="fila-codigo">
@@ -2979,7 +2959,7 @@ function renderCarrito(){
       <p class="tot"><span>TOTAL</span><span>${dinero(c.total)}</span></p>
     </div>
     <div class="checkout-opciones" aria-label="Elige dónde enviar tu pedido">
-      <button class="btn-confirmar" onclick="accionWhatsAppPedido()">💬 WhatsApp</button>
+      <button class="btn-confirmar" onclick="enviarWhatsApp()">WhatsApp</button>
       <button type="button" class="btn-confirmar tiktok" onclick="prepararPedidoTikTok()">🎵 Elegir TikTok</button>
     </div>
     <span class="nota-corta nota-tiktok-pedido">Escoge el canal. En TikTok verás aquí el mismo resumen del pedido para copiarlo y pegarlo en el chat.</span>
@@ -3065,26 +3045,8 @@ function enviarWhatsApp(){
   const estado = document.getElementById("estadoTikTok");
   if(panelMensaje) panelMensaje.hidden = true;
   if(estado) estado.textContent = "";
-  let m = crearMensajePedido("whatsapp");
-  if(esRegaloPedido){
-    let archivo;
-    try{ archivo=crearArchivoTarjetaRegalo(); }
-    catch(error){
-      toast(error && error.message ? error.message : "No se pudo preparar la tarjeta para imprimir.");
-      return;
-    }
-    m += `\n📎 Adjunta el archivo ${ARCHIVO_TARJETA_REGALO} (cuadrado 1:1, 1500×1500 px, 300 ppp) antes de enviar el pedido.`;
-    const url=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`;
-    window.open(url,"_blank","noopener,noreferrer");
-    try{
-      descargarArchivoTarjeta(archivo);
-      toast("Se abrió directamente el WhatsApp de JESÚS PARFUM. Adjunta el PNG descargado y pulsa Enviar.");
-    }catch(error){
-      toast("Se abrió el WhatsApp de JESÚS PARFUM. Descarga la tarjeta con el botón y adjúntala al chat.");
-    }
-    return;
-  }
-  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`, "_blank", "noopener,noreferrer");
+  const mensaje = crearMensajePedido("whatsapp");
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(mensaje)}`, "_blank", "noopener,noreferrer");
 }
 function prepararPedidoTikTok(){
   if(!pedido.length){ toast("Agrega al menos una fragancia 😉"); return; }
@@ -3303,7 +3265,7 @@ async function ejecutarDiagnostico(){
   const tamanos=["30","50","100"],preciosOk=tamanos.every(t=>Number.isFinite(CONFIG.precios[t])&&CONFIG.precios[t]>0);
   agregar(preciosOk?"ok":"error","Precios y tamaños",preciosOk?"Los precios de 30, 50 y 100 ml están configurados.":"Falta un precio válido de 30, 50 o 100 ml.");
 
-  const funciones=["abrirProducto","renderCarrito","enviarWhatsApp","accionWhatsAppPedido","compartirTarjetaYPedido","descargarTarjetaRegalo","prepararPedidoTikTok","resolverTestPerfume","responderChatRecomendador","enviarQuizRapido","pintarTopEcuador","setFiltroUso"];
+  const funciones=["abrirProducto","renderCarrito","enviarWhatsApp","descargarTarjetaRegalo","prepararPedidoTikTok","resolverTestPerfume","responderChatRecomendador","enviarQuizRapido","pintarTopEcuador","setFiltroUso"];
   const faltanFunciones=funciones.filter(n=>typeof window[n]!=="function");
   agregar(faltanFunciones.length?"error":"ok","Funciones de la tienda",faltanFunciones.length?`No se encontraron: ${faltanFunciones.join(", ")}`:"Compra, catálogo y recomendador están disponibles.");
 
