@@ -596,6 +596,18 @@ select#ciudad:focus,select#puntoEntrega:focus{border-color:var(--oro);outline:no
 .reco-vibra-btn:hover,.reco-vibra-btn[aria-pressed="true"]{background:#c9a227;color:#111;border-color:#c9a227}
 .modal-tip-combo{background:rgba(201,162,39,.09);border:1px dashed rgba(201,162,39,.4);border-radius:10px;padding:8px 11px;font-size:.74rem;color:#e5decb;margin:10px 0 12px}
 .modal-tip-combo b{color:#e8ca62}
+.carrito-upsell{margin-top:14px;padding:12px;background:#141414;border:1px dashed rgba(201,162,39,.4);border-radius:12px}
+.carrito-upsell h4{font-size:.76rem;color:#e8ca62;margin-bottom:8px}
+.upsell-fila{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid #222}
+.upsell-fila:first-of-type{border-top:none}
+.upsell-fila span{font-size:.75rem;color:#e5e0d6;line-height:1.25}
+.upsell-fila small{display:block;font-size:.67rem;color:#999}
+.upsell-btn{background:#1f1b10;border:1px solid #c9a227;color:#e8ca62;border-radius:8px;padding:8px 10px;min-height:36px;font-size:.7rem;font-weight:800;cursor:pointer;white-space:nowrap}
+.upsell-btn:hover{background:#c9a227;color:#111}
+.regalo-box{margin:10px 0 6px;padding:10px 12px;background:#151515;border:1px solid #2b2616;border-radius:10px}
+.regalo-check{display:flex;align-items:center;gap:8px;font-size:.78rem;color:#f3efe6;cursor:pointer;font-weight:700}
+.regalo-check input{accent-color:#c9a227;width:16px;height:16px;flex:0 0 16px}
+.regalo-nota{width:100%;margin-top:8px;background:#0e0e0e;border:1px solid #333;border-radius:8px;color:#fff;padding:8px 10px;font:inherit;font-size:.76rem}
 
 /* ---------- RECOMENDACIONES ---------- */
 .resenas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:18px}
@@ -747,7 +759,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
   .catalogo-cab .filtros-titulo{text-align:left;margin:4px 2px;font-size:.71rem}
   #buscador{font-size:16px}
   .reco-form-grid input,.reco-form-grid select,.reco-chat-form textarea,.fila-codigo input,
-  select#ciudad,select#puntoEntrega,.diag-form input{font-size:16px}
+  select#ciudad,select#puntoEntrega,.diag-form input,.regalo-nota{font-size:16px}
 }
 @media(max-width:560px){
   section.bloque{padding:40px 0}
@@ -1320,7 +1332,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       </details>
       <details>
         <summary>¿Hacen pedidos para regalo?</summary>
-        <p>Sí. Avísanos en el mensaje de WhatsApp o TikTok que es para regalo y coordinamos la presentación.</p>
+        <p>Marca la opción para regalo al armar tu pedido y, si quieres, añade una dedicatoria corta. Coordinamos la presentación por WhatsApp o TikTok.</p>
       </details>
     </div>
   </section>
@@ -1340,7 +1352,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       <p>Todos los precios están en <b>dólares (USD)</b> e incluyen impuestos. Al confirmar por WhatsApp o TikTok puedes pagar por transferencia a Banco Pichincha, Banco Guayaquil o Banco del Pacífico, con Deuna! o en efectivo contra entrega únicamente en entregas presenciales coordinadas en centros comerciales de Guayaquil. <b>No pedimos datos de tarjeta</b> en esta web. Los combos (15% en 2–3 frascos del mismo tamaño y 20% en 4 o más frascos del mismo tamaño) se aplican automáticamente en el pedido.</p>
       <h3>4. Datos personales (privacidad)</h3>
       <p>Los datos que nos envías por WhatsApp o TikTok (nombre, dirección, ciudad y teléfono) se usan <b>solo para entregar tu pedido</b> y no se comparten con terceros, salvo la empresa de courier para el envío.
-      Esta página <b>no crea cuentas ni pide contraseñas</b>. Tus "me gusta", reseñas y el carrito se guardan <b>en tu propio navegador</b> y puedes borrarlos limpiando los datos del sitio. Los contadores de "me gusta" son públicos y anónimos: no guardan tu nombre ni tu número.</p>
+      Esta página <b>no crea cuentas ni pide contraseñas</b>. Tus "me gusta", reseñas, carrito y, si lo marcas, la preferencia o dedicatoria de regalo se guardan <b>en tu propio navegador</b> y puedes borrarlos limpiando los datos del sitio. Los contadores de "me gusta" son públicos y anónimos: no guardan tu nombre ni tu número.</p>
       <h3>5. Sobre las fragancias</h3>
       <p>JESÚS PARFUM comercializa <b>fragancias inspiradas</b> de alta concentración, <b>no productos originales</b> de las casas de moda. Los nombres y marcas citados pertenecen a sus titulares y se usan únicamente como referencia olfativa.</p>
       <p style="margin-top:14px">¿Dudas con tu pedido? <a href="#" id="waLegal" target="_blank" rel="noopener">Escríbenos por WhatsApp</a> y te respondemos personalmente.</p>
@@ -1898,6 +1910,8 @@ function coincideFiltroUso(perfume,filtro){
 const LS_CARRITO = "jp_carrito_v1";
 const LS_CIUDAD  = "jp_ciudad_v1";
 const LS_PUNTO_ENTREGA = "jp_punto_entrega_v1";
+const LS_ES_REGALO = "jp_es_regalo_v1";
+const LS_NOTA_REGALO = "jp_nota_regalo_v1";
 const LS_BANNER  = "jp_banner_v1";
 const PUNTOS_ENTREGA_GUAYAQUIL = ["San Marino","Policentro","CityMall","Riocentro Ceibos","Mall del Sur","Riocentro Sur","Albán Borja"];
 
@@ -1906,6 +1920,8 @@ let filtroActual = "todos";
 let filtroUsoActual = "todos";
 let query = "";
 let puntoGuayaquilGuardado = "";
+let esRegaloPedido = false;
+let notaRegaloPedido = "";
 
 function ciudadEnvioActual(){
   const selector = document.getElementById("ciudad");
@@ -1929,6 +1945,8 @@ function guardar(){
     if(selectorPunto) puntoGuayaquilGuardado = selectorPunto.value;
     if(!PUNTOS_ENTREGA_GUAYAQUIL.includes(puntoGuayaquilGuardado)) puntoGuayaquilGuardado = "";
     localStorage.setItem(LS_PUNTO_ENTREGA, puntoGuayaquilGuardado);
+    localStorage.setItem(LS_ES_REGALO, esRegaloPedido ? "1" : "0");
+    localStorage.setItem(LS_NOTA_REGALO, notaRegaloPedido.slice(0,120));
   }catch(e){}
 }
 function cargar(){
@@ -1937,7 +1955,9 @@ function cargar(){
     if(raw){ const d = JSON.parse(raw); if(Array.isArray(d)) pedido = d.filter(i => i && i.n && i.t && CONFIG.precios[i.t]); }
     const puntoGuardado = localStorage.getItem(LS_PUNTO_ENTREGA);
     puntoGuayaquilGuardado = PUNTOS_ENTREGA_GUAYAQUIL.includes(puntoGuardado) ? puntoGuardado : "";
-  }catch(e){ pedido = []; puntoGuayaquilGuardado = ""; }
+    esRegaloPedido = localStorage.getItem(LS_ES_REGALO) === "1";
+    notaRegaloPedido = String(localStorage.getItem(LS_NOTA_REGALO) || "").slice(0,120);
+  }catch(e){ pedido = []; puntoGuayaquilGuardado = ""; esRegaloPedido = false; notaRegaloPedido = ""; }
 }
 
 /* =====================================================================
@@ -2573,6 +2593,52 @@ function envioGratisConUnFrasco30(){
   }finally{pedido=pedidoOriginal;}
 }
 
+function agregarSugerenciaCombo(id, tam){
+  const perfume = CATALOGO.find(p => p.id === Number(id));
+  const tamano = String(tam);
+  if(!perfume || !["30","50","100"].includes(tamano)) return;
+  agregarAlPedido(perfume.n, tamano, 1);
+}
+function upsellComboHTML(){
+  if(!pedido.length) return "";
+  const tamUltimo = String(pedido[pedido.length - 1].t || "30");
+  const tamRef = ["30","50","100"].includes(tamUltimo) ? tamUltimo : "30";
+  const enTam = pedido.filter(i => String(i.t) === tamRef).reduce((s,i) => s + Number(i.q || 0), 0);
+  let titulo = `✨ Suma otro aroma de ${tamRef} ml y aprovecha el combo`;
+  if(enTam < CONFIG.minimoDesc15) titulo = `✨ Agrega ${CONFIG.minimoDesc15 - enTam} más de ${tamRef} ml para activar ${CONFIG.descuentoCombo15}% OFF`;
+  else if(enTam < CONFIG.minimoDesc20) titulo = `🔥 Ya tienes ${CONFIG.descuentoCombo15}% OFF; agrega ${CONFIG.minimoDesc20 - enTam} más de ${tamRef} ml para activar ${CONFIG.descuentoCombo20}% OFF`;
+  else titulo = `✅ ${CONFIG.descuentoCombo20}% OFF activo en ${CONFIG.minimoDesc20}+ frascos de ${tamRef} ml`;
+  const ya = new Set(pedido.map(i => i.n));
+  const candidatos = CATALOGO.filter(p => TOP_VENTAS_NUMS.has(String(p.num)) && !ya.has(p.n)).slice(0, 2);
+  if(!candidatos.length) return "";
+  return `<div class="carrito-upsell"><h4>${titulo}</h4>${candidatos.map(p => `<div class="upsell-fila"><span><b>${esc(p.n)}</b><small>${esc(fichaDe(p).fam)} · ${dinero(CONFIG.precios[tamRef])}</small></span><button type="button" class="upsell-btn" onclick="agregarSugerenciaCombo(${Number(p.id)},'${tamRef}')">+ ${tamRef} ml</button></div>`).join("")}</div>`;
+}
+function toggleRegaloPedido(chk){
+  esRegaloPedido = !!chk.checked;
+  guardar();
+  const box = chk.closest(".regalo-box");
+  if(!box) return;
+  let campo = box.querySelector(".regalo-nota");
+  if(esRegaloPedido && !campo){
+    campo = document.createElement("input");
+    campo.type = "text";
+    campo.className = "regalo-nota";
+    campo.maxLength = 120;
+    campo.setAttribute("aria-label","Dedicatoria para el regalo (opcional)");
+    campo.placeholder = "Dedicatoria corta (opcional)";
+    campo.value = notaRegaloPedido;
+    campo.addEventListener("input",() => setNotaRegalo(campo));
+    box.appendChild(campo);
+  }else if(!esRegaloPedido && campo){
+    campo.remove();
+  }
+}
+function setNotaRegalo(inp){
+  notaRegaloPedido = String(inp.value || "").replace(/\s+/g," ").slice(0,120);
+  if(inp.value !== notaRegaloPedido) inp.value = notaRegaloPedido;
+  guardar();
+}
+
 function renderCarrito(){
   const cont = document.getElementById("itemsCarrito");
   const pie = document.getElementById("pieCarrito");
@@ -2631,7 +2697,7 @@ function renderCarrito(){
         <button class="quitar" onclick="quitarItem(${x})">Quitar</button>
       </div>
     </div>`;
-  }).join("");
+  }).join("") + upsellComboHTML();
 
   const c = calc();
   const soloGuayaquil = c.ciudad === "guayaquil";
@@ -2666,6 +2732,10 @@ function renderCarrito(){
     <span class="nota-corta">Elige el punto donde coordinaremos la entrega, por ejemplo Albán Borja.</span>` : ""}
     <span class="nota-corta">${soloGuayaquil ? `Envío gratis desde ${dinero(CONFIG.envioGratisDesde)} después del descuento, solo en Guayaquil.` : `Envío provincial fijo: ${dinero(CONFIG.envio.provincia)} por Servientrega; no aplica envío gratis.`}</span>
     ${genAlEnviar ? `<p class="desc" style="margin:8px 0 0"><span>🎁 Al enviar se incluirá un código para tu cliente</span><button class="btn-mini" onclick="quitarGen()">Quitar</button></p>` : ""}
+    <div class="regalo-box">
+      <label class="regalo-check"><input type="checkbox" id="chkRegaloPedido" ${esRegaloPedido ? "checked" : ""} onchange="toggleRegaloPedido(this)"> 🎁 ¿Es para regalo? (coordinamos la presentación)</label>
+      ${esRegaloPedido ? `<input type="text" class="regalo-nota" maxlength="120" aria-label="Dedicatoria para el regalo (opcional)" placeholder="Dedicatoria corta (opcional)" value="${esc(notaRegaloPedido)}" oninput="setNotaRegalo(this)">` : ""}
+    </div>
     <div class="fila-codigo">
       <input type="text" id="inpCodigo" placeholder="Código de descuento" autocomplete="off" value="${codigoAplicado && codigoValido(codigoAplicado) ? codigoAplicado : ""}" ${codigoAplicado && codigoValido(codigoAplicado) ? "disabled" : ""}>
       ${codigoAplicado && codigoValido(codigoAplicado)
@@ -2732,6 +2802,11 @@ function crearMensajePedido(canal){
   if(c.descCodigo) m += `Código ${codigoAplicado} (−${CONFIG.descuentoCodigo}%): −${dinero(c.descCodigo)}\n`;
   m += `Envío (${c.ciudad === "guayaquil" ? "Guayaquil" : "Servientrega — provincia"}): ${c.envio === 0 ? "GRATIS" : dinero(c.envio)}\n`;
   if(c.ciudad === "guayaquil") m += `📍 Punto de entrega acordado: ${c.puntoEntrega || "Por seleccionar"}\n`;
+  if(esRegaloPedido){
+    m += `🎁 Pedido para regalo: coordinaremos la presentación.\n`;
+    const dedicatoria = notaRegaloPedido.trim().replace(/\s+/g," ").slice(0,120);
+    if(dedicatoria) m += `📝 Dedicatoria: ${dedicatoria}\n`;
+  }
   m += `${resaltar(`TOTAL: ${dinero(c.total)}`)}\n\n`;
   /* GENERA-2: incluye un código al azar en el mensaje enviado por cualquier canal. */
   if(genAlEnviar){
