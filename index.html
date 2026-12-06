@@ -609,9 +609,12 @@ select#ciudad:focus,select#puntoEntrega:focus{border-color:var(--oro);outline:no
 .regalo-check{display:flex;align-items:center;gap:8px;font-size:.78rem;color:#f3efe6;cursor:pointer;font-weight:700}
 .regalo-check input{accent-color:#c9a227;width:16px;height:16px;flex:0 0 16px}
 .regalo-nota{width:100%;margin-top:8px;background:#0e0e0e;border:1px solid #333;border-radius:8px;color:#fff;padding:8px 10px;font:inherit;font-size:.76rem}
-.tarjeta-regalo-preview{position:relative;aspect-ratio:1 / 1;overflow:hidden;margin-top:10px;background:#070707;border:1px solid #c9a227;border-radius:12px;padding:0;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.55)}
+.regalo-tamano{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px;margin-top:9px;color:#e8ca62;font-size:.72rem;font-weight:700}
+.regalo-tamano output{color:#fff;font-variant-numeric:tabular-nums}
+.regalo-tamano input[type=range]{grid-column:1 / -1;width:100%;margin:0;accent-color:#c9a227}
+.tarjeta-regalo-preview{position:relative;container-type:inline-size;aspect-ratio:1 / 1;overflow:hidden;margin-top:10px;background:#070707;border:1px solid #c9a227;border-radius:12px;padding:0;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.55)}
 .tarjeta-regalo-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;margin:0;display:block}
-.tarjeta-regalo-preview .tr-texto{position:absolute;z-index:1;top:82%;left:9%;right:9%;transform:translateY(-50%);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(.38rem,2.2vw,.68rem);color:#f4e8c1;line-height:1.05;overflow-wrap:anywhere;text-shadow:0 1px 3px #000}
+.tarjeta-regalo-preview .tr-texto{position:absolute;z-index:1;top:81%;left:9%;right:9%;transform:translateY(-50%);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(.38rem,2.2vw,.68rem);font-size:var(--tr-font-size,clamp(.38rem,2.2vw,.68rem));color:#f4e8c1;line-height:1.05;overflow-wrap:anywhere;text-shadow:0 1px 3px #000}
 .tarjeta-regalo-acciones{margin-top:10px}
 .tarjeta-regalo-acciones .btn-mini{width:100%;min-height:40px;white-space:normal}
 
@@ -1560,6 +1563,18 @@ const CODIGO_GENERADOR2 = "JESUS-GENERA-2";
 const CODIGO_DESCARGA_TARJETA = "JESUS CODE";
 const CODIGO_OCULTAR_DESCARGA_TARJETA = "JESUS UNCODE";
 const LS_TARJETA_DESCARGA = "jp_tarjeta_descarga_habilitada_v1";
+const LS_TAMANO_FUENTE_DEDICATORIA = "jp_tamano_fuente_dedicatoria_v1";
+const TAMANO_FUENTE_DEDICATORIA_MIN = 24;
+const TAMANO_FUENTE_DEDICATORIA_MAX = 52;
+const TAMANO_FUENTE_DEDICATORIA_DEFAULT = 36;
+let tamanoFuenteDedicatoria = TAMANO_FUENTE_DEDICATORIA_DEFAULT;
+try {
+  const guardado=localStorage.getItem(LS_TAMANO_FUENTE_DEDICATORIA);
+  const valor=Number(guardado);
+  if(guardado !== null && Number.isFinite(valor)){
+    tamanoFuenteDedicatoria=Math.max(TAMANO_FUENTE_DEDICATORIA_MIN,Math.min(TAMANO_FUENTE_DEDICATORIA_MAX,Math.round(valor/2)*2));
+  }
+} catch(e){}
 let tarjetaDescargaHabilitada = false;
 try { tarjetaDescargaHabilitada = localStorage.getItem(LS_TARJETA_DESCARGA) === "1"; } catch(e){}
 const LS_GEN_ENVIAR = "jp_gen_enviar";
@@ -1975,6 +1990,7 @@ function guardar(){
     localStorage.setItem(LS_PUNTO_ENTREGA, puntoGuayaquilGuardado);
     localStorage.setItem(LS_ES_REGALO, esRegaloPedido ? "1" : "0");
     localStorage.setItem(LS_NOTA_REGALO, notaRegaloPedido.slice(0,120));
+    localStorage.setItem(LS_TAMANO_FUENTE_DEDICATORIA, String(tamanoFuenteDedicatoria));
   }catch(e){}
 }
 function cargar(){
@@ -2714,13 +2730,9 @@ function crearArchivoTarjetaRegalo(){
   ctx.shadowBlur=8;
   ctx.shadowOffsetY=2;
   const anchoTexto=ancho*0.80;
-  let tamFuente=36, lineas=[];
-  do{
-    ctx.font=`italic ${tamFuente}px Georgia, "Times New Roman", serif`;
-    lineas=envolverTextoCanvas(ctx,dedicatoria,anchoTexto);
-    if(lineas.length <= 3 || tamFuente <= 24) break;
-    tamFuente -= 2;
-  }while(tamFuente >= 24);
+  const tamFuente=tamanoFuenteDedicatoria;
+  ctx.font=`italic ${tamFuente}px Georgia, "Times New Roman", serif`;
+  let lineas=envolverTextoCanvas(ctx,dedicatoria,anchoTexto);
   if(lineas.length > 3){
     lineas=lineas.slice(0,3);
     let ultima=lineas[2].trimEnd();
@@ -2729,7 +2741,7 @@ function crearArchivoTarjetaRegalo(){
   }
   const altoLinea=tamFuente*1.05;
   const altoTexto=lineas.length*altoLinea;
-  const centroTexto=alto*0.82;
+  const centroTexto=alto*0.81;
   const yInicial=centroTexto-(altoTexto-altoLinea)/2;
   lineas.forEach((linea,i)=>ctx.fillText(linea,ancho/2,yInicial+i*altoLinea,anchoTexto));
   ctx.shadowColor="transparent";
@@ -2769,8 +2781,10 @@ function descargarTarjetaRegalo(){
 function crearVistaPreviaRegalo(){
   const composicion = document.createElement("div");
   composicion.className = "tarjeta-regalo-composer";
+  composicion.appendChild(crearControlTamanoDedicatoria());
   const tarjeta = document.createElement("div");
   tarjeta.className = "tarjeta-regalo-preview";
+  tarjeta.style.setProperty("--tr-font-size",tamanoFuenteDedicatoriaCqw());
   tarjeta.setAttribute("role","group");
   tarjeta.setAttribute("aria-label","Vista previa de tarjeta de dedicatoria");
   const imagen = document.createElement("img");
@@ -2828,6 +2842,49 @@ function setNotaRegalo(inp){
   const preview = document.getElementById("previewDedicatoriaTxt");
   if(preview) preview.textContent = notaRegaloPedido.trim() || DEDICATORIA_PREVIEW_DEFAULT;
   guardar();
+}
+function tamanoFuenteDedicatoriaCqw(){
+  return `${(tamanoFuenteDedicatoria/15).toFixed(2)}cqw`;
+}
+function controlTamanoDedicatoriaHTML(){
+  return `<div class="regalo-tamano">
+    <label for="tamanoDedicatoria">Tamaño de letra</label>
+    <output id="valorTamanoDedicatoria" for="tamanoDedicatoria">${tamanoFuenteDedicatoria} px</output>
+    <input type="range" id="tamanoDedicatoria" min="${TAMANO_FUENTE_DEDICATORIA_MIN}" max="${TAMANO_FUENTE_DEDICATORIA_MAX}" step="2" value="${tamanoFuenteDedicatoria}" aria-label="Tamaño de letra de la dedicatoria" oninput="setTamanoFuenteDedicatoria(this)">
+  </div>`;
+}
+function setTamanoFuenteDedicatoria(input){
+  const numero=Number(input && input.value);
+  if(!Number.isFinite(numero)) return;
+  tamanoFuenteDedicatoria=Math.max(TAMANO_FUENTE_DEDICATORIA_MIN,Math.min(TAMANO_FUENTE_DEDICATORIA_MAX,Math.round(numero/2)*2));
+  if(input) input.value=String(tamanoFuenteDedicatoria);
+  const salida=document.getElementById("valorTamanoDedicatoria");
+  if(salida) salida.textContent=`${tamanoFuenteDedicatoria} px`;
+  const tarjeta=document.querySelector(".tarjeta-regalo-preview");
+  if(tarjeta) tarjeta.style.setProperty("--tr-font-size",tamanoFuenteDedicatoriaCqw());
+  guardar();
+}
+function crearControlTamanoDedicatoria(){
+  const control=document.createElement("div");
+  control.className="regalo-tamano";
+  const label=document.createElement("label");
+  label.htmlFor="tamanoDedicatoria";
+  label.textContent="Tamaño de letra";
+  const salida=document.createElement("output");
+  salida.id="valorTamanoDedicatoria";
+  salida.htmlFor="tamanoDedicatoria";
+  salida.textContent=`${tamanoFuenteDedicatoria} px`;
+  const rango=document.createElement("input");
+  rango.type="range";
+  rango.id="tamanoDedicatoria";
+  rango.min=String(TAMANO_FUENTE_DEDICATORIA_MIN);
+  rango.max=String(TAMANO_FUENTE_DEDICATORIA_MAX);
+  rango.step="2";
+  rango.value=String(tamanoFuenteDedicatoria);
+  rango.setAttribute("aria-label","Tamaño de letra de la dedicatoria");
+  rango.addEventListener("input",()=>setTamanoFuenteDedicatoria(rango));
+  control.append(label,salida,rango);
+  return control;
 }
 
 function renderCarrito(){
@@ -2927,7 +2984,8 @@ function renderCarrito(){
       <label class="regalo-check"><input type="checkbox" id="chkRegaloPedido" ${esRegaloPedido ? "checked" : ""} onchange="toggleRegaloPedido(this)"> 🎁 ¿Es para regalo? (coordinamos la presentación)</label>
       ${esRegaloPedido ? `<input type="text" class="regalo-nota" maxlength="120" aria-label="Dedicatoria para el regalo (opcional)" placeholder="Dedicatoria corta (opcional)" value="${esc(notaRegaloPedido)}" oninput="setNotaRegalo(this)">
       <div class="tarjeta-regalo-composer">
-        <div class="tarjeta-regalo-preview" role="group" aria-label="Vista previa de tarjeta de dedicatoria">
+        ${controlTamanoDedicatoriaHTML()}
+        <div class="tarjeta-regalo-preview" style="--tr-font-size:${tamanoFuenteDedicatoriaCqw()}" role="group" aria-label="Vista previa de tarjeta de dedicatoria">
           <img src="imagenes/tarjeta-regalo.jpg" alt="Tarjeta cuadrada negra y dorada de JESÚS Parfum" decoding="async">
           <p class="tr-texto" id="previewDedicatoriaTxt">${esc(notaRegaloPedido.trim() || DEDICATORIA_PREVIEW_DEFAULT)}</p>
         </div>
@@ -3004,6 +3062,7 @@ function crearMensajePedido(canal){
   if(c.ciudad === "guayaquil") m += `📍 Punto de entrega acordado: ${c.puntoEntrega || "Por seleccionar"}\n`;
   if(esRegaloPedido){
     m += `🎁 Pedido para regalo: coordinaremos la presentación.\n`;
+    m += `🔠 Tamaño de letra de la dedicatoria: ${tamanoFuenteDedicatoria} px.\n`;
     const dedicatoria = notaRegaloPedido.trim().replace(/\s+/g," ").slice(0,120);
     if(dedicatoria) m += `📝 Dedicatoria: ${dedicatoria}\n`;
   }
