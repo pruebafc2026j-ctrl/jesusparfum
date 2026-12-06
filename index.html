@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#0d0d0d">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://pruebafc2026j-ctrl.github.io/jesusparfum/">
+<link rel="preload" as="image" href="imagenes/tarjeta-regalo.jpg">
 <link rel="alternate" hreflang="es-EC" href="https://pruebafc2026j-ctrl.github.io/jesusparfum/">
 <meta name="geo.region" content="EC-G">
 <meta name="geo.placename" content="Guayaquil">
@@ -613,6 +614,9 @@ select#ciudad:focus,select#puntoEntrega:focus{border-color:var(--oro);outline:no
 .tarjeta-regalo-preview .tr-linea{height:1px;background:linear-gradient(90deg,transparent,#c9a227,transparent);margin:6px auto 8px;width:75%}
 .tarjeta-regalo-preview .tr-texto{font-family:var(--serif);font-style:italic;font-size:.86rem;color:#f4e8c1;line-height:1.45;overflow-wrap:anywhere}
 .tarjeta-regalo-preview .tr-pie{margin-top:6px;font-size:.64rem;letter-spacing:1px;text-transform:uppercase;color:#9d9276}
+.tarjeta-regalo-acciones{display:grid;gap:7px;margin-top:12px}
+.tarjeta-regalo-descargar{width:100%;min-height:40px;white-space:normal}
+.tarjeta-regalo-ayuda{margin:0;line-height:1.45;text-align:center}
 
 /* ---------- RECOMENDACIONES ---------- */
 .resenas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:18px}
@@ -2619,7 +2623,137 @@ function upsellComboHTML(){
   if(!candidatos.length) return "";
   return `<div class="carrito-upsell"><h4>${titulo}</h4>${candidatos.map(p => `<div class="upsell-fila"><span><b>${esc(p.n)}</b><small>${esc(fichaDe(p).fam)} · ${dinero(CONFIG.precios[tamRef])}</small></span><button type="button" class="upsell-btn" onclick="agregarSugerenciaCombo(${Number(p.id)},'${tamRef}')">+ ${tamRef} ml</button></div>`).join("")}</div>`;
 }
+const ARCHIVO_TARJETA_REGALO = "tarjeta-dedicatoria-jesus-parfum-A6.png";
+function envolverTextoCanvas(ctx,texto,ancho){
+  const lineas=[];
+  let linea="";
+  const palabras=String(texto || "").split(/\s+/).filter(Boolean);
+  for(const palabra of palabras){
+    const partes=[];
+    let parte="";
+    for(const caracter of Array.from(palabra)){
+      if(parte && ctx.measureText(parte + caracter).width > ancho){ partes.push(parte); parte=caracter; }
+      else parte += caracter;
+    }
+    if(parte) partes.push(parte);
+    for(const pieza of partes){
+      const propuesta=linea ? linea + " " + pieza : pieza;
+      if(linea && ctx.measureText(propuesta).width > ancho){ lineas.push(linea); linea=pieza; }
+      else linea=propuesta;
+    }
+  }
+  if(linea) lineas.push(linea);
+  return lineas.length ? lineas : [""];
+}
+function crc32PNG(bytes){
+  let crc=0xffffffff;
+  for(let i=0;i<bytes.length;i++){
+    crc ^= bytes[i];
+    for(let bit=0;bit<8;bit++) crc=(crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+function escribirUint32BE(bytes,offset,valor){
+  bytes[offset]=(valor >>> 24) & 255;
+  bytes[offset+1]=(valor >>> 16) & 255;
+  bytes[offset+2]=(valor >>> 8) & 255;
+  bytes[offset+3]=valor & 255;
+}
+function agregarResolucion300Ppp(png){
+  if(png.length < 33 || String.fromCharCode(...png.subarray(12,16)) !== "IHDR") return png;
+  const ihdrLongitud=((png[8]<<24)|(png[9]<<16)|(png[10]<<8)|png[11]) >>> 0;
+  const puntoInsercion=8 + 12 + ihdrLongitud;
+  const phys=new Uint8Array(21);
+  escribirUint32BE(phys,0,9);
+  phys.set([112,72,89,115],4); // pHYs
+  escribirUint32BE(phys,8,11811); // 300 píxeles por pulgada, expresados por metro
+  escribirUint32BE(phys,12,11811);
+  phys[16]=1;
+  escribirUint32BE(phys,17,crc32PNG(phys.subarray(4,17)));
+  const resultado=new Uint8Array(png.length + phys.length);
+  resultado.set(png.subarray(0,puntoInsercion),0);
+  resultado.set(phys,puntoInsercion);
+  resultado.set(png.subarray(puntoInsercion),puntoInsercion + phys.length);
+  return resultado;
+}
+function crearArchivoTarjetaRegalo(){
+  const imagen=document.querySelector(".tarjeta-regalo-preview img");
+  if(!imagen || !imagen.complete || !imagen.naturalWidth) throw new Error("La imagen de la tarjeta todavía no está lista.");
+  const campo=document.querySelector(".regalo-nota");
+  if(campo) setNotaRegalo(campo);
+  const dedicatoria=String(notaRegaloPedido || "").replace(/\s+/g," ").trim() || DEDICATORIA_PREVIEW_DEFAULT;
+  const ancho=1240,alto=1748;
+  const canvas=document.createElement("canvas");
+  canvas.width=ancho; canvas.height=alto;
+  const ctx=canvas.getContext("2d");
+  if(!ctx) throw new Error("Este navegador no pudo preparar la tarjeta para imprimir.");
+  ctx.fillStyle="#080808";
+  ctx.fillRect(0,0,ancho,alto);
+  ctx.strokeStyle="#c9a227";
+  ctx.lineWidth=5;
+  ctx.strokeRect(30,30,ancho-60,alto-60);
+  ctx.strokeStyle="rgba(201,162,39,.48)";
+  ctx.lineWidth=2;
+  ctx.strokeRect(52,52,ancho-104,alto-104);
+  const ladoImagen=930, xImagen=(ancho-ladoImagen)/2, yImagen=105;
+  ctx.drawImage(imagen,xImagen,yImagen,ladoImagen,ladoImagen);
+  const ySeparador=1085;
+  ctx.strokeStyle="#c9a227";
+  ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(190,ySeparador); ctx.lineTo(ancho-190,ySeparador); ctx.stroke();
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+  ctx.fillStyle="#f4e8c1";
+  let tamFuente=60, lineas=[];
+  do{
+    ctx.font=`italic ${tamFuente}px Georgia, "Times New Roman", serif`;
+    lineas=envolverTextoCanvas(ctx,dedicatoria,ancho-230);
+    if(lineas.length <= 5 || tamFuente <= 42) break;
+    tamFuente -= 2;
+  }while(tamFuente >= 42);
+  const altoLinea=tamFuente*1.28;
+  const altoTexto=lineas.length*altoLinea;
+  const centroTexto=1320;
+  const yInicial=centroTexto-(altoTexto-altoLinea)/2;
+  lineas.forEach((linea,i)=>ctx.fillText(linea,ancho/2,yInicial+i*altoLinea,ancho-180));
+  ctx.strokeStyle="rgba(201,162,39,.55)";
+  ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(260,1555); ctx.lineTo(ancho-260,1555); ctx.stroke();
+  ctx.fillStyle="#b9aa82";
+  ctx.font="600 27px Arial, sans-serif";
+  ctx.fillText("JESÚS PARFUM · GUAYAQUIL, ECUADOR",ancho/2,1620,ancho-180);
+  const dataUrl=canvas.toDataURL("image/png");
+  const base64=dataUrl.slice(dataUrl.indexOf(",")+1);
+  const binario=atob(base64);
+  const bytes=new Uint8Array(binario.length);
+  for(let i=0;i<binario.length;i++) bytes[i]=binario.charCodeAt(i);
+  const png=agregarResolucion300Ppp(bytes);
+  if(typeof File === "function") return new File([png],ARCHIVO_TARJETA_REGALO,{type:"image/png",lastModified:Date.now()});
+  return new Blob([png],{type:"image/png"});
+}
+function descargarArchivoTarjeta(archivo){
+  const url=URL.createObjectURL(archivo);
+  const enlace=document.createElement("a");
+  enlace.href=url;
+  enlace.download=archivo.name || ARCHIVO_TARJETA_REGALO;
+  enlace.hidden=true;
+  document.body.appendChild(enlace);
+  enlace.click();
+  enlace.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function descargarTarjetaRegalo(){
+  try{
+    const archivo=crearArchivoTarjetaRegalo();
+    descargarArchivoTarjeta(archivo);
+    toast("✅ Tarjeta A6 lista para imprimir. Se descargó como PNG de 300 ppp.");
+  }catch(error){
+    toast(error && error.message ? error.message : "No se pudo generar la tarjeta. Intenta nuevamente.");
+  }
+}
 function crearVistaPreviaRegalo(){
+  const composicion = document.createElement("div");
+  composicion.className = "tarjeta-regalo-composer";
   const tarjeta = document.createElement("div");
   tarjeta.className = "tarjeta-regalo-preview";
   tarjeta.setAttribute("role","group");
@@ -2641,7 +2775,21 @@ function crearVistaPreviaRegalo(){
   pie.className = "tr-pie";
   pie.textContent = "JESÚS PARFUM · Guayaquil, Ecuador";
   tarjeta.appendChild(pie);
-  return tarjeta;
+  composicion.appendChild(tarjeta);
+  const acciones = document.createElement("div");
+  acciones.className = "tarjeta-regalo-acciones";
+  const descargar = document.createElement("button");
+  descargar.type = "button";
+  descargar.className = "btn-mini tarjeta-regalo-descargar";
+  descargar.textContent = "⬇️ Descargar tarjeta A6 para imprimir";
+  descargar.addEventListener("click",descargarTarjetaRegalo);
+  acciones.appendChild(descargar);
+  const ayuda = document.createElement("span");
+  ayuda.className = "nota-corta tarjeta-regalo-ayuda";
+  ayuda.textContent = "PNG A6 · 300 ppp. En móviles compatibles, elige WhatsApp y el chat de JESÚS Parfum en el menú para compartir; si no, se descargará y tendrás que adjuntar el PNG manualmente.";
+  acciones.appendChild(ayuda);
+  composicion.appendChild(acciones);
+  return composicion;
 }
 function toggleRegaloPedido(chk){
   esRegaloPedido = !!chk.checked;
@@ -2649,7 +2797,7 @@ function toggleRegaloPedido(chk){
   const box = chk.closest(".regalo-box");
   if(!box) return;
   let campo = box.querySelector(".regalo-nota");
-  let tarjeta = box.querySelector(".tarjeta-regalo-preview");
+  let tarjeta = box.querySelector(".tarjeta-regalo-composer");
   if(esRegaloPedido){
     if(!campo){
       campo = document.createElement("input");
@@ -2772,11 +2920,17 @@ function renderCarrito(){
     <div class="regalo-box">
       <label class="regalo-check"><input type="checkbox" id="chkRegaloPedido" ${esRegaloPedido ? "checked" : ""} onchange="toggleRegaloPedido(this)"> 🎁 ¿Es para regalo? (coordinamos la presentación)</label>
       ${esRegaloPedido ? `<input type="text" class="regalo-nota" maxlength="120" aria-label="Dedicatoria para el regalo (opcional)" placeholder="Dedicatoria corta (opcional)" value="${esc(notaRegaloPedido)}" oninput="setNotaRegalo(this)">
-      <div class="tarjeta-regalo-preview" role="group" aria-label="Vista previa de tarjeta de dedicatoria">
-        <img src="imagenes/tarjeta-regalo.jpg" alt="Tarjeta decorativa de JESÚS Parfum" decoding="async">
-        <div class="tr-linea"></div>
-        <p class="tr-texto" id="previewDedicatoriaTxt">${esc(notaRegaloPedido.trim() || DEDICATORIA_PREVIEW_DEFAULT)}</p>
-        <div class="tr-pie">JESÚS PARFUM · Guayaquil, Ecuador</div>
+      <div class="tarjeta-regalo-composer">
+        <div class="tarjeta-regalo-preview" role="group" aria-label="Vista previa de tarjeta de dedicatoria">
+          <img src="imagenes/tarjeta-regalo.jpg" alt="Tarjeta decorativa de JESÚS Parfum" decoding="async">
+          <div class="tr-linea"></div>
+          <p class="tr-texto" id="previewDedicatoriaTxt">${esc(notaRegaloPedido.trim() || DEDICATORIA_PREVIEW_DEFAULT)}</p>
+          <div class="tr-pie">JESÚS PARFUM · Guayaquil, Ecuador</div>
+        </div>
+        <div class="tarjeta-regalo-acciones">
+          <button type="button" class="btn-mini tarjeta-regalo-descargar" onclick="descargarTarjetaRegalo()">⬇️ Descargar tarjeta A6 para imprimir</button>
+          <span class="nota-corta tarjeta-regalo-ayuda">PNG A6 · 300 ppp. En móviles compatibles, elige WhatsApp y el chat de JESÚS Parfum en el menú para compartir; si no, se descargará y tendrás que adjuntar el PNG manualmente.</span>
+        </div>
       </div>` : ""}
     </div>
     <div class="fila-codigo">
@@ -2794,7 +2948,7 @@ function renderCarrito(){
       <p class="tot"><span>TOTAL</span><span>${dinero(c.total)}</span></p>
     </div>
     <div class="checkout-opciones" aria-label="Elige dónde enviar tu pedido">
-      <button class="btn-confirmar" onclick="enviarWhatsApp()">💬 Elegir WhatsApp</button>
+      <button class="btn-confirmar" onclick="enviarWhatsApp()">${esRegaloPedido ? "💬 WhatsApp + tarjeta A6" : "💬 Elegir WhatsApp"}</button>
       <button type="button" class="btn-confirmar tiktok" onclick="prepararPedidoTikTok()">🎵 Elegir TikTok</button>
     </div>
     <span class="nota-corta nota-tiktok-pedido">Escoge el canal. En TikTok verás aquí el mismo resumen del pedido para copiarlo y pegarlo en el chat.</span>
@@ -2880,7 +3034,39 @@ function enviarWhatsApp(){
   const estado = document.getElementById("estadoTikTok");
   if(panelMensaje) panelMensaje.hidden = true;
   if(estado) estado.textContent = "";
-  const m = crearMensajePedido("whatsapp");
+  let m = crearMensajePedido("whatsapp");
+  if(esRegaloPedido){
+    let archivo;
+    try{ archivo=crearArchivoTarjetaRegalo(); }
+    catch(error){
+      toast(error && error.message ? error.message : "No se pudo preparar la tarjeta para imprimir.");
+      return;
+    }
+    if(typeof navigator.share === "function" && typeof navigator.canShare === "function"){
+      try{
+        if(navigator.canShare({files:[archivo]})){
+          const compartir=navigator.share({files:[archivo],title:"JESÚS Parfum · Tarjeta A6",text:m});
+          Promise.resolve(compartir).catch(error=>{
+            if(error && error.name === "AbortError") return;
+            try{ descargarArchivoTarjeta(archivo); }catch(e){}
+            toast("No se pudo compartir. Se descargó la tarjeta; vuelve a WhatsApp y adjunta el PNG.");
+          });
+          toast("Elige WhatsApp y el chat de JESÚS Parfum para compartir la tarjeta y el pedido.");
+          return;
+        }
+      }catch(error){}
+    }
+    m += `\n📎 Adjunta el archivo ${ARCHIVO_TARJETA_REGALO} (A6, 300 ppp) antes de enviar el pedido.`;
+    const url=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`;
+    window.open(url,"_blank","noopener,noreferrer");
+    try{
+      descargarArchivoTarjeta(archivo);
+      toast("✅ Tarjeta A6 descargada. Adjunta el PNG al chat de WhatsApp antes de enviar.");
+    }catch(error){
+      toast("La tarjeta está lista, pero no se pudo descargar automáticamente. Usa “Descargar tarjeta A6 para imprimir”.");
+    }
+    return;
+  }
   window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`, "_blank", "noopener,noreferrer");
 }
 function prepararPedidoTikTok(){
