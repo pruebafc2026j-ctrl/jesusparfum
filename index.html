@@ -608,6 +608,11 @@ select#ciudad:focus,select#puntoEntrega:focus{border-color:var(--oro);outline:no
 .regalo-check{display:flex;align-items:center;gap:8px;font-size:.78rem;color:#f3efe6;cursor:pointer;font-weight:700}
 .regalo-check input{accent-color:#c9a227;width:16px;height:16px;flex:0 0 16px}
 .regalo-nota{width:100%;margin-top:8px;background:#0e0e0e;border:1px solid #333;border-radius:8px;color:#fff;padding:8px 10px;font:inherit;font-size:.76rem}
+.tarjeta-regalo-preview{margin-top:10px;background:#070707;border:1px solid #c9a227;border-radius:12px;padding:12px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.55)}
+.tarjeta-regalo-preview img{width:128px;height:128px;object-fit:contain;border-radius:8px;border:1px solid rgba(201,162,39,.45);margin:0 auto 8px;display:block}
+.tarjeta-regalo-preview .tr-linea{height:1px;background:linear-gradient(90deg,transparent,#c9a227,transparent);margin:6px auto 8px;width:75%}
+.tarjeta-regalo-preview .tr-texto{font-family:var(--serif);font-style:italic;font-size:.86rem;color:#f4e8c1;line-height:1.45;overflow-wrap:anywhere}
+.tarjeta-regalo-preview .tr-pie{margin-top:6px;font-size:.64rem;letter-spacing:1px;text-transform:uppercase;color:#9d9276}
 
 /* ---------- RECOMENDACIONES ---------- */
 .resenas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:18px}
@@ -1912,6 +1917,7 @@ const LS_CIUDAD  = "jp_ciudad_v1";
 const LS_PUNTO_ENTREGA = "jp_punto_entrega_v1";
 const LS_ES_REGALO = "jp_es_regalo_v1";
 const LS_NOTA_REGALO = "jp_nota_regalo_v1";
+const DEDICATORIA_PREVIEW_DEFAULT = "Con mucho cariño para ti. Que este aroma te acompañe en cada momento especial.";
 const LS_BANNER  = "jp_banner_v1";
 const PUNTOS_ENTREGA_GUAYAQUIL = ["San Marino","Policentro","CityMall","Riocentro Ceibos","Mall del Sur","Riocentro Sur","Albán Borja"];
 
@@ -2613,29 +2619,60 @@ function upsellComboHTML(){
   if(!candidatos.length) return "";
   return `<div class="carrito-upsell"><h4>${titulo}</h4>${candidatos.map(p => `<div class="upsell-fila"><span><b>${esc(p.n)}</b><small>${esc(fichaDe(p).fam)} · ${dinero(CONFIG.precios[tamRef])}</small></span><button type="button" class="upsell-btn" onclick="agregarSugerenciaCombo(${Number(p.id)},'${tamRef}')">+ ${tamRef} ml</button></div>`).join("")}</div>`;
 }
+function crearVistaPreviaRegalo(){
+  const tarjeta = document.createElement("div");
+  tarjeta.className = "tarjeta-regalo-preview";
+  tarjeta.setAttribute("role","group");
+  tarjeta.setAttribute("aria-label","Vista previa de tarjeta de dedicatoria");
+  const imagen = document.createElement("img");
+  imagen.src = "imagenes/tarjeta-regalo.jpg";
+  imagen.alt = "Tarjeta decorativa de JESÚS Parfum";
+  imagen.decoding = "async";
+  tarjeta.appendChild(imagen);
+  const linea = document.createElement("div");
+  linea.className = "tr-linea";
+  tarjeta.appendChild(linea);
+  const texto = document.createElement("p");
+  texto.className = "tr-texto";
+  texto.id = "previewDedicatoriaTxt";
+  texto.textContent = notaRegaloPedido.trim() || DEDICATORIA_PREVIEW_DEFAULT;
+  tarjeta.appendChild(texto);
+  const pie = document.createElement("div");
+  pie.className = "tr-pie";
+  pie.textContent = "JESÚS PARFUM · Guayaquil, Ecuador";
+  tarjeta.appendChild(pie);
+  return tarjeta;
+}
 function toggleRegaloPedido(chk){
   esRegaloPedido = !!chk.checked;
   guardar();
   const box = chk.closest(".regalo-box");
   if(!box) return;
   let campo = box.querySelector(".regalo-nota");
-  if(esRegaloPedido && !campo){
-    campo = document.createElement("input");
-    campo.type = "text";
-    campo.className = "regalo-nota";
-    campo.maxLength = 120;
-    campo.setAttribute("aria-label","Dedicatoria para el regalo (opcional)");
-    campo.placeholder = "Dedicatoria corta (opcional)";
-    campo.value = notaRegaloPedido;
-    campo.addEventListener("input",() => setNotaRegalo(campo));
-    box.appendChild(campo);
-  }else if(!esRegaloPedido && campo){
-    campo.remove();
+  let tarjeta = box.querySelector(".tarjeta-regalo-preview");
+  if(esRegaloPedido){
+    if(!campo){
+      campo = document.createElement("input");
+      campo.type = "text";
+      campo.className = "regalo-nota";
+      campo.maxLength = 120;
+      campo.setAttribute("aria-label","Dedicatoria para el regalo (opcional)");
+      campo.placeholder = "Dedicatoria corta (opcional)";
+      campo.value = notaRegaloPedido;
+      campo.addEventListener("input",() => setNotaRegalo(campo));
+      box.appendChild(campo);
+    }
+    if(!tarjeta) box.appendChild(crearVistaPreviaRegalo());
+  }else{
+    if(campo) campo.remove();
+    if(tarjeta) tarjeta.remove();
   }
 }
 function setNotaRegalo(inp){
   notaRegaloPedido = String(inp.value || "").replace(/\s+/g," ").slice(0,120);
   if(inp.value !== notaRegaloPedido) inp.value = notaRegaloPedido;
+  const preview = document.getElementById("previewDedicatoriaTxt");
+  if(preview) preview.textContent = notaRegaloPedido.trim() || DEDICATORIA_PREVIEW_DEFAULT;
   guardar();
 }
 
@@ -2734,7 +2771,13 @@ function renderCarrito(){
     ${genAlEnviar ? `<p class="desc" style="margin:8px 0 0"><span>🎁 Al enviar se incluirá un código para tu cliente</span><button class="btn-mini" onclick="quitarGen()">Quitar</button></p>` : ""}
     <div class="regalo-box">
       <label class="regalo-check"><input type="checkbox" id="chkRegaloPedido" ${esRegaloPedido ? "checked" : ""} onchange="toggleRegaloPedido(this)"> 🎁 ¿Es para regalo? (coordinamos la presentación)</label>
-      ${esRegaloPedido ? `<input type="text" class="regalo-nota" maxlength="120" aria-label="Dedicatoria para el regalo (opcional)" placeholder="Dedicatoria corta (opcional)" value="${esc(notaRegaloPedido)}" oninput="setNotaRegalo(this)">` : ""}
+      ${esRegaloPedido ? `<input type="text" class="regalo-nota" maxlength="120" aria-label="Dedicatoria para el regalo (opcional)" placeholder="Dedicatoria corta (opcional)" value="${esc(notaRegaloPedido)}" oninput="setNotaRegalo(this)">
+      <div class="tarjeta-regalo-preview" role="group" aria-label="Vista previa de tarjeta de dedicatoria">
+        <img src="imagenes/tarjeta-regalo.jpg" alt="Tarjeta decorativa de JESÚS Parfum" decoding="async">
+        <div class="tr-linea"></div>
+        <p class="tr-texto" id="previewDedicatoriaTxt">${esc(notaRegaloPedido.trim() || DEDICATORIA_PREVIEW_DEFAULT)}</p>
+        <div class="tr-pie">JESÚS PARFUM · Guayaquil, Ecuador</div>
+      </div>` : ""}
     </div>
     <div class="fila-codigo">
       <input type="text" id="inpCodigo" placeholder="Código de descuento" autocomplete="off" value="${codigoAplicado && codigoValido(codigoAplicado) ? codigoAplicado : ""}" ${codigoAplicado && codigoValido(codigoAplicado) ? "disabled" : ""}>
