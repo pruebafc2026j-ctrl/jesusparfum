@@ -609,11 +609,9 @@ select#ciudad:focus,select#puntoEntrega:focus{border-color:var(--oro);outline:no
 .regalo-check{display:flex;align-items:center;gap:8px;font-size:.78rem;color:#f3efe6;cursor:pointer;font-weight:700}
 .regalo-check input{accent-color:#c9a227;width:16px;height:16px;flex:0 0 16px}
 .regalo-nota{width:100%;margin-top:8px;background:#0e0e0e;border:1px solid #333;border-radius:8px;color:#fff;padding:8px 10px;font:inherit;font-size:.76rem}
-.tarjeta-regalo-preview{aspect-ratio:1 / 1;display:flex;flex-direction:column;justify-content:center;overflow:hidden;margin-top:10px;background:#070707;border:1px solid #c9a227;border-radius:12px;padding:12px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.55)}
-.tarjeta-regalo-preview img{width:128px;height:128px;object-fit:contain;border-radius:8px;border:1px solid rgba(201,162,39,.45);margin:0 auto 8px;display:block}
-.tarjeta-regalo-preview .tr-linea{height:1px;background:linear-gradient(90deg,transparent,#c9a227,transparent);margin:6px auto 8px;width:75%}
-.tarjeta-regalo-preview .tr-texto{font-family:var(--serif);font-style:italic;font-size:.86rem;color:#f4e8c1;line-height:1.45;overflow-wrap:anywhere}
-.tarjeta-regalo-preview .tr-pie{margin-top:6px;font-size:.64rem;letter-spacing:1px;text-transform:uppercase;color:#9d9276}
+.tarjeta-regalo-preview{position:relative;aspect-ratio:1 / 1;overflow:hidden;margin-top:10px;background:#070707;border:1px solid #c9a227;border-radius:12px;padding:0;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.55)}
+.tarjeta-regalo-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;margin:0;display:block}
+.tarjeta-regalo-preview .tr-texto{position:absolute;z-index:1;top:79%;left:15%;right:15%;transform:translateY(-50%);margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(.48rem,3vw,.86rem);color:#f4e8c1;line-height:1.16;overflow-wrap:anywhere;text-shadow:0 1px 3px #000}
 .tarjeta-regalo-acciones{margin-top:10px}
 .tarjeta-regalo-acciones .btn-mini{width:100%;min-height:40px;white-space:normal}
 
@@ -2708,41 +2706,28 @@ function crearArchivoTarjetaRegalo(){
   canvas.width=ancho; canvas.height=alto;
   const ctx=canvas.getContext("2d");
   if(!ctx) throw new Error("Este navegador no pudo preparar la tarjeta para imprimir.");
-  ctx.fillStyle="#080808";
-  ctx.fillRect(0,0,ancho,alto);
-  ctx.strokeStyle="#c9a227";
-  ctx.lineWidth=5;
-  ctx.strokeRect(30,30,ancho-60,alto-60);
-  ctx.strokeStyle="rgba(201,162,39,.48)";
-  ctx.lineWidth=2;
-  ctx.strokeRect(52,52,ancho-104,alto-104);
-  const ladoImagen=900, xImagen=(ancho-ladoImagen)/2, yImagen=90;
-  ctx.drawImage(imagen,xImagen,yImagen,ladoImagen,ladoImagen);
-  const ySeparador=1035;
-  ctx.strokeStyle="#c9a227";
-  ctx.lineWidth=2;
-  ctx.beginPath(); ctx.moveTo(190,ySeparador); ctx.lineTo(ancho-190,ySeparador); ctx.stroke();
+  ctx.drawImage(imagen,0,0,ancho,alto);
   ctx.textAlign="center";
   ctx.textBaseline="middle";
   ctx.fillStyle="#f4e8c1";
-  let tamFuente=60, lineas=[];
+  ctx.shadowColor="rgba(0,0,0,.9)";
+  ctx.shadowBlur=8;
+  ctx.shadowOffsetY=2;
+  let tamFuente=48, lineas=[];
   do{
     ctx.font=`italic ${tamFuente}px Georgia, "Times New Roman", serif`;
-    lineas=envolverTextoCanvas(ctx,dedicatoria,ancho-230);
-    if(lineas.length <= 4 || tamFuente <= 42) break;
+    lineas=envolverTextoCanvas(ctx,dedicatoria,ancho*0.72);
+    if(lineas.length <= 3 || tamFuente <= 34) break;
     tamFuente -= 2;
-  }while(tamFuente >= 42);
-  const altoLinea=tamFuente*1.28;
+  }while(tamFuente >= 34);
+  const altoLinea=tamFuente*1.12;
   const altoTexto=lineas.length*altoLinea;
-  const centroTexto=1195;
+  const centroTexto=alto*0.79;
   const yInicial=centroTexto-(altoTexto-altoLinea)/2;
-  lineas.forEach((linea,i)=>ctx.fillText(linea,ancho/2,yInicial+i*altoLinea,ancho-180));
-  ctx.strokeStyle="rgba(201,162,39,.55)";
-  ctx.lineWidth=1.5;
-  ctx.beginPath(); ctx.moveTo(260,1370); ctx.lineTo(ancho-260,1370); ctx.stroke();
-  ctx.fillStyle="#b9aa82";
-  ctx.font="600 27px Arial, sans-serif";
-  ctx.fillText("JESÚS PARFUM · GUAYAQUIL, ECUADOR",ancho/2,1420,ancho-180);
+  lineas.forEach((linea,i)=>ctx.fillText(linea,ancho/2,yInicial+i*altoLinea,ancho*0.72));
+  ctx.shadowColor="transparent";
+  ctx.shadowBlur=0;
+  ctx.shadowOffsetY=0;
   const dataUrl=canvas.toDataURL("image/png");
   const base64=dataUrl.slice(dataUrl.indexOf(",")+1);
   const binario=atob(base64);
@@ -2783,21 +2768,14 @@ function crearVistaPreviaRegalo(){
   tarjeta.setAttribute("aria-label","Vista previa de tarjeta de dedicatoria");
   const imagen = document.createElement("img");
   imagen.src = "imagenes/tarjeta-regalo.jpg";
-  imagen.alt = "Tarjeta decorativa de JESÚS Parfum";
+  imagen.alt = "Tarjeta cuadrada negra y dorada de JESÚS Parfum";
   imagen.decoding = "async";
   tarjeta.appendChild(imagen);
-  const linea = document.createElement("div");
-  linea.className = "tr-linea";
-  tarjeta.appendChild(linea);
   const texto = document.createElement("p");
   texto.className = "tr-texto";
   texto.id = "previewDedicatoriaTxt";
   texto.textContent = notaRegaloPedido.trim() || DEDICATORIA_PREVIEW_DEFAULT;
   tarjeta.appendChild(texto);
-  const pie = document.createElement("div");
-  pie.className = "tr-pie";
-  pie.textContent = "JESÚS PARFUM · Guayaquil, Ecuador";
-  tarjeta.appendChild(pie);
   composicion.appendChild(tarjeta);
   if(tarjetaDescargaHabilitada){
     const acciones=document.createElement("div");
@@ -2943,10 +2921,8 @@ function renderCarrito(){
       ${esRegaloPedido ? `<input type="text" class="regalo-nota" maxlength="120" aria-label="Dedicatoria para el regalo (opcional)" placeholder="Dedicatoria corta (opcional)" value="${esc(notaRegaloPedido)}" oninput="setNotaRegalo(this)">
       <div class="tarjeta-regalo-composer">
         <div class="tarjeta-regalo-preview" role="group" aria-label="Vista previa de tarjeta de dedicatoria">
-          <img src="imagenes/tarjeta-regalo.jpg" alt="Tarjeta decorativa de JESÚS Parfum" decoding="async">
-          <div class="tr-linea"></div>
+          <img src="imagenes/tarjeta-regalo.jpg" alt="Tarjeta cuadrada negra y dorada de JESÚS Parfum" decoding="async">
           <p class="tr-texto" id="previewDedicatoriaTxt">${esc(notaRegaloPedido.trim() || DEDICATORIA_PREVIEW_DEFAULT)}</p>
-          <div class="tr-pie">JESÚS PARFUM · Guayaquil, Ecuador</div>
         </div>
         ${tarjetaDescargaHabilitada ? `<div class="tarjeta-regalo-acciones">
           <button type="button" class="btn-mini tarjeta-regalo-descargar" onclick="descargarTarjetaRegalo()">⬇️ Descargar tarjeta cuadrada para imprimir</button>
