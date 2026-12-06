@@ -611,7 +611,7 @@ select#ciudad:focus,select#puntoEntrega:focus{border-color:var(--oro);outline:no
 .regalo-nota{width:100%;margin-top:8px;background:#0e0e0e;border:1px solid #333;border-radius:8px;color:#fff;padding:8px 10px;font:inherit;font-size:.76rem}
 .tarjeta-regalo-preview{position:relative;aspect-ratio:1 / 1;overflow:hidden;margin-top:10px;background:#070707;border:1px solid #c9a227;border-radius:12px;padding:0;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.55)}
 .tarjeta-regalo-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;margin:0;display:block}
-.tarjeta-regalo-preview .tr-texto{position:absolute;z-index:1;top:79%;left:15%;right:15%;transform:translateY(-50%);margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(.48rem,3vw,.86rem);color:#f4e8c1;line-height:1.16;overflow-wrap:anywhere;text-shadow:0 1px 3px #000}
+.tarjeta-regalo-preview .tr-texto{position:absolute;z-index:1;top:78%;left:10%;right:10%;transform:translateY(-50%);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(.4rem,2.5vw,.76rem);color:#f4e8c1;line-height:1.08;overflow-wrap:anywhere;text-shadow:0 1px 3px #000}
 .tarjeta-regalo-acciones{margin-top:10px}
 .tarjeta-regalo-acciones .btn-mini{width:100%;min-height:40px;white-space:normal}
 
@@ -2713,18 +2713,25 @@ function crearArchivoTarjetaRegalo(){
   ctx.shadowColor="rgba(0,0,0,.9)";
   ctx.shadowBlur=8;
   ctx.shadowOffsetY=2;
-  let tamFuente=48, lineas=[];
+  const anchoTexto=ancho*0.78;
+  let tamFuente=42, lineas=[];
   do{
     ctx.font=`italic ${tamFuente}px Georgia, "Times New Roman", serif`;
-    lineas=envolverTextoCanvas(ctx,dedicatoria,ancho*0.72);
-    if(lineas.length <= 3 || tamFuente <= 34) break;
+    lineas=envolverTextoCanvas(ctx,dedicatoria,anchoTexto);
+    if(lineas.length <= 3 || tamFuente <= 26) break;
     tamFuente -= 2;
-  }while(tamFuente >= 34);
-  const altoLinea=tamFuente*1.12;
+  }while(tamFuente >= 26);
+  if(lineas.length > 3){
+    lineas=lineas.slice(0,3);
+    let ultima=lineas[2].trimEnd();
+    while(ultima && ctx.measureText(ultima + "…").width > anchoTexto) ultima=ultima.slice(0,-1);
+    lineas[2]=(ultima.trimEnd() || lineas[2].slice(0,1)) + "…";
+  }
+  const altoLinea=tamFuente*1.08;
   const altoTexto=lineas.length*altoLinea;
-  const centroTexto=alto*0.79;
+  const centroTexto=alto*0.78;
   const yInicial=centroTexto-(altoTexto-altoLinea)/2;
-  lineas.forEach((linea,i)=>ctx.fillText(linea,ancho/2,yInicial+i*altoLinea,ancho*0.72));
+  lineas.forEach((linea,i)=>ctx.fillText(linea,ancho/2,yInicial+i*altoLinea,anchoTexto));
   ctx.shadowColor="transparent";
   ctx.shadowBlur=0;
   ctx.shadowOffsetY=0;
