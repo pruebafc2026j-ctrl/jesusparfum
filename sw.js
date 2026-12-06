@@ -2,7 +2,7 @@
    Guarda la tienda en el dispositivo: después de la primera visita,
    la página abre sin internet. Los enlaces a WhatsApp/TikTok y los
    datos en vivo (reseñas, contadores) sí necesitan conexión. */
-const CACHE = "jesusparfum-v25";
+const CACHE = "jesusparfum-v26";
 const CORE = [
   "./",
   "datos-tienda.js",
@@ -11,7 +11,7 @@ const CORE = [
   "icon-192.png",
   "icon-512.png",
   "apple-touch-icon.png",
-  "imagenes/tarjeta-regalo.jpg",
+  "imagenes/tarjeta-regalo.png",
   "og-share-v2.jpg",
   "catalogo-jesusparfum.pdf"
 ];

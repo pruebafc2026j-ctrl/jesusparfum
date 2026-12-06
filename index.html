@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0d0d0d">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://pruebafc2026j-ctrl.github.io/jesusparfum/">
-<link rel="preload" as="image" href="imagenes/tarjeta-regalo.jpg">
+<link rel="preload" as="image" href="imagenes/tarjeta-regalo.png">
 <link rel="alternate" hreflang="es-EC" href="https://pruebafc2026j-ctrl.github.io/jesusparfum/">
 <meta name="geo.region" content="EC-G">
 <meta name="geo.placename" content="Guayaquil">
@@ -2788,7 +2788,7 @@ function crearVistaPreviaRegalo(){
   tarjeta.setAttribute("role","group");
   tarjeta.setAttribute("aria-label","Vista previa de tarjeta de dedicatoria");
   const imagen = document.createElement("img");
-  imagen.src = "imagenes/tarjeta-regalo.jpg";
+  imagen.src = "imagenes/tarjeta-regalo.png";
   imagen.alt = "Tarjeta cuadrada negra y dorada de JESÚS Parfum";
   imagen.decoding = "async";
   tarjeta.appendChild(imagen);
@@ -2986,7 +2986,7 @@ function renderCarrito(){
       <div class="tarjeta-regalo-composer">
         ${controlTamanoDedicatoriaHTML()}
         <div class="tarjeta-regalo-preview" style="--tr-font-size:${tamanoFuenteDedicatoriaCqw()}" role="group" aria-label="Vista previa de tarjeta de dedicatoria">
-          <img src="imagenes/tarjeta-regalo.jpg" alt="Tarjeta cuadrada negra y dorada de JESÚS Parfum" decoding="async">
+          <img src="imagenes/tarjeta-regalo.png" alt="Tarjeta cuadrada negra y dorada de JESÚS Parfum" decoding="async">
           <p class="tr-texto" id="previewDedicatoriaTxt">${esc(notaRegaloPedido.trim() || DEDICATORIA_PREVIEW_DEFAULT)}</p>
         </div>
         ${tarjetaDescargaHabilitada ? `<div class="tarjeta-regalo-acciones">
