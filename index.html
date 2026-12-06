@@ -1555,10 +1555,12 @@ function generarEnlaceRef(){
 /* Códigos especiales del dueño (reutilizables):
    - JESUS-GENERA: genera un código nuevo al instante (para copiar y enviar).
    - JESUS-GENERA-2: al enviar el pedido por WhatsApp incluye un código al azar en el mensaje.
-   - JESUS CODE: habilita la descarga manual de la tarjeta, sin aplicar descuento. */
+   - JESUS CODE: habilita la descarga manual de la tarjeta, sin aplicar descuento.
+   - JESUS UNCODE: oculta la descarga manual, sin afectar el regalo ni el pedido. */
 const CODIGO_GENERADOR = "JESUS-GENERA";
 const CODIGO_GENERADOR2 = "JESUS-GENERA-2";
 const CODIGO_DESCARGA_TARJETA = "JESUS CODE";
+const CODIGO_OCULTAR_DESCARGA_TARJETA = "JESUS UNCODE";
 const LS_TARJETA_DESCARGA = "jp_tarjeta_descarga_habilitada_v1";
 let tarjetaDescargaHabilitada = false;
 try { tarjetaDescargaHabilitada = localStorage.getItem(LS_TARJETA_DESCARGA) === "1"; } catch(e){}
@@ -1644,6 +1646,13 @@ function aplicarCodigo(){
     tarjetaDescargaHabilitada=true;
     try { localStorage.setItem(LS_TARJETA_DESCARGA,"1"); } catch(e){}
     toast("✅ Descarga manual de tarjeta habilitada.");
+    renderCarrito();
+    return;
+  }
+  if(cod === CODIGO_OCULTAR_DESCARGA_TARJETA){
+    tarjetaDescargaHabilitada=false;
+    try { localStorage.removeItem(LS_TARJETA_DESCARGA); } catch(e){}
+    toast("✅ Opción de descarga oculta. La vista de regalo se mantiene.");
     renderCarrito();
     return;
   }
