@@ -2786,7 +2786,7 @@ function crearVistaPreviaRegalo(){
   acciones.appendChild(descargar);
   const ayuda = document.createElement("span");
   ayuda.className = "nota-corta tarjeta-regalo-ayuda";
-  ayuda.textContent = "PNG A6 · 300 ppp. En móviles compatibles, elige WhatsApp y el chat de JESÚS Parfum en el menú para compartir; si no, se descargará y tendrás que adjuntar el PNG manualmente.";
+  ayuda.textContent = "PNG A6 · 300 ppp. En móviles compatibles, elige WhatsApp y el chat de JESÚS Parfum en el menú para compartir. Si no aparece esa opción, el chat llevará solo el pedido y tendrás que adjuntar el PNG manualmente.";
   acciones.appendChild(ayuda);
   composicion.appendChild(acciones);
   return composicion;
@@ -2929,7 +2929,7 @@ function renderCarrito(){
         </div>
         <div class="tarjeta-regalo-acciones">
           <button type="button" class="btn-mini tarjeta-regalo-descargar" onclick="descargarTarjetaRegalo()">⬇️ Descargar tarjeta A6 para imprimir</button>
-          <span class="nota-corta tarjeta-regalo-ayuda">PNG A6 · 300 ppp. En móviles compatibles, elige WhatsApp y el chat de JESÚS Parfum en el menú para compartir; si no, se descargará y tendrás que adjuntar el PNG manualmente.</span>
+          <span class="nota-corta tarjeta-regalo-ayuda">PNG A6 · 300 ppp. En móviles compatibles, elige WhatsApp y el chat de JESÚS Parfum en el menú para compartir. Si no aparece esa opción, el chat llevará solo el pedido y tendrás que adjuntar el PNG manualmente.</span>
         </div>
       </div>` : ""}
     </div>
@@ -3056,15 +3056,10 @@ function enviarWhatsApp(){
         }
       }catch(error){}
     }
-    m += `\n📎 Adjunta el archivo ${ARCHIVO_TARJETA_REGALO} (A6, 300 ppp) antes de enviar el pedido.`;
+    m += `\n📎 Este navegador no adjuntó la tarjeta automáticamente. Para enviarla, adjunta ${ARCHIVO_TARJETA_REGALO} desde el botón de descarga de la página.`;
     const url=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`;
     window.open(url,"_blank","noopener,noreferrer");
-    try{
-      descargarArchivoTarjeta(archivo);
-      toast("✅ Tarjeta A6 descargada. Adjunta el PNG al chat de WhatsApp antes de enviar.");
-    }catch(error){
-      toast("La tarjeta está lista, pero no se pudo descargar automáticamente. Usa “Descargar tarjeta A6 para imprimir”.");
-    }
+    toast("WhatsApp abrió con el pedido. Para enviar también la tarjeta, descárgala con el botón de la página y adjúntala al chat.");
     return;
   }
   window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`, "_blank", "noopener,noreferrer");
