@@ -356,6 +356,10 @@ p.conoce-ej{color:var(--oro-claro);font-size:.82rem;line-height:1.6}
 .lupa{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#6f6b64;font-size:.9rem;pointer-events:none}
 .limpiar{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:#333;color:#ddd;border:0;border-radius:50%;width:26px;height:26px;line-height:1;display:none}
 .limpiar[data-visible="1"]{display:block}
+.busqueda-rapida{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 12px}
+.busqueda-rapida span{font-size:.72rem;color:#8e887d;margin-right:2px}
+.chip-busq{background:#161616;border:1px solid #2c281c;color:#dcd6ca;border-radius:99px;padding:4px 10px;font-size:.71rem;cursor:pointer;transition:.15s}
+.chip-busq:hover{border-color:#c9a227;color:#e8ca62}
 .filtros{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .chip-filtro{background:var(--panel2);color:#cfcac2;border:1px solid var(--linea);padding:8px 16px;border-radius:99px;font-weight:700;font-size:.79rem;transition:.18s}
 .chip-filtro:hover{border-color:var(--oro);color:var(--oro)}
@@ -430,6 +434,12 @@ p.conoce-ej{color:var(--oro-claro);font-size:.82rem;line-height:1.6}
 .piramide div{background:#0f0f0f;border-left:2px solid var(--oro);border-radius:8px;padding:9px 12px}
 .piramide h4{font-size:.65rem;text-transform:uppercase;letter-spacing:1px;color:var(--oro);margin-bottom:2px}
 .piramide p{font-size:.79rem;color:#c3bfb7}
+.piramide-tiempo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}
+@media(max-width:560px){.piramide-tiempo{grid-template-columns:1fr}}
+.piramide-etapa{background:#141414;border:1px solid #2a2618;border-radius:10px;padding:9px 10px}
+.piramide-etapa h4{font-size:.68rem;text-transform:uppercase;letter-spacing:.6px;color:#e8ca62;margin-bottom:3px}
+.piramide-etapa small{display:block;font-size:.66rem;color:#8e887d;margin-bottom:4px}
+.piramide-etapa p{font-size:.76rem;color:#e5e0d6;line-height:1.35}
 .datos{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:18px;font-size:.76rem;color:var(--tenue)}
 .datos b{color:var(--texto)}
 .etiqueta-sel{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--tenue);margin-bottom:8px;display:block}
@@ -1208,12 +1218,23 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
           <input type="search" id="buscador" placeholder="Buscar: Armaf, Lattafa, Sauvage, Khamrah..." aria-label="Buscar fragancia por nombre o marca" autocomplete="off">
           <button class="limpiar" id="btnLimpiar" aria-label="Borrar búsqueda">✕</button>
         </div>
+        <div class="busqueda-rapida" aria-label="Búsquedas populares">
+          <span>Populares:</span>
+          <button type="button" class="chip-busq" onclick="buscarRapido('Baccarat')">Baccarat</button>
+          <button type="button" class="chip-busq" onclick="buscarRapido('Sauvage')">Sauvage</button>
+          <button type="button" class="chip-busq" onclick="buscarRapido('Khamrah')">Khamrah</button>
+          <button type="button" class="chip-busq" onclick="buscarRapido('Good Girl')">Good Girl</button>
+          <button type="button" class="chip-busq" onclick="buscarRapido('Cloud')">Cloud</button>
+          <button type="button" class="chip-busq" onclick="buscarRapido('Vainilla')">Vainilla</button>
+          <button type="button" class="chip-busq" onclick="buscarRapido('Oud')">Oud</button>
+        </div>
         <div class="filtros filtros-genero" id="filtrosGenero" role="group" aria-label="Filtrar por género">
           <button class="chip-filtro" data-f="todos" aria-pressed="true" onclick="setFiltro('todos',this)">Todos</button>
           <button class="chip-filtro" data-f="f" aria-pressed="false" onclick="setFiltro('f',this)">Mujer</button>
           <button class="chip-filtro" data-f="m" aria-pressed="false" onclick="setFiltro('m',this)">Hombre</button>
           <button class="chip-filtro" data-f="u" aria-pressed="false" onclick="setFiltro('u',this)">Unisex</button>
           <button class="chip-filtro" data-f="top" aria-pressed="false" onclick="setFiltro('top',this)">⭐ Más vendidos</button>
+          <button class="chip-filtro" data-f="fav" id="btnFiltroFav" aria-pressed="false" onclick="setFiltro('fav',this)">❤️ Favoritos <span id="cuentaFavs" aria-live="polite"></span></button>
         </div>
 
         <p class="filtros-titulo">Filtra por clima u ocasión</p>
@@ -2254,7 +2275,7 @@ const numCatEl=()=>{const el=document.getElementById("numCatalogo"); if(el) el.t
 function listaVisible(){
   const q = norm(query);
   let arr = CATALOGO.filter(p => {
-    const okG = filtroActual === "top" ? ES_TOP_VENTA(p) : (filtroActual === "todos" || p.g === filtroActual);
+    const okG = filtroActual === "fav" ? !!misLikes["p-"+p.id] : (filtroActual === "top" ? ES_TOP_VENTA(p) : (filtroActual === "todos" || p.g === filtroActual));
     const okUso = filtroUsoActual === "todos" || coincideFiltroUso(p,filtroUsoActual);
     if(!okG || !okUso) return false;
     if(!q) return true;
@@ -2412,6 +2433,11 @@ function pintarCatalogo(){
   const bar = document.getElementById("botoneraCatalogo");
   if(bar) bar.remove();
 
+  if(!arrActual.length && filtroActual==="fav"){
+    document.getElementById("cuenta").innerHTML = "";
+    cont.innerHTML = `<div class="sin-resultados"><b>Todavía no tienes favoritos guardados ❤️</b>Toca el corazón <b>❤</b> en cualquier fragancia del catálogo para guardarla aquí y comparar tus opciones.</div>`;
+    return;
+  }
   if(!arrActual.length){
     document.getElementById("cuenta").innerHTML = "";
     cont.innerHTML = `<div class="sin-resultados">
@@ -2428,6 +2454,18 @@ function pintarCatalogo(){
   agregarTanda();
 }
 
+function buscarRapido(termino){
+  const buscador=document.getElementById("buscador");
+  if(!buscador) return;
+  if(tmpBusqueda){ clearTimeout(tmpBusqueda); tmpBusqueda=null; }
+  buscador.value=termino;
+  query=termino;
+  const limpiar=document.getElementById("btnLimpiar");
+  if(limpiar) limpiar.dataset.visible="1";
+  filtroActual="todos";
+  document.querySelectorAll("#filtrosGenero .chip-filtro").forEach(btn=>btn.setAttribute("aria-pressed",btn.dataset.f==="todos"?"true":"false"));
+  pintarCatalogo();
+}
 function setFiltro(f, btn){
   filtroActual = f;
   document.querySelectorAll("#filtrosGenero .chip-filtro").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
@@ -2479,7 +2517,20 @@ function abrirProducto(id){
   if(!p) return;
   productoActual = p.id;
   const f = fichaDe(p);
-  const piramide = f.notas
+  const partesNotas=f.notas?f.notas.replace(/\.$/,"").split(",").map(s=>s.trim()).filter(Boolean):[];
+  let piramide;
+  if(partesNotas.length>=3){
+    const c1=Math.max(1,Math.ceil(partesNotas.length/3));
+    const c2=Math.max(c1+1,Math.ceil((partesNotas.length*2)/3));
+    const nSal=partesNotas.slice(0,c1).join(", ");
+    const nCor=partesNotas.slice(c1,c2).join(", ");
+    const nFon=partesNotas.slice(c2).join(", ")||nCor;
+    piramide=`<div class="piramide-tiempo" aria-label="Evolución del aroma">
+      <div class="piramide-etapa"><h4>🌱 Salida</h4><small>0 – 15 min</small><p>${esc(nSal)}</p></div>
+      <div class="piramide-etapa"><h4>💐 Corazón</h4><small>1 – 3 horas</small><p>${esc(nCor)}</p></div>
+      <div class="piramide-etapa"><h4>🪵 Fondo</h4><small>4 – 12 horas</small><p>${esc(nFon)}</p></div>
+    </div>`;
+  }else piramide=f.notas
     ? `<div class="piramide"><div><h4>Notas</h4><p>${esc(f.notas)}</p></div></div>`
     : f.sal
     ? `<div class="piramide">
@@ -3228,6 +3279,12 @@ const LIKES = {
 };
 let misLikes = {}, contLocal = {}, contCache = {};
 
+function actualizarCuentaFavs(){
+  const el=document.getElementById("cuentaFavs");
+  if(!el) return;
+  const n=Object.keys(misLikes || {}).filter(k=>k.startsWith("p-") && misLikes[k]).length;
+  el.textContent=n>0?`(${n})`:"";
+}
 function cargarLikesLocales(){
   try { misLikes = JSON.parse(localStorage.getItem(LIKES.lsMios) || "{}"); } catch(e){ misLikes = {}; }
   try { contLocal = JSON.parse(localStorage.getItem(LIKES.lsLocal) || "{}"); } catch(e){ contLocal = {}; }
@@ -3266,14 +3323,14 @@ function valorMostrado(clave){
 }
 function pintarLike(btn, clave){
   const n = btn.querySelector(".n");
-  if(n) n.textContent = valorMostrado(clave);
+  if(n){ const total=valorMostrado(clave); n.textContent=total; n.dataset.cero=Number(total)>0?"0":"1"; }
   btn.dataset.mio = misLikes[clave] ? "1" : "0";
   btn.title = misLikes[clave] ? "Ya diste me gusta" : "Dar me gusta";
   btn.setAttribute("aria-pressed", misLikes[clave] ? "true" : "false");
 }
 async function darLike(clave, btn){
   if(misLikes[clave]){ toast("Ya diste me gusta aquí ❤"); return; }
-  misLikes[clave] = true; guardarMios();
+  misLikes[clave] = true; guardarMios(); actualizarCuentaFavs();
   contLocal[clave] = (contLocal[clave] || 0) + 1; guardarContLocal();
   pintarLike(btn, clave);
   if(btn.dataset.api === "1"){
@@ -3631,7 +3688,7 @@ function irArriba(){ window.scrollTo({ top:0, behavior:"smooth" }); }
   });
 
   cargar();
-  cargarLikesLocales();
+  cargarLikesLocales(); actualizarCuentaFavs();
   /* el saludo solo sale al abrir el enlace con ?ref= (la atribución queda guardada) */
   try {
     const refUrl = new URLSearchParams(location.search).get("ref");
