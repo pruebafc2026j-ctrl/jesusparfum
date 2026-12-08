@@ -450,6 +450,7 @@ p.conoce-ej{color:var(--oro-claro);font-size:.82rem;line-height:1.6}
 .tamanos label:has(input:focus-visible){outline:2px solid var(--oro);outline-offset:2px}
 .tamanos .t{display:block;font-weight:800;font-size:.85rem}
 .tamanos .p{display:block;font-size:.72rem;color:var(--oro);margin-top:2px}
+.tamanos .r{display:block;font-size:.66rem;color:#a8a090;margin-top:2px}
 .fila-cant{display:flex;align-items:center;gap:10px;margin-bottom:16px}
 .fila-codigo{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
 .fila-codigo input{flex:1;background:#0f0f0f;border:1.5px solid #2f2f2f;border-radius:10px;color:#fff;padding:10px 12px;font:inherit;font-size:.85rem;text-transform:uppercase;min-width:0}
@@ -465,6 +466,7 @@ p.conoce-ej{color:var(--oro-claro);font-size:.82rem;line-height:1.6}
 .stepper span{min-width:34px;text-align:center;font-weight:800;font-size:.9rem}
 .btn-agregar{width:100%;background:linear-gradient(135deg,var(--oro),#e8ca62);color:#1a1400;border:0;padding:15px;border-radius:11px;font-weight:900;font-size:.95rem;letter-spacing:.3px}
 .btn-agregar:hover{filter:brightness(1.08)}
+.modal-garantia{margin:9px 0 0;font-size:.74rem;color:#b8b1a3;line-height:1.45;text-align:center}
 
 /* ---------- CARRITO ---------- */
 .panel-lateral{
@@ -502,7 +504,9 @@ select#ciudad:focus,select#puntoEntrega:focus{border-color:var(--oro);outline:no
 .btn-confirmar{width:100%;background:var(--verde);color:#04331a;border:0;padding:15px;border-radius:12px;font-weight:900;font-size:.92rem;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn-confirmar:hover{filter:brightness(1.07)}
 .btn-confirmar:disabled{opacity:.45;cursor:not-allowed;filter:none}
-.checkout-opciones{display:grid;gap:9px;margin-top:12px}
+.confianza-checkout{margin:10px 0 0;padding:8px 10px;border-radius:9px;background:#141414;border:1px solid #2b2616;color:#d6d0c4;font-size:.73rem;line-height:1.45;text-align:center}
+.confianza-checkout b{color:var(--oro)}
+.checkout-opciones{display:grid;gap:9px;margin-top:10px}
 .btn-confirmar.tiktok{background:#171717;color:#fff;border:1px solid #484848;text-decoration:none}
 .btn-confirmar.tiktok:hover{border-color:var(--oro);filter:none}
 .nota-tiktok-pedido{margin:8px 0 0;text-align:center;line-height:1.45}
@@ -2557,9 +2561,9 @@ function abrirProducto(id){
       </div>
       <span class="etiqueta-sel">Elige el tamaño</span>
       <div class="tamanos" role="radiogroup" aria-label="Tamaño">
-        <label><input type="radio" name="tam" value="30" checked><span class="t">30 ml</span><span class="p">${dinero(CONFIG.precios["30"])}</span></label>
-        <label><input type="radio" name="tam" value="50"><span class="t">50 ml</span><span class="p">${dinero(CONFIG.precios["50"])}</span></label>
-        <label><input type="radio" name="tam" value="100"><span class="t">100 ml</span><span class="p">${dinero(CONFIG.precios["100"])}</span></label>
+        <label><input type="radio" name="tam" value="30" checked><span class="t">30 ml</span><span class="p">${dinero(CONFIG.precios["30"])}</span><span class="r">≈ 300 atom.</span></label>
+        <label><input type="radio" name="tam" value="50"><span class="t">50 ml</span><span class="p">${dinero(CONFIG.precios["50"])}</span><span class="r">≈ 500 atom.</span></label>
+        <label><input type="radio" name="tam" value="100"><span class="t">100 ml</span><span class="p">${dinero(CONFIG.precios["100"])}</span><span class="r">≈ 1,000 atom.</span></label>
       </div>
       <div class="fila-cant">
         <span class="etiqueta-sel" style="margin:0">Cantidad</span>
@@ -2570,6 +2574,7 @@ function abrirProducto(id){
         </div>
       </div>
       <button class="btn-agregar" onclick="agregarDesdeModal()">🛒 Agregar a mi pedido</button>
+      <p class="modal-garantia">🛡️ Cambio gratis el mismo día si llega dañado · Pagas al confirmar (transferencia, Deuna! o efectivo)</p>
     </div>`;
   document.getElementById("overlayProducto").classList.add("abierto");
   actualizarBloqueo();
@@ -3099,6 +3104,7 @@ function renderCarrito(){
       ${c.ciudad === "guayaquil" ? `<p><span>Punto acordado</span><span>${esc(c.puntoEntrega || "Selecciona uno")}</span></p>` : ""}
       <p class="tot"><span>TOTAL</span><span>${dinero(c.total)}</span></p>
     </div>
+    <div class="confianza-checkout">🛡️ <b>Compra segura sin tarjeta en la web:</b> pagas al confirmar por transferencia, Deuna! o efectivo · Cambio gratis el mismo día si llega dañado.</div>
     <div class="checkout-opciones" aria-label="Elige dónde enviar tu pedido">
       <button class="btn-confirmar" onclick="enviarWhatsApp()">WhatsApp</button>
       <button type="button" class="btn-confirmar tiktok" onclick="prepararPedidoTikTok()">🎵 Elegir TikTok</button>
