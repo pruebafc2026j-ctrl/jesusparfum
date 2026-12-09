@@ -531,6 +531,9 @@ select#ciudad:focus,select#puntoEntrega:focus{border-color:var(--oro);outline:no
 #toast.visible{transform:translate(-50%,0)}
 
 /* ---------- FLOAT CARRITO MOBILE ---------- */
+@keyframes jpPulso{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1)}}
+.float-carrito.pulso{animation:jpPulso .42s ease}
+@media(prefers-reduced-motion:reduce){.float-carrito.pulso{animation:none}}
 .float-carrito{
   position:fixed;right:16px;bottom:16px;z-index:70;display:none;
   background:linear-gradient(135deg,var(--oro),#e8ca62);color:#1a1400;border:0;
@@ -1320,16 +1323,16 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
   <!-- ============ GUÍA (contenido para Google) ============ -->
   <section class="bloque contenedor" id="guia">
     <div class="titulo-sec">
-      <h2>💧 Cómo hacer que tu perfume dure +12 horas</h2>
-      <p>Nuestras fragancias tienen alta concentración; estos tres trucos ayudan a sacarles el máximo rendimiento. La duración puede variar según la piel, el clima y el tejido.</p>
+      <h2>¿Cómo elegir tu fragancia?</h2>
+      <p>Una guía rápida para comprar sin equivocarte, escrita por nosotros.</p>
     </div>
     <div class="guia">
-      <h3>1. Hidrata tu piel primero</h3>
-      <p>Aplica una crema hidratante sin olor antes de perfumarte. La piel hidratada puede ayudar a que el aroma se perciba durante más tiempo.</p>
-      <h3>2. Puntos de pulso, sin frotar</h3>
-      <p>Atomiza en el cuello, detrás de las orejas y en las muñecas. Evita frotar las muñecas entre sí: puede alterar cómo se perciben las notas de salida.</p>
-      <h3>3. Un toque en la ropa</h3>
-      <p>Aplica 1 o 2 atomizaciones a unos 20 cm de la camisa o chaqueta. Prueba primero en una zona poco visible y evita telas delicadas; en algunos tejidos el aroma puede percibirse hasta el día siguiente.</p>
+      <h3>1. Piensa en la ocasión, no en la marca</h3>
+      <p>Para el calor de Guayaquil funcionan mejor los cítricos y acuáticos; para citas o noche destacan los dulces, avainillados y amaderados. Si dudas, usa el Test de aromas.</p>
+      <h3>2. Elige bien el tamaño</h3>
+      <p>30 ml ($12.50 · ≈300 atomizaciones) es ideal para probar o llevar en el bolsillo; 50 ml ($15.50 · ≈500 atomizaciones) equilibra el uso diario; 100 ml ($24.00 · ≈1.000 atomizaciones) rinde más por dólar.</p>
+      <h3>3. Cómo cuidar tu fragancia</h3>
+      <p>Aplica sobre la piel hidratada en cuello y muñecas sin frotarlas entre sí. Guarda el frasco bien cerrado, en un lugar fresco y seco, lejos del sol y del calor para conservar mejor su aroma.</p>
       <p style="margin-top:14px">¿Buscas algo puntual? Escríbenos por <a href="#" id="waGuia" target="_blank" rel="noopener">WhatsApp</a> o revisa el <a href="#catalogo">catálogo completo</a>, el <a href="#precios">precio por tamaño</a> y las <a href="#faq">preguntas frecuentes</a>. Atendemos en Guayaquil y enviamos a todo Ecuador.</p>
     </div>
   </section>
@@ -2307,14 +2310,14 @@ function agregarRapido(id, tam, boton){
   if(!boton) return;
   if(!boton.dataset.jpQuickAddLabel) boton.dataset.jpQuickAddLabel=boton.textContent;
   boton.classList.add("ok");
-  boton.textContent="✓";
+  boton.textContent=`✓ ${tamano} ml`;
   const timerAnterior=quickAddTimers.get(boton);
   if(timerAnterior) clearTimeout(timerAnterior);
   quickAddTimers.set(boton,setTimeout(()=>{
     boton.classList.remove("ok");
     boton.textContent=boton.dataset.jpQuickAddLabel;
     quickAddTimers.delete(boton);
-  },700));
+  },950));
 }
 function tarjetaHTML(p){
   const f = fichaDe(p);
@@ -2623,6 +2626,12 @@ function agregarAlPedido(nombre, tam, cant){
   guardar();
   renderCarrito();
   toast(`✓ ${nombre.split(" ").slice(0,3).join(" ")} (${tam} ml) agregado`);
+  const botonCarrito=document.querySelector(".float-carrito");
+  if(botonCarrito){
+    botonCarrito.classList.remove("pulso");
+    void botonCarrito.offsetWidth;
+    botonCarrito.classList.add("pulso");
+  }
 }
 
 function cambiarCant(idx, d){
