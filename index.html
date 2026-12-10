@@ -467,6 +467,14 @@ p.conoce-ej{color:var(--oro-claro);font-size:.82rem;line-height:1.6}
 .btn-agregar{width:100%;background:linear-gradient(135deg,var(--oro),#e8ca62);color:#1a1400;border:0;padding:15px;border-radius:11px;font-weight:900;font-size:.95rem;letter-spacing:.3px}
 .btn-agregar:hover{filter:brightness(1.08)}
 .modal-garantia{margin:9px 0 0;font-size:.74rem;color:#b8b1a3;line-height:1.45;text-align:center}
+.medidor-aroma{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px;padding:10px 12px;border-radius:10px;background:#141414;border:1px solid #262218}
+.med-item .med-top{display:flex;justify-content:space-between;gap:8px;font-size:.71rem;color:#d6d0c4;margin-bottom:5px}
+.med-item .med-top b{color:var(--oro);text-align:right}
+.med-bar{height:6px;border-radius:99px;background:#262626;overflow:hidden}
+.med-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#a6821c,var(--oro))}
+.btn-duda-wa{display:block;margin:8px auto 0;text-align:center;font-size:.77rem;font-weight:700;color:var(--oro);text-decoration:none;padding:8px 12px;border-radius:9px;border:1px solid rgba(201,162,39,.32);background:rgba(201,162,39,.06);transition:background .2s,border-color .2s}
+.btn-duda-wa:hover{background:rgba(201,162,39,.14);border-color:var(--oro)}
+@media(max-width:520px){.medidor-aroma{grid-template-columns:1fr;gap:8px}}
 
 /* ---------- CARRITO ---------- */
 .panel-lateral{
@@ -2524,6 +2532,23 @@ function abrirProducto(id){
   if(!p) return;
   productoActual = p.id;
   const f = fichaDe(p);
+  const txtAroma = `${f.fam || ""} ${f.notas || ""}`.toLowerCase();
+  const esFresco = /cítr|citr|fresc|acuát|acuat|mar|verde|menta|lima|limón/.test(txtAroma);
+  const esIntenso = /oriental|oud|gourmand|vainilla|cuero|especiad|ámbar|ambar|tabaco|miel|café|cacao/.test(txtAroma);
+  const estelaTxt = esIntenso ? "Intensa" : (esFresco ? "Moderada-fresca" : "Equilibrada");
+  const estelaPct = esIntenso ? 92 : (esFresco ? 74 : 82);
+  const fijPct = esIntenso ? 94 : (esFresco ? 80 : 86);
+  const duracion = f.dur || "8–12 h";
+  const medidorAroma = `<div class="medidor-aroma" role="group" aria-label="Indicador de estela y fijación">
+    <div class="med-item">
+      <div class="med-top"><span>Estela / Proyección</span><b>${estelaTxt}</b></div>
+      <div class="med-bar" role="meter" aria-label="Estela / Proyección" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${estelaPct}" aria-valuetext="${estelaTxt}"><i style="width:${estelaPct}%"></i></div>
+    </div>
+    <div class="med-item">
+      <div class="med-top"><span>Fijación en piel</span><b>${esc(duracion)}</b></div>
+      <div class="med-bar" role="meter" aria-label="Fijación en piel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${fijPct}" aria-valuetext="${esc(duracion)}"><i style="width:${fijPct}%"></i></div>
+    </div>
+  </div>`;
   const partesNotas=f.notas?f.notas.replace(/\.$/,"").split(",").map(s=>s.trim()).filter(Boolean):[];
   let piramide;
   if(partesNotas.length>=3){
@@ -2556,6 +2581,7 @@ function abrirProducto(id){
       <h2 id="mpTitulo">${esc(p.n)}</h2>
       <p class="familia">${esc(f.fam)}${p.insp ? " · " + esc(p.insp) : ""}</p>
       ${piramide}
+      ${medidorAroma}
       <div class="modal-tip-combo">🎁 <b>Combos por tamaño:</b> 15% en 2–3 frascos del mismo tamaño y 20% en 4 o más frascos del mismo tamaño.</div>
       <div class="datos">
         <span>Duración: <b>${esc(f.dur || "8–12 h")}</b></span>
@@ -2578,6 +2604,7 @@ function abrirProducto(id){
       </div>
       <button class="btn-agregar" onclick="agregarDesdeModal()">🛒 Agregar a mi pedido</button>
       <p class="modal-garantia">🛡️ Cambio gratis el mismo día si llega dañado · Pagas al confirmar (transferencia, Deuna! o efectivo)</p>
+      <a class="btn-duda-wa" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Hola, me interesa ' + p.n + '. ¿Me recomiendan qué tamaño llevar o con qué aroma combinarlo?')}" target="_blank" rel="noopener noreferrer">💬 ¿Dudas con este aroma? Preguntar por WhatsApp</a>
     </div>`;
   document.getElementById("overlayProducto").classList.add("abierto");
   actualizarBloqueo();
