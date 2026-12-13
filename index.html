@@ -293,6 +293,13 @@ nav.menu a:hover{color:var(--oro)}
 .reco-producto p{color:#bdb8af;font-size:.76rem;line-height:1.45}
 .reco-producto .reco-motivo{color:#8f8b84;font-size:.7rem}
 .reco-producto .btn-mini{margin-top:auto}
+.reco-acciones-card{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto;width:100%}
+.reco-acciones-card .btn-mini{margin-top:0}
+.reco-btn-rapido{background:var(--oro);color:#111;border:0;border-radius:8px;padding:6px 10px;min-height:34px;font-size:.73rem;font-weight:800;cursor:pointer}
+.reco-btn-rapido:hover{filter:brightness(1.08)}
+.reco-combo-bar{margin-top:14px;padding:12px 14px;border-radius:11px;background:#161510;border:1px solid rgba(201,162,39,.4);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.reco-combo-bar p{flex:1 1 220px;margin:0;font-size:.82rem;color:#e7e1d5;line-height:1.4}
+.reco-combo-bar p b{color:var(--oro)}
 .reco-privacidad{color:var(--tenue);font-size:.75rem;line-height:1.5;margin-bottom:12px}
 .reco-chat{display:flex;flex-direction:column;gap:10px;max-height:390px;overflow-y:auto;padding:12px;background:#0d0d0d;border:1px solid #2b2b2b;border-radius:12px;overscroll-behavior:contain}
 .reco-burbuja{max-width:94%;padding:11px 13px;border-radius:12px;color:#eee;font-size:.8rem;line-height:1.5}
@@ -616,12 +623,14 @@ select#ciudad:focus,select#puntoEntrega:focus{border-color:var(--oro);outline:no
 @media(max-width:860px){.barra-envio-live{display:none!important}}
 .card{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
 .card:hover{transform:translateY(-3px);border-color:rgba(201,162,39,.45);box-shadow:0 10px 26px rgba(0,0,0,.4)}
-.quick-add button.ok{background:#238636!important;border-color:#2ea043!important;color:#fff!important}
+.quick-add button.ok,.reco-btn-rapido.ok{background:#238636!important;border-color:#2ea043!important;color:#fff!important}
 .reco-vibras{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
 .reco-vibra-btn{background:#151515;border:1px solid #2f2a18;color:#e5e0d6;border-radius:99px;padding:6px 12px;font-size:.75rem;font-weight:700;cursor:pointer;transition:.15s}
 .reco-vibra-btn:hover,.reco-vibra-btn[aria-pressed="true"]{background:#c9a227;color:#111;border-color:#c9a227}
 .modal-tip-combo{background:rgba(201,162,39,.09);border:1px dashed rgba(201,162,39,.4);border-radius:10px;padding:8px 11px;font-size:.74rem;color:#e5decb;margin:10px 0 12px}
 .modal-tip-combo b{color:#e8ca62}
+.modal-subtotal-info{margin:0 0 9px;padding:7px 10px;border-radius:8px;background:#161510;border:1px solid #2e2716;font-size:.75rem;color:#d6d0c4;text-align:center;line-height:1.4}
+.modal-subtotal-info b{color:var(--oro)}
 .carrito-upsell{margin-top:14px;padding:12px;background:#141414;border:1px dashed rgba(201,162,39,.4);border-radius:12px}
 .carrito-upsell h4{font-size:.76rem;color:#e8ca62;margin-bottom:8px}
 .upsell-fila{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid #222}
@@ -1945,6 +1954,12 @@ function norm(s){
     .replace(/['’`´]/g,"")
     .replace(/\s+/g," ").trim();
 }
+function normFon(s){
+  return norm(s)
+    .replace(/ph/g,"f").replace(/kh/g,"k").replace(/qu/g,"k")
+    .replace(/v/g,"b").replace(/z/g,"s").replace(/y/g,"i")
+    .replace(/h/g,"").replace(/(.)\1+/g,"$1").trim();
+}
 function dinero(n){ return "$" + n.toFixed(2); }
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function iniciales(nombre){
@@ -2201,13 +2216,31 @@ function calcularRecomendaciones(solicitud){
 function tarjetaRecomendacionHTML(item){
   const p=item.p,f=fichaDe(p),notas=f.notas||"Consulta las notas completas al abrir la ficha.";
   const motivo=item.motivos.length?`Coincide por: ${item.motivos.map(esc).join(" · ")}`:"Opción compatible con tus preferencias";
-  return `<article class="reco-producto"><h4>${esc(p.n)}</h4><span class="reco-familia">${esc(f.fam||"Fragancia inspirada")} · ${TAG[p.g]}</span><p>${esc(notas)}</p><span class="reco-motivo">${motivo}</span><button type="button" class="btn-mini" onclick="abrirProducto(${p.id})">Ver notas y tamaños</button></article>`;
+  return `<article class="reco-producto"><h4>${esc(p.n)}</h4><span class="reco-familia">${esc(f.fam||"Fragancia inspirada")} · ${TAG[p.g]}</span><p>${esc(notas)}</p><span class="reco-motivo">${motivo}</span><div class="reco-acciones-card"><button type="button" class="reco-btn-rapido" aria-label="Agregar ${esc(p.n)} de 30 ml al pedido" onclick="agregarRapido(${p.id},'30',this)">+30 ml (${dinero(CONFIG.precios["30"])})</button><button type="button" class="btn-mini" onclick="abrirProducto(${p.id})">Ver notas y tamaños</button></div></article>`;
+}
+function agregarComboTest(ids,tam){
+  const tamano=String(tam||"30");
+  if(!CONFIG.precios[tamano]) return;
+  let agregados=0;
+  (Array.isArray(ids)?ids:[]).forEach(id=>{
+    const p=CATALOGO.find(x=>x.id===id);
+    if(p){ agregarAlPedido(p.n,tamano,1); agregados++; }
+  });
+  if(agregados) abrirCarrito();
 }
 function mostrarResultadoTest(solicitud){
   const salida=document.getElementById("recoResultadoTest"), resultados=calcularRecomendaciones(solicitud);
   if(!salida) return;
+  const idsCombo=resultados.map(r=>r.p.id);
+  const nCombo=idsCombo.length;
+  const pctCombo=nCombo>=CONFIG.minimoDesc20?CONFIG.descuentoCombo20:(nCombo>=CONFIG.minimoDesc15?CONFIG.descuentoCombo15:0);
+  const subtotalCombo=nCombo*CONFIG.precios["30"];
+  const ahorroCombo=subtotalCombo*pctCombo/100;
+  const barraCombo=nCombo>=CONFIG.minimoDesc15
+    ? `<div class="reco-combo-bar"><p>🎁 <b>Combo de prueba:</b> lleva los ${nCombo} perfumes recomendados en 30 ml con <b>${pctCombo}% OFF</b> por ${dinero(subtotalCombo-ahorroCombo)} (ahorras ${dinero(ahorroCombo)}).</p><button type="button" class="reco-btn-rapido" onclick="agregarComboTest([${idsCombo.join(",")}],'30')">🛒 Agregar los ${nCombo}</button></div>`
+    : "";
   salida.innerHTML=resultados.length
-    ? `<h3>Estas fragancias podrían gustarte</h3><p>La sugerencia compara tus respuestas con las familias y notas de cada ficha. Puedes abrir una para revisar sus tamaños antes de elegir.</p><div class="reco-resultados-grid">${resultados.map(tarjetaRecomendacionHTML).join("")}</div>`
+    ? `<h3>Estas fragancias podrían gustarte</h3><p>La sugerencia compara tus respuestas con las familias y notas de cada ficha. Puedes agregarlas al pedido o abrir una ficha para revisar sus tamaños.</p><div class="reco-resultados-grid">${resultados.map(tarjetaRecomendacionHTML).join("")}</div>${barraCombo}`
     : `<h3>Necesitamos una pista más</h3><p>Elige un tipo de aroma o escribe alguna nota que te guste para comparar las fichas.</p>`;
   salida.hidden=false;
 }
@@ -2289,15 +2322,26 @@ const numCatEl=()=>{const el=document.getElementById("numCatalogo"); if(el) el.t
 
 function listaVisible(){
   const q = norm(query);
-  let arr = CATALOGO.filter(p => {
+  const baseFiltrada = CATALOGO.filter(p => {
     const okG = filtroActual === "fav" ? !!misLikes["p-"+p.id] : (filtroActual === "top" ? ES_TOP_VENTA(p) : (filtroActual === "todos" || p.g === filtroActual));
     const okUso = filtroUsoActual === "todos" || coincideFiltroUso(p,filtroUsoActual);
-    if(!okG || !okUso) return false;
-    if(!q) return true;
+    return okG && okUso;
+  });
+  let arr = !q ? baseFiltrada.slice() : baseFiltrada.filter(p => {
     const f = fichaDe(p);
     const blob = norm(p.n + " " + (f.fam||"") + " " + (p.insp||"") + " " + (f.notas||""));
     return q.split(" ").every(t => blob.includes(t));
   });
+  if(q && !arr.length){
+    const qf = normFon(query);
+    if(qf){
+      arr = baseFiltrada.filter(p => {
+        const f = fichaDe(p);
+        const blobFon = normFon(p.n + " " + (f.fam||"") + " " + (p.insp||"") + " " + (f.notas||""));
+        return qf.split(" ").every(t => t && blobFon.includes(t));
+      });
+    }
+  }
   const orden = document.getElementById("orden").value;
   if(orden === "az") arr.sort((a,b) => a.n.localeCompare(b.n,"es"));
   if(orden === "za") arr.sort((a,b) => b.n.localeCompare(a.n,"es"));
@@ -2455,11 +2499,17 @@ function pintarCatalogo(){
   }
   if(!arrActual.length){
     document.getElementById("cuenta").innerHTML = "";
+    const tituloVacio = query.trim()
+      ? `No encontramos “${esc(query)}”`
+      : "No hay fragancias con esta combinación de filtros";
     cont.innerHTML = `<div class="sin-resultados">
-      <b>No encontramos “${esc(query)}”</b>
-      Prueba con el nombre de la marca (Dior, Carolina Herrera) o con una familia (vainilla, amaderado).<br>
+      <b>${tituloVacio}</b>
+      Prueba otra palabra (Dior, vainilla, oud) o limpia los filtros activos.<br>
       <span style="color:#e8c964">Y si tu perfume en especial no lo encuentras, habla con nosotros: ¡podemos resolverlo!</span><br><br>
-      <a class="btn btn-fantasma" id="waSin" href="#" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+        <button type="button" class="btn btn-oro" onclick="limpiarFiltrosCatalogo()">🔄 Ver todo el catálogo</button>
+        <a class="btn btn-fantasma" id="waSin" href="#" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+      </div>
     </div>`;
     enlazarWhatsApp();
     return;
@@ -2467,6 +2517,19 @@ function pintarCatalogo(){
 
   cont.innerHTML = "";
   agregarTanda();
+}
+
+function limpiarFiltrosCatalogo(){
+  query = "";
+  const buscador = document.getElementById("buscador");
+  if(buscador) buscador.value = "";
+  const botonLimpiar = document.getElementById("btnLimpiar");
+  if(botonLimpiar) botonLimpiar.dataset.visible = "0";
+  filtroActual = "todos";
+  filtroUsoActual = "todos";
+  document.querySelectorAll("#filtrosGenero .chip-filtro").forEach(btn => btn.setAttribute("aria-pressed", btn.dataset.f === "todos" ? "true" : "false"));
+  document.querySelectorAll("#filtrosUso .chip-filtro").forEach(btn => btn.setAttribute("aria-pressed", btn.dataset.uso === "todos" ? "true" : "false"));
+  pintarCatalogo();
 }
 
 function buscarRapido(termino){
@@ -2539,6 +2602,11 @@ function abrirProducto(id){
   const estelaPct = esIntenso ? 92 : (esFresco ? 74 : 82);
   const fijPct = esIntenso ? 94 : (esFresco ? 80 : 86);
   const duracion = f.dur || "8–12 h";
+  const consejoCombo = esIntenso
+    ? `🌙 <b>Aroma intenso, ideal para citas o la noche:</b> combínalo con uno fresco del mismo tamaño. 2–3 frascos tienen <b>${CONFIG.descuentoCombo15}% OFF</b>; 4 o más, <b>${CONFIG.descuentoCombo20}% OFF</b>.`
+    : esFresco
+    ? `☀️ <b>Aroma fresco, ideal para el día y el calor de Guayaquil:</b> combínalo con uno intenso del mismo tamaño. 2–3 frascos tienen <b>${CONFIG.descuentoCombo15}% OFF</b>; 4 o más, <b>${CONFIG.descuentoCombo20}% OFF</b>.`
+    : `✨ <b>Aroma equilibrado y versátil:</b> combina fragancias distintas del mismo tamaño. 2–3 frascos tienen <b>${CONFIG.descuentoCombo15}% OFF</b>; 4 o más, <b>${CONFIG.descuentoCombo20}% OFF</b>.`;
   const medidorAroma = `<div class="medidor-aroma" role="group" aria-label="Indicador de estela y fijación">
     <div class="med-item">
       <div class="med-top"><span>Estela / Proyección</span><b>${estelaTxt}</b></div>
@@ -2582,7 +2650,7 @@ function abrirProducto(id){
       <p class="familia">${esc(f.fam)}${p.insp ? " · " + esc(p.insp) : ""}</p>
       ${piramide}
       ${medidorAroma}
-      <div class="modal-tip-combo">🎁 <b>Combos por tamaño:</b> 15% en 2–3 frascos del mismo tamaño y 20% en 4 o más frascos del mismo tamaño.</div>
+      <div class="modal-tip-combo">${consejoCombo}</div>
       <div class="datos">
         <span>Duración: <b>${esc(f.dur || "8–12 h")}</b></span>
         <span>Concentración: <b>Alta</b></span>
@@ -2590,9 +2658,9 @@ function abrirProducto(id){
       </div>
       <span class="etiqueta-sel">Elige el tamaño</span>
       <div class="tamanos" role="radiogroup" aria-label="Tamaño">
-        <label><input type="radio" name="tam" value="30" checked><span class="t">30 ml</span><span class="p">${dinero(CONFIG.precios["30"])}</span><span class="r">≈ 300 atom.</span></label>
-        <label><input type="radio" name="tam" value="50"><span class="t">50 ml</span><span class="p">${dinero(CONFIG.precios["50"])}</span><span class="r">≈ 500 atom.</span></label>
-        <label><input type="radio" name="tam" value="100"><span class="t">100 ml</span><span class="p">${dinero(CONFIG.precios["100"])}</span><span class="r">≈ 1,000 atom.</span></label>
+        <label><input type="radio" name="tam" value="30" checked onchange="actualizarResumenModal()"><span class="t">30 ml</span><span class="p">${dinero(CONFIG.precios["30"])}</span><span class="r">≈ 300 atom.</span></label>
+        <label><input type="radio" name="tam" value="50" onchange="actualizarResumenModal()"><span class="t">50 ml</span><span class="p">${dinero(CONFIG.precios["50"])}</span><span class="r">≈ 500 atom.</span></label>
+        <label><input type="radio" name="tam" value="100" onchange="actualizarResumenModal()"><span class="t">100 ml</span><span class="p">${dinero(CONFIG.precios["100"])}</span><span class="r">≈ 1,000 atom.</span></label>
       </div>
       <div class="fila-cant">
         <span class="etiqueta-sel" style="margin:0">Cantidad</span>
@@ -2602,10 +2670,12 @@ function abrirProducto(id){
           <button type="button" onclick="cantidad(1)" aria-label="Sumar">+</button>
         </div>
       </div>
-      <button class="btn-agregar" onclick="agregarDesdeModal()">🛒 Agregar a mi pedido</button>
+      <p class="modal-subtotal-info" id="modalSubtotalInfo" aria-live="polite"></p>
+      <button class="btn-agregar" id="btnAgregarModal" aria-describedby="modalSubtotalInfo" onclick="agregarDesdeModal()">🛒 Agregar a mi pedido</button>
       <p class="modal-garantia">🛡️ Cambio gratis el mismo día si llega dañado · Pagas al confirmar (transferencia, Deuna! o efectivo)</p>
       <a class="btn-duda-wa" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Hola, me interesa ' + p.n + '. ¿Me recomiendan qué tamaño llevar o con qué aroma combinarlo?')}" target="_blank" rel="noopener noreferrer">💬 ¿Dudas con este aroma? Preguntar por WhatsApp</a>
     </div>`;
+  actualizarResumenModal();
   document.getElementById("overlayProducto").classList.add("abierto");
   actualizarBloqueo();
   setTimeout(() => {
@@ -2613,11 +2683,59 @@ function abrirProducto(id){
     if(b) b.focus();
   }, 80);
 }
+function actualizarResumenModal(){
+  const cuerpo = document.getElementById("modalCuerpo");
+  const info = document.getElementById("modalSubtotalInfo");
+  const boton = document.getElementById("btnAgregarModal");
+  const cantidadEl = document.getElementById("cantValor");
+  if(!cuerpo || !info || !boton || !cantidadEl) return;
+  const tamEl = cuerpo.querySelector('input[name="tam"]:checked');
+  const tam = String(tamEl ? tamEl.value : "30");
+  const q = Math.max(1, Math.min(20, parseInt(cantidadEl.textContent, 10) || 1));
+  const precio = Number(CONFIG.precios[tam]);
+  if(!Number.isFinite(precio) || precio <= 0){
+    info.textContent = "Elige un tamaño válido para ver el subtotal.";
+    boton.textContent = "🛒 Agregar a mi pedido";
+    return;
+  }
+  const subtotalSeleccion = precio * q;
+  const itemsMismoTamano = CONFIG.promoPorGrupo ? pedido.filter(i => String(i.t) === tam) : [];
+  const cantidadExistente = itemsMismoTamano.reduce((s, i) => s + (Number(i.q) || 0), 0);
+  const subtotalExistente = itemsMismoTamano.reduce((s, i) => s + precio * (Number(i.q) || 0), 0);
+  const cantidadTotal = cantidadExistente + q;
+  const porcentajePara = cantidad => cantidad >= CONFIG.minimoDesc20
+    ? CONFIG.descuentoCombo20
+    : (cantidad >= CONFIG.minimoDesc15 ? CONFIG.descuentoCombo15 : 0);
+  const porcentajeActual = porcentajePara(cantidadExistente);
+  const porcentajeTotal = porcentajePara(cantidadTotal);
+  const ahorroActual = subtotalExistente * porcentajeActual / 100;
+  const subtotalGrupo = subtotalExistente + subtotalSeleccion;
+  const ahorroGrupo = subtotalGrupo * porcentajeTotal / 100;
+
+  if(porcentajeTotal > 0){
+    if(cantidadExistente){
+      const ahorroAdicional = Math.max(0, ahorroGrupo - ahorroActual);
+      info.innerHTML = `Con esta selección habrá ${cantidadTotal} frascos de ${tam} ml en tu pedido: <b>${porcentajeTotal}% OFF</b> en ese tamaño. Ahorro adicional: ${dinero(ahorroAdicional)}.`;
+      boton.textContent = `🛒 Agregar ${q} × ${tam} ml · base ${dinero(subtotalSeleccion)}`;
+    }else{
+      info.innerHTML = `Combo ${q} × ${tam} ml · <b>${porcentajeTotal}% OFF</b> (ahorras ${dinero(ahorroGrupo)} en estos frascos).`;
+      boton.textContent = `🛒 Agregar combo (${porcentajeTotal}% OFF) · ${dinero(subtotalSeleccion - ahorroGrupo)}`;
+    }
+  }else{
+    const faltan = Math.max(1, CONFIG.minimoDesc15 - cantidadTotal);
+    info.textContent = cantidadExistente
+      ? `Ya tienes ${cantidadExistente} frascos de ${tam} ml en tu pedido. Con esta selección tendrás ${cantidadTotal}; agrega ${faltan} más del mismo tamaño para activar ${CONFIG.descuentoCombo15}% OFF.`
+      : `${q} ${q === 1 ? "frasco" : "frascos"} de ${tam} ml · Suma ${faltan} más del mismo tamaño para activar ${CONFIG.descuentoCombo15}% OFF.`;
+    boton.textContent = `🛒 Agregar a mi pedido · ${dinero(subtotalSeleccion)}`;
+  }
+}
 function cantidad(d){
   const el = document.getElementById("cantValor");
+  if(!el) return;
   let v = parseInt(el.textContent, 10) + d;
   v = Math.max(1, Math.min(20, v));
   el.textContent = v;
+  actualizarResumenModal();
 }
 function agregarDesdeModal(){
   const p = CATALOGO.find(x => x.id === productoActual);
