@@ -1788,6 +1788,7 @@ const CODIGOS = {};   // sin códigos escritos: todos se generan al azar
 const CODIGO_NAVIDAD = "JESUS-N7NC4T"; // único código aleatorio de la campaña 2026
 const CLAVE_NAVIDAD = "JESUS NAVIDAD";
 const LS_NAVIDAD_DESBLOQUEADO = "jp_navidad_desbloqueado_2026";
+try { localStorage.removeItem(LS_NAVIDAD_DESBLOQUEADO); } catch(e){} // limpia desbloqueos persistidos de versiones anteriores
 const NAVIDAD_2026_INICIO = Date.parse("2026-12-25T00:00:00-05:00"); // medianoche de Guayaquil
 const NAVIDAD_2026_FIN = Date.parse("2026-12-26T00:00:00-05:00");
 let navidadDesbloqueadoMemoria = false, navidadCanjeMemoria = false;
@@ -1897,8 +1898,7 @@ function cuponNavidadEnFecha(ahora=Date.now()){
   return ahora>=NAVIDAD_2026_INICIO && ahora<NAVIDAD_2026_FIN;
 }
 function cuponNavidadDesbloqueado(){
-  if(navidadDesbloqueadoMemoria) return true;
-  try { return localStorage.getItem(LS_NAVIDAD_DESBLOQUEADO)==="1"; } catch(e){ return false; }
+  return navidadDesbloqueadoMemoria;
 }
 function cuponNavidadCanjeado(){
   return navidadCanjeMemoria || codigosUsados().includes(CODIGO_NAVIDAD);
@@ -2024,8 +2024,7 @@ function desbloquearCuponNavidad(evento){
     if(input) input.select();
     return false;
   }
-  navidadDesbloqueadoMemoria=true;
-  try { localStorage.setItem(LS_NAVIDAD_DESBLOQUEADO,"1"); } catch(e){}
+  navidadDesbloqueadoMemoria=true; // solo durante esta carga: se reinicia al recargar o cerrar la página
   if(input) input.value="";
   actualizarCuponNavidad();
   return false;
