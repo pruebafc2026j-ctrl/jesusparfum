@@ -917,7 +917,43 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
 @media(max-width:700px){.jp-navidad__adornos{display:none}}
 .jp-navidad__sello{display:inline-flex;align-items:center;gap:7px;margin:0 8px 14px;padding:6px 13px;border:1px solid rgba(199,64,66,.52);border-radius:99px;background:linear-gradient(100deg,rgba(130,33,42,.34),rgba(25,97,58,.34));box-shadow:0 4px 16px rgba(0,0,0,.28);color:#f4e9d3;font-size:.65rem;font-weight:900;letter-spacing:1.2px;text-transform:uppercase}
 .jp-navidad__sello::before,.jp-navidad__sello::after{content:"✦";color:#e8ca62;font-size:.72rem}
+.jp-navidad__sello{text-decoration:none;cursor:pointer}
+.jp-navidad__sello:hover{border-color:rgba(255,75,83,.8);filter:brightness(1.12)}
 @media(max-width:380px){.jp-navidad__sello{font-size:.58rem;letter-spacing:.8px;padding:6px 10px}}
+
+/* Cuenta regresiva y cupón de Navidad */
+.jp-cupon-navidad-bloque{scroll-margin-top:78px}
+.jp-cupon-navidad{position:relative;isolation:isolate;overflow:hidden;max-width:900px;margin:0 auto;padding:clamp(20px,4vw,34px);border:1px solid rgba(201,162,39,.42);border-radius:20px;background:radial-gradient(ellipse at 50% 0,rgba(148,37,47,.2),transparent 56%),radial-gradient(ellipse at 100% 100%,rgba(31,113,69,.14),transparent 48%),linear-gradient(145deg,#171511,#0e0e0e 60%,#11130f);box-shadow:0 16px 42px rgba(0,0,0,.34)}
+.jp-cupon-navidad::before{content:"";position:absolute;z-index:0;inset:0 8% auto;height:4px;border-radius:0 0 99px 99px;background:linear-gradient(90deg,transparent,#c93648 18%,#2e9c5c 37%,#e8ca62 50%,#2e9c5c 63%,#c93648 82%,transparent)}
+.jp-cupon-navidad [hidden]{display:none!important}
+.jp-cupon-navidad__cab{text-align:center;margin-bottom:18px}
+.jp-cupon-navidad__tag{display:inline-block;padding:5px 11px;margin-bottom:10px;border:1px solid rgba(47,158,91,.48);border-radius:99px;background:rgba(31,111,65,.18);color:#baf0c8;font-size:.65rem;font-weight:900;letter-spacing:1.35px}
+.jp-cupon-navidad__cab h2{font-family:var(--serif);font-size:clamp(1.45rem,4vw,2.1rem);font-weight:400;color:#f5efe3;line-height:1.2}
+.jp-cupon-navidad__cab h2 em{color:#e8ca62;font-style:normal}
+.jp-cupon-navidad__cab p{max-width:640px;margin:8px auto 0;color:#b9b4a9;font-size:.82rem;line-height:1.55}
+.jp-cupon-navidad__reloj-wrap{text-align:center}
+.jp-cupon-navidad__reloj-titulo{margin-bottom:10px;color:#e7dfce;font-size:.76rem;font-weight:800;letter-spacing:.8px}
+.jp-cupon-navidad__reloj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-width:500px;margin:0 auto}
+.jp-cupon-navidad__reloj>div{min-width:0;padding:10px 6px 8px;border:1px solid rgba(201,162,39,.24);border-radius:12px;background:rgba(0,0,0,.35)}
+.jp-cupon-navidad__reloj>div:nth-child(odd){border-color:rgba(196,54,69,.3)}
+.jp-cupon-navidad__reloj b{display:block;color:#fff2d6;font-size:clamp(1.15rem,4vw,1.75rem);font-variant-numeric:tabular-nums;line-height:1.1}
+.jp-cupon-navidad__reloj small{display:block;margin-top:4px;color:#aaa395;font-size:.56rem;font-weight:800;letter-spacing:1px}
+.jp-cupon-navidad__zona{display:block;margin-top:8px;color:#858078;font-size:.66rem}
+.jp-cupon-navidad__codigo{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px auto 12px;padding:13px;border:1px dashed rgba(232,202,98,.5);border-radius:13px;background:rgba(201,162,39,.075)}
+.jp-cupon-navidad__codigo-info{text-align:center}
+.jp-cupon-navidad__codigo-info span{display:block;margin-bottom:4px;color:#c8c0b0;font-size:.68rem}
+.jp-cupon-navidad__codigo-info code{display:block;color:#fff0bb;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(1.1rem,4vw,1.5rem);font-weight:900;letter-spacing:2px;user-select:all}
+.jp-cupon-navidad__accion{display:flex;justify-content:center;margin:12px auto}
+.jp-cupon-navidad__accion button,.jp-cupon-navidad__codigo button,.jp-cupon-navidad__form button{min-height:40px;padding:9px 15px;border:1px solid rgba(232,202,98,.58);border-radius:9px;background:linear-gradient(130deg,#c9a227,#e8ca62);color:#171207;font-size:.76rem;font-weight:900;cursor:pointer}
+.jp-cupon-navidad__accion button:disabled{opacity:.65;cursor:default}
+.jp-cupon-navidad__form{max-width:520px;margin:16px auto 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
+.jp-cupon-navidad__form label{display:block;margin-bottom:8px;color:#d9d2c5;text-align:center;font-size:.74rem;font-weight:700}
+.jp-cupon-navidad__form-fila{display:flex;gap:8px}
+.jp-cupon-navidad__form input{min-width:0;flex:1;background:#101010;border:1px solid #494233;border-radius:9px;color:#fff;padding:10px 12px;font:inherit;font-size:.9rem}
+.jp-cupon-navidad__form input:focus{outline:2px solid rgba(201,162,39,.55);outline-offset:1px}
+.jp-cupon-navidad__estado{min-height:1.3em;margin:10px 0 0;color:#d9d2c5;text-align:center;font-size:.74rem;line-height:1.5}
+.jp-cupon-navidad__nota{display:block;margin:8px auto 0;color:#868179;text-align:center;font-size:.65rem;line-height:1.5}
+@media(max-width:520px){.jp-cupon-navidad-bloque{padding-top:30px;padding-bottom:30px}.jp-cupon-navidad{padding:22px 14px}.jp-cupon-navidad__reloj{gap:6px}.jp-cupon-navidad__reloj>div{padding:9px 3px}.jp-cupon-navidad__reloj small{font-size:.5rem;letter-spacing:.7px}.jp-cupon-navidad__form-fila{flex-direction:column}.jp-cupon-navidad__form button,.jp-cupon-navidad__codigo button,.jp-cupon-navidad__accion button{width:100%}}
 @media(prefers-reduced-motion:reduce){.jp-navidad__copo,.jp-navidad__reno{animation:none!important}.jp-navidad__copo{top:var(--jp-y);transform:none!important}}
 
 </style>
@@ -1088,7 +1124,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       </div>
       <span class="hero-art__spark"></span><span class="hero-art__spark"></span><span class="hero-art__spark"></span>
     </div>
-    <span class="jp-navidad__sello">Edición navideña</span>
+    <a class="jp-navidad__sello" href="#cupon-navidad" aria-label="Ver cupón navideño de 5%">🎁 Cupón navideño · 5%</a>
     <span class="etiqueta">182 fragancias · Envíos a todo Ecuador</span>
     <h1>Huele a <em>lujo</em>.<br>Paga por algo serio.</h1>
     <p class="sub">Fragancias inspiradas en las más icónicas del mundo, con la misma estela y las mismas notas. Desde <b>$12.50</b> el frasco de 30 ml.</p>
@@ -1101,6 +1137,47 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       <span>🚚 Guayaquil (centros comerciales) y provincias</span>
       <span>🎁 Combos con descuento</span>
       <span>💯 Alta concentración</span>
+    </div>
+  </section>
+
+  <section class="bloque jp-cupon-navidad-bloque" id="cupon-navidad" aria-labelledby="tituloCuponNavidad">
+    <div class="contenedor">
+      <div class="jp-cupon-navidad" id="panelCuponNavidad" data-estado="">
+        <div class="jp-cupon-navidad__cab">
+          <span class="jp-cupon-navidad__tag">🎄 SORPRESA NAVIDEÑA</span>
+          <h2 id="tituloCuponNavidad">Un regalo de <em>5% de descuento</em></h2>
+          <p>Un solo código aleatorio para la campaña. Canjeable una vez por navegador y únicamente el 25 de diciembre de 2026. La clave secreta lo revela antes; no adelanta el día de canje.</p>
+        </div>
+        <div class="jp-cupon-navidad__reloj-wrap" id="cuentaRegresivaNavidad">
+          <p class="jp-cupon-navidad__reloj-titulo">Faltan para que se active el cupón</p>
+          <div class="jp-cupon-navidad__reloj" role="timer" aria-live="off" aria-label="Cuenta regresiva hasta el 25 de diciembre">
+            <div><b id="navidadDias">--</b><small>DÍAS</small></div>
+            <div><b id="navidadHoras">--</b><small>HORAS</small></div>
+            <div><b id="navidadMinutos">--</b><small>MINUTOS</small></div>
+            <div><b id="navidadSegundos">--</b><small>SEGUNDOS</small></div>
+          </div>
+          <small class="jp-cupon-navidad__zona">Hora de Ecuador (Guayaquil)</small>
+        </div>
+        <div class="jp-cupon-navidad__codigo" id="navidadCodigoPanel" hidden>
+          <div class="jp-cupon-navidad__codigo-info">
+            <span>Código de descuento · válido solo el 25/12/2026</span>
+            <code id="navidadCodigoTexto"></code>
+          </div>
+          <button type="button" onclick="copiarCodigoNavidad()">📋 Copiar código</button>
+        </div>
+        <div class="jp-cupon-navidad__accion" id="navidadAplicarWrap" hidden>
+          <button type="button" id="navidadAplicarBtn" onclick="usarCodigoNavidad()">Aplicar 5% a mi pedido</button>
+        </div>
+        <form class="jp-cupon-navidad__form" id="navidadClaveForm" onsubmit="return desbloquearCuponNavidad(event)">
+          <label for="navidadClave">¿Tienes la clave secreta? Introdúcela para ver el código antes del 25.</label>
+          <div class="jp-cupon-navidad__form-fila">
+            <input id="navidadClave" type="password" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Escribe la clave secreta" aria-label="Clave secreta del cupón navideño">
+            <button type="submit">Revelar código</button>
+          </div>
+        </form>
+        <p class="jp-cupon-navidad__estado" id="navidadEstado" role="status" aria-live="polite">El cupón se activa el 25 de diciembre, de 00:00 a 23:59, hora de Guayaquil.</p>
+        <small class="jp-cupon-navidad__nota">El 5% se calcula sobre el total de productos después del descuento automático por combos; no aplica al envío.</small>
+      </div>
     </div>
   </section>
 
@@ -1708,6 +1785,12 @@ if(!/^\d{10,15}$/.test(CONFIG.whatsapp)) CONFIG.whatsapp = CONFIG_BASE.whatsapp;
    - Cada código generado es de un solo uso: al usarse queda marcado.
    ===================================================================== */
 const CODIGOS = {};   // sin códigos escritos: todos se generan al azar
+const CODIGO_NAVIDAD = "JESUS-N7NC4T"; // único código aleatorio de la campaña 2026
+const CLAVE_NAVIDAD = "JESUS NAVIDAD";
+const LS_NAVIDAD_DESBLOQUEADO = "jp_navidad_desbloqueado_2026";
+const NAVIDAD_2026_INICIO = Date.parse("2026-12-25T00:00:00-05:00"); // medianoche de Guayaquil
+const NAVIDAD_2026_FIN = Date.parse("2026-12-26T00:00:00-05:00");
+let navidadDesbloqueadoMemoria = false, navidadCanjeMemoria = false;
 const LS_CODIGO = "jp_codigo_aplicado", LS_USADOS = "jp_codigos_usados", LS_GEN = "jp_codigos_gen";
 /* Referidos: enlace personalizado ?ref=Nombre para cada recomendador.
    Cuando su amigo compra, el pedido dice quién lo recomendó. */
@@ -1810,6 +1893,16 @@ function codigosUsados(){
 function codigosGen(){
   try { return JSON.parse(localStorage.getItem(LS_GEN) || "[]"); } catch(e){ return []; }
 }
+function cuponNavidadEnFecha(ahora=Date.now()){
+  return ahora>=NAVIDAD_2026_INICIO && ahora<NAVIDAD_2026_FIN;
+}
+function cuponNavidadDesbloqueado(){
+  if(navidadDesbloqueadoMemoria) return true;
+  try { return localStorage.getItem(LS_NAVIDAD_DESBLOQUEADO)==="1"; } catch(e){ return false; }
+}
+function cuponNavidadCanjeado(){
+  return navidadCanjeMemoria || codigosUsados().includes(CODIGO_NAVIDAD);
+}
 /* Letra de control: el último carácter se calcula de los 5 primeros.
    Así cualquier celular valida que el código es auténtico, sin servidor. */
 const ALF_COD = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -1831,6 +1924,7 @@ function existeCodigo(cod){
 function codigoValido(cod){
   if(!existeCodigo(cod)) return false;
   if(cod in CODIGOS && CODIGOS[cod]) return true;   // código de prueba reutilizable
+  if(cod===CODIGO_NAVIDAD) return cuponNavidadEnFecha() && !cuponNavidadCanjeado();
   return !codigosUsados().includes(cod);              // un solo uso
 }
 /* genera un código nuevo (con letra de control) para la próxima compra del cliente */
@@ -1841,8 +1935,135 @@ function generarCodigo(){
 }
 function marcarUsado(cod){
   if(!cod || CODIGOS[cod]) return;            // el de prueba no se gasta
+  if(cod===CODIGO_NAVIDAD) navidadCanjeMemoria=true;
   const u = codigosUsados();
   if(!u.includes(cod)){ u.push(cod); try { localStorage.setItem(LS_USADOS, JSON.stringify(u)); } catch(e){} }
+  if(cod===CODIGO_NAVIDAD) actualizarCuponNavidad();
+}
+function actualizarCuponNavidad(){
+  const panel=document.getElementById("panelCuponNavidad");
+  if(!panel) return;
+  const reloj=document.getElementById("cuentaRegresivaNavidad");
+  const codigoPanel=document.getElementById("navidadCodigoPanel");
+  const codigoTexto=document.getElementById("navidadCodigoTexto");
+  const aplicarWrap=document.getElementById("navidadAplicarWrap");
+  const aplicarBtn=document.getElementById("navidadAplicarBtn");
+  const form=document.getElementById("navidadClaveForm");
+  const estado=document.getElementById("navidadEstado");
+  const ponerEstado=(modo,texto)=>{
+    if(panel.dataset.jpEstado===modo) return;
+    panel.dataset.jpEstado=modo;
+    if(estado) estado.textContent=texto;
+  };
+  const ahora=Date.now();
+  if(ahora>=NAVIDAD_2026_FIN){
+    if(reloj) reloj.hidden=true;
+    if(codigoPanel) codigoPanel.hidden=true;
+    if(aplicarWrap) aplicarWrap.hidden=true;
+    if(form) form.hidden=true;
+    ponerEstado("vencido","La promoción navideña de 2026 terminó el 25 de diciembre.");
+    return;
+  }
+  if(cuponNavidadCanjeado()){
+    if(reloj) reloj.hidden=true;
+    if(codigoPanel) codigoPanel.hidden=true;
+    if(aplicarWrap) aplicarWrap.hidden=true;
+    if(form) form.hidden=true;
+    ponerEstado("usado","Este cupón ya se canjeó en este navegador. Es de un solo uso por navegador.");
+    return;
+  }
+  if(cuponNavidadEnFecha(ahora)){
+    if(reloj) reloj.hidden=true;
+    if(codigoTexto) codigoTexto.textContent=CODIGO_NAVIDAD;
+    if(codigoPanel) codigoPanel.hidden=false;
+    if(form) form.hidden=true;
+    if(aplicarWrap) aplicarWrap.hidden=false;
+    if(aplicarBtn){
+      const yaAplicado=codigoAplicado===CODIGO_NAVIDAD&&codigoValido(CODIGO_NAVIDAD);
+      aplicarBtn.disabled=yaAplicado;
+      aplicarBtn.textContent=yaAplicado?"Cupón aplicado ✓":"Aplicar 5% a mi pedido";
+    }
+    ponerEstado("activo","¡Hoy es 25 de diciembre! El código se puede canjear hasta las 23:59, hora de Guayaquil.");
+    return;
+  }
+  if(cuponNavidadDesbloqueado()){
+    if(reloj) reloj.hidden=true;
+    if(codigoTexto) codigoTexto.textContent=CODIGO_NAVIDAD;
+    if(codigoPanel) codigoPanel.hidden=false;
+    if(aplicarWrap) aplicarWrap.hidden=true;
+    if(form) form.hidden=true;
+    ponerEstado("anticipado","Acceso anticipado desbloqueado. Puedes guardar el código; el 5% solo se podrá aplicar el 25 de diciembre.");
+    return;
+  }
+  if(reloj) reloj.hidden=false;
+  if(codigoPanel) codigoPanel.hidden=true;
+  if(aplicarWrap) aplicarWrap.hidden=true;
+  if(form) form.hidden=false;
+  ponerEstado("cuenta","El código se revela el 25 de diciembre. Escribe la clave secreta si quieres verlo antes.");
+  const faltan=Math.max(0,NAVIDAD_2026_INICIO-ahora);
+  const total=Math.floor(faltan/1000);
+  const valores={
+    navidadDias:Math.floor(total/86400),
+    navidadHoras:Math.floor((total%86400)/3600),
+    navidadMinutos:Math.floor((total%3600)/60),
+    navidadSegundos:total%60
+  };
+  Object.keys(valores).forEach(id=>{const el=document.getElementById(id);if(el) el.textContent=String(valores[id]).padStart(2,"0");});
+}
+function iniciarCuponNavidad(){
+  actualizarCuponNavidad();
+  if(!window.__jpNavidadIntervalo) window.__jpNavidadIntervalo=window.setInterval(actualizarCuponNavidad,1000);
+}
+function desbloquearCuponNavidad(evento){
+  if(evento&&typeof evento.preventDefault==="function") evento.preventDefault();
+  const input=document.getElementById("navidadClave"),estado=document.getElementById("navidadEstado");
+  const clave=String(input&&input.value||"").trim().replace(/\s+/g," ").toUpperCase();
+  if(Date.now()>=NAVIDAD_2026_FIN){ actualizarCuponNavidad(); return false; }
+  if(clave!==CLAVE_NAVIDAD){
+    if(estado) estado.textContent="La clave no coincide. Vuelve a intentarlo.";
+    if(input) input.select();
+    return false;
+  }
+  navidadDesbloqueadoMemoria=true;
+  try { localStorage.setItem(LS_NAVIDAD_DESBLOQUEADO,"1"); } catch(e){}
+  if(input) input.value="";
+  actualizarCuponNavidad();
+  return false;
+}
+function copiarCodigoNavidad(){
+  const estado=document.getElementById("navidadEstado");
+  const informar=texto=>{if(estado) estado.textContent=texto;};
+  const fallback=()=>{
+    const area=document.createElement("textarea");
+    area.value=CODIGO_NAVIDAD;area.setAttribute("readonly","");
+    area.style.position="fixed";area.style.opacity="0";
+    document.body.appendChild(area);area.select();
+    let copiado=false;try{copiado=document.execCommand("copy");}catch(e){}
+    area.remove();
+    informar(copiado?"Código copiado: "+CODIGO_NAVIDAD:"Selecciona el código y cópialo manualmente.");
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(CODIGO_NAVIDAD).then(()=>informar("Código copiado: "+CODIGO_NAVIDAD)).catch(fallback);
+  }else fallback();
+}
+function usarCodigoNavidad(){
+  const estado=document.getElementById("navidadEstado");
+  if(!cuponNavidadEnFecha()){
+    if(estado) estado.textContent=Date.now()<NAVIDAD_2026_INICIO?"El cupón solo se puede aplicar el 25 de diciembre; puedes copiarlo antes y guardarlo.":"La promoción navideña ya terminó.";
+    actualizarCuponNavidad();
+    return;
+  }
+  if(cuponNavidadCanjeado()){ actualizarCuponNavidad(); return; }
+  if(codigoAplicado&&codigoAplicado!==CODIGO_NAVIDAD&&codigoValido(codigoAplicado)){
+    if(estado) estado.textContent="Ya tienes otro código aplicado. Quítalo en el carrito antes de usar el cupón navideño.";
+    abrirCarrito();
+    return;
+  }
+  codigoAplicado=CODIGO_NAVIDAD;
+  try { localStorage.setItem(LS_CODIGO,CODIGO_NAVIDAD); } catch(e){}
+  actualizarCuponNavidad();
+  abrirCarrito();
+  toast("🎄 Cupón navideño del 5% aplicado a tu pedido.");
 }
 /* Clave discreta: abre las herramientas sin registrar ni aplicar un descuento. */
 function abrirDiagnosticoDesdeCodigoDescuento(){
@@ -1905,8 +2126,15 @@ function aplicarCodigo(){
     renderCarrito();
     return;
   }
+  if(cod===CODIGO_NAVIDAD&&!cuponNavidadEnFecha()){
+    toast(Date.now()<NAVIDAD_2026_INICIO?"🎄 El cupón solo se puede usar el 25 de diciembre.":"❌ El cupón navideño ya venció.");
+    return;
+  }
   if(!existeCodigo(cod)){ toast("❌ Ese código no existe."); return; }
-  if(!codigoValido(cod)){ toast("❌ Ese código ya fue usado."); return; }
+  if(!codigoValido(cod)){
+    toast(cod===CODIGO_NAVIDAD?"❌ El cupón ya fue canjeado en este navegador.":"❌ Ese código ya fue usado.");
+    return;
+  }
   codigoAplicado = cod;
   try { localStorage.setItem(LS_CODIGO, cod); } catch(e){}
   toast("✅ Código aplicado: −" + CONFIG.descuentoCodigo + "%");
@@ -4199,6 +4427,7 @@ function irArriba(){ window.scrollTo({ top:0, behavior:"smooth" }); }
   pintarCatalogo();
   activarExperiencia3D();
   activarReveladoScroll();
+  iniciarCuponNavidad();
   pintarTopEcuador();
   renderCarrito();
   engancharLikes(document);
