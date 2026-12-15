@@ -1146,7 +1146,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
         <div class="jp-cupon-navidad__cab">
           <span class="jp-cupon-navidad__tag">🎄 SORPRESA NAVIDEÑA</span>
           <h2 id="tituloCuponNavidad">Un regalo de <em>5% de descuento</em></h2>
-          <p>Un solo código aleatorio para la campaña. Canjeable una vez por navegador y únicamente el 25 de diciembre de 2026. La clave secreta lo revela antes; no adelanta el día de canje.</p>
+          <p>Este navegador recibe un código aleatorio propio. Si lo copias a otro navegador, no será válido allí. Canjeable una vez en este navegador y únicamente el 25 de diciembre de 2026. La clave secreta lo revela antes; no adelanta el día de canje.</p>
         </div>
         <div class="jp-cupon-navidad__reloj-wrap" id="cuentaRegresivaNavidad">
           <p class="jp-cupon-navidad__reloj-titulo">Faltan para que se active el cupón</p>
@@ -1160,7 +1160,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
         </div>
         <div class="jp-cupon-navidad__codigo" id="navidadCodigoPanel" hidden>
           <div class="jp-cupon-navidad__codigo-info">
-            <span>Código de descuento · válido solo el 25/12/2026</span>
+            <span>Código de este navegador · válido solo el 25/12/2026</span>
             <code id="navidadCodigoTexto"></code>
           </div>
           <button type="button" onclick="copiarCodigoNavidad()">📋 Copiar código</button>
@@ -1785,13 +1785,42 @@ if(!/^\d{10,15}$/.test(CONFIG.whatsapp)) CONFIG.whatsapp = CONFIG_BASE.whatsapp;
    - Cada código generado es de un solo uso: al usarse queda marcado.
    ===================================================================== */
 const CODIGOS = {};   // sin códigos escritos: todos se generan al azar
-const CODIGO_NAVIDAD = "JESUS-N7NC4T"; // único código aleatorio de la campaña 2026
+const LS_CODIGO_NAVIDAD_DISPOSITIVO = "jp_navidad_codigo_dispositivo_2026";
+const CODIGO_NAVIDAD_ANTERIOR = "JESUS-N7NC4T"; // desactiva el código global de la versión anterior
 const CLAVE_NAVIDAD = "JESUS NAVIDAD";
 const LS_NAVIDAD_DESBLOQUEADO = "jp_navidad_desbloqueado_2026";
 try { localStorage.removeItem(LS_NAVIDAD_DESBLOQUEADO); } catch(e){} // limpia desbloqueos persistidos de versiones anteriores
 const NAVIDAD_2026_INICIO = Date.parse("2026-12-25T00:00:00-05:00"); // medianoche de Guayaquil
 const NAVIDAD_2026_FIN = Date.parse("2026-12-26T00:00:00-05:00");
+const ALFABETO_NAVIDAD_DISPOSITIVO = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 let navidadDesbloqueadoMemoria = false, navidadCanjeMemoria = false;
+function indiceAleatorioNavidad(max){
+  try{
+    const fuente=window.crypto;
+    if(fuente&&typeof fuente.getRandomValues==="function"&&typeof Uint32Array==="function"){
+      const limite=Math.floor(0x100000000/max)*max, datos=new Uint32Array(1);
+      do{ fuente.getRandomValues(datos); }while(datos[0]>=limite);
+      return datos[0]%max;
+    }
+  }catch(e){}
+  return Math.floor(Math.random()*max);
+}
+function generarCodigoNavidadDispositivo(){
+  let sufijo="";
+  for(let i=0;i<8;i++) sufijo+=ALFABETO_NAVIDAD_DISPOSITIVO[indiceAleatorioNavidad(ALFABETO_NAVIDAD_DISPOSITIVO.length)];
+  return "JP26-"+sufijo;
+}
+function obtenerCodigoNavidadDispositivo(){
+  const formato=/^JP26-[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8}$/;
+  try{
+    const guardado=localStorage.getItem(LS_CODIGO_NAVIDAD_DISPOSITIVO);
+    if(formato.test(guardado||"")) return guardado;
+    const nuevo=generarCodigoNavidadDispositivo();
+    localStorage.setItem(LS_CODIGO_NAVIDAD_DISPOSITIVO,nuevo);
+    return nuevo;
+  }catch(e){ return generarCodigoNavidadDispositivo(); }
+}
+const CODIGO_NAVIDAD = obtenerCodigoNavidadDispositivo();
 const LS_CODIGO = "jp_codigo_aplicado", LS_USADOS = "jp_codigos_usados", LS_GEN = "jp_codigos_gen";
 /* Referidos: enlace personalizado ?ref=Nombre para cada recomendador.
    Cuando su amigo compra, el pedido dice quién lo recomendó. */
@@ -1919,7 +1948,8 @@ function formatoValido(cod){
   return letraControl(c.slice(0, 5)) === c[5];
 }
 function existeCodigo(cod){
-  return !!cod && ((cod in CODIGOS) || formatoValido(cod) || codigosGen().includes(cod));
+  if(cod===CODIGO_NAVIDAD_ANTERIOR) return false;
+  return !!cod && (cod===CODIGO_NAVIDAD || (cod in CODIGOS) || formatoValido(cod) || codigosGen().includes(cod));
 }
 function codigoValido(cod){
   if(!existeCodigo(cod)) return false;
