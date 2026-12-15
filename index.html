@@ -894,6 +894,30 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
 @media(max-width:860px){.jp-navidad__reno{width:56px;bottom:12px}.jp-navidad__reno--izq{left:7px}.jp-navidad__reno--der{right:7px;bottom:78px}}
 @media(max-width:520px){.jp-navidad__copo:nth-of-type(even){display:none}}
 @media(max-width:380px){.jp-navidad__reno{width:48px;opacity:.78}.jp-navidad__reno--der{bottom:76px}}
+
+/* Guirnalda con focos alternados rojos y verdes */
+.jp-navidad__guirnalda{position:absolute;inset:0 0 auto;height:42px;z-index:3;pointer-events:none}
+.jp-navidad__cable{position:absolute;inset:0;width:100%;height:42px;overflow:visible}
+.jp-navidad__cable path{fill:none;stroke:#617c53;stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.95}
+.jp-navidad__foco{position:absolute;left:var(--jp-x);top:var(--jp-y);width:10px;height:13px;border-radius:48% 48% 50% 50%;box-shadow:0 0 8px var(--jp-halo),0 0 16px var(--jp-halo);transform-origin:50% 0;animation:jpNavidadParpadeo 2.1s ease-in-out var(--jp-delay) infinite}
+.jp-navidad__foco::before{content:"";position:absolute;left:3px;top:-4px;width:4px;height:5px;border-radius:2px 2px 0 0;background:#526347}
+.jp-navidad__foco--roja{--jp-halo:rgba(255,50,67,.78);background:linear-gradient(135deg,#ff9a8a,#fa3447 52%,#a40d25)}
+.jp-navidad__foco--verde{--jp-halo:rgba(48,230,115,.72);background:linear-gradient(135deg,#b3ffc0,#32d96f 52%,#08753b)}
+@keyframes jpNavidadParpadeo{0%,100%{opacity:.78;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+@media(max-width:560px){.jp-navidad__guirnalda,.jp-navidad__cable{height:36px}.jp-navidad__foco{width:9px;height:11px}}
+
+/* Esferas colgantes a los lados del hero, sin tapar el contenido en móvil */
+.jp-navidad__adornos{position:absolute;inset:0;z-index:2;pointer-events:none}
+.jp-navidad__esfera{position:absolute;top:var(--jp-y);left:var(--jp-x);width:var(--jp-size,24px);height:var(--jp-size,24px);border-radius:50%;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.88) 0 5%,transparent 23%),linear-gradient(140deg,var(--jp-esfera-clara),var(--jp-esfera) 53%,var(--jp-esfera-sombra));box-shadow:inset -3px -4px 7px rgba(0,0,0,.38),0 2px 12px var(--jp-esfera-brillo);transform-origin:50% -18px;animation:jpNavidadBalancear 3.7s ease-in-out var(--jp-delay) infinite}
+.jp-navidad__esfera::before{content:"";position:absolute;top:-5px;left:calc(50% - 4px);width:8px;height:5px;border-radius:2px 2px 0 0;background:#cbb36e}
+.jp-navidad__esfera::after{content:"";position:absolute;left:calc(50% - .75px);bottom:calc(100% + 5px);width:1.5px;height:var(--jp-hilo,34px);background:linear-gradient(#647451,#c2a462)}
+.jp-navidad__esfera--roja{--jp-esfera-clara:#ff9a88;--jp-esfera:#d72d3d;--jp-esfera-sombra:#6d1421;--jp-esfera-brillo:rgba(255,55,68,.5)}
+.jp-navidad__esfera--verde{--jp-esfera-clara:#b5f5a7;--jp-esfera:#279456;--jp-esfera-sombra:#10442d;--jp-esfera-brillo:rgba(50,224,115,.42)}
+@keyframes jpNavidadBalancear{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@media(max-width:700px){.jp-navidad__adornos{display:none}}
+.jp-navidad__sello{display:inline-flex;align-items:center;gap:7px;margin:0 8px 14px;padding:6px 13px;border:1px solid rgba(199,64,66,.52);border-radius:99px;background:linear-gradient(100deg,rgba(130,33,42,.34),rgba(25,97,58,.34));box-shadow:0 4px 16px rgba(0,0,0,.28);color:#f4e9d3;font-size:.65rem;font-weight:900;letter-spacing:1.2px;text-transform:uppercase}
+.jp-navidad__sello::before,.jp-navidad__sello::after{content:"✦";color:#e8ca62;font-size:.72rem}
+@media(max-width:380px){.jp-navidad__sello{font-size:.58rem;letter-spacing:.8px;padding:6px 10px}}
 @media(prefers-reduced-motion:reduce){.jp-navidad__copo,.jp-navidad__reno{animation:none!important}.jp-navidad__copo{top:var(--jp-y);transform:none!important}}
 
 </style>
@@ -1024,6 +1048,29 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
 
   <!-- HERO -->
   <section class="hero">
+    <div class="jp-navidad__guirnalda" aria-hidden="true">
+      <svg class="jp-navidad__cable" viewBox="0 0 1440 42" preserveAspectRatio="none" focusable="false"><path d="M0 4C360 36 1080 36 1440 4"/></svg>
+      <span class="jp-navidad__foco jp-navidad__foco--roja" style="--jp-x:4%;--jp-y:5px;--jp-delay:-.3s"></span>
+      <span class="jp-navidad__foco jp-navidad__foco--verde" style="--jp-x:11%;--jp-y:10px;--jp-delay:-.9s"></span>
+      <span class="jp-navidad__foco jp-navidad__foco--roja" style="--jp-x:18%;--jp-y:16px;--jp-delay:-1.4s"></span>
+      <span class="jp-navidad__foco jp-navidad__foco--verde" style="--jp-x:25%;--jp-y:21px;--jp-delay:-.2s"></span>
+      <span class="jp-navidad__foco jp-navidad__foco--roja" style="--jp-x:32%;--jp-y:24px;--jp-delay:-1.1s"></span>
+      <span class="jp-navidad__foco jp-navidad__foco--verde" style="--jp-x:39%;--jp-y:26px;--jp-delay:-1.7s"></span>
+      <span class="jp-navidad__foco jp-navidad__foco--roja" style="--jp-x:46%;--jp-y:27px;--jp-delay:-.6s"></span>
+      <span class="jp-navidad__foco jp-navidad__foco--verde" style="--jp-x:54%;--jp-y:27px;--jp-delay:-1.3s"></span>
+      <span class="jp-navidad__foco jp-navidad__foco--roja" style="--jp-x:61%;--jp-y:26px;--jp-delay:-.1s"></span>
+      <span class="jp-navidad__foco jp-navidad__foco--verde" style="--jp-x:68%;--jp-y:24px;--jp-delay:-1s"></span>
+      <span class="jp-navidad__foco jp-navidad__foco--roja" style="--jp-x:75%;--jp-y:21px;--jp-delay:-1.8s"></span>
+      <span class="jp-navidad__foco jp-navidad__foco--verde" style="--jp-x:82%;--jp-y:16px;--jp-delay:-.5s"></span>
+      <span class="jp-navidad__foco jp-navidad__foco--roja" style="--jp-x:89%;--jp-y:10px;--jp-delay:-1.4s"></span>
+      <span class="jp-navidad__foco jp-navidad__foco--verde" style="--jp-x:96%;--jp-y:5px;--jp-delay:-.8s"></span>
+    </div>
+    <div class="jp-navidad__adornos" aria-hidden="true">
+      <span class="jp-navidad__esfera jp-navidad__esfera--roja" style="--jp-x:3%;--jp-y:86px;--jp-size:25px;--jp-hilo:38px;--jp-delay:-.7s"></span>
+      <span class="jp-navidad__esfera jp-navidad__esfera--verde" style="--jp-x:9%;--jp-y:148px;--jp-size:20px;--jp-hilo:54px;--jp-delay:-1.5s"></span>
+      <span class="jp-navidad__esfera jp-navidad__esfera--verde" style="--jp-x:91%;--jp-y:90px;--jp-size:24px;--jp-hilo:42px;--jp-delay:-1.1s"></span>
+      <span class="jp-navidad__esfera jp-navidad__esfera--roja" style="--jp-x:85%;--jp-y:153px;--jp-size:20px;--jp-hilo:58px;--jp-delay:-.3s"></span>
+    </div>
     <div class="hero-art" aria-hidden="true">
       <div class="hero-art__glow"></div>
       <div class="hero-art__orbit"></div>
@@ -1041,6 +1088,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       </div>
       <span class="hero-art__spark"></span><span class="hero-art__spark"></span><span class="hero-art__spark"></span>
     </div>
+    <span class="jp-navidad__sello">Edición navideña</span>
     <span class="etiqueta">182 fragancias · Envíos a todo Ecuador</span>
     <h1>Huele a <em>lujo</em>.<br>Paga por algo serio.</h1>
     <p class="sub">Fragancias inspiradas en las más icónicas del mundo, con la misma estela y las mismas notas. Desde <b>$12.50</b> el frasco de 30 ml.</p>
