@@ -255,8 +255,8 @@ nav.menu a:hover{color:var(--oro)}
   pointer-events:none;
 }
 .hero > *{position:relative;z-index:1}
-.hero .hero-art{position:absolute;z-index:0;right:clamp(12px,6vw,100px);top:50%;width:clamp(220px,26vw,330px);height:360px;transform:translateY(-50%);perspective:1000px;pointer-events:none;opacity:.88;filter:saturate(.94)}
-.hero-art__glow{position:absolute;inset:18% 5%;border-radius:50%;background:radial-gradient(ellipse,rgba(201,162,39,.22),rgba(201,162,39,.06) 42%,transparent 72%);filter:blur(17px)}
+.hero .hero-art{position:absolute;z-index:0;right:clamp(12px,6vw,100px);top:50%;width:clamp(220px,26vw,330px);height:360px;transform:translateY(-50%);perspective:1000px;pointer-events:none;opacity:.88}
+.hero-art__glow{position:absolute;inset:18% 5%;border-radius:50%;background:radial-gradient(ellipse,rgba(201,162,39,.2),rgba(201,162,39,.055) 42%,transparent 72%)}
 .hero-art__orbit{position:absolute;inset:17% 0 11%;border:1px solid rgba(232,202,98,.25);border-radius:50%;transform:rotateX(69deg) rotateZ(-22deg);animation:jpOrbit 22s linear infinite}
 .hero-art__orbit::before{content:"";position:absolute;top:12%;left:13%;width:7px;height:7px;border-radius:50%;background:#f3d97d;box-shadow:0 0 16px 4px rgba(243,217,125,.6)}
 .hero-art__orbit--inner{inset:6% 17% 5%;border-color:rgba(255,255,255,.11);transform:rotateY(64deg) rotateZ(30deg);animation:jpOrbitInner 28s linear infinite reverse}
@@ -264,9 +264,9 @@ nav.menu a:hover{color:var(--oro)}
 .hero-bottle-tilt{position:relative;width:62%;height:86%;transform-style:preserve-3d;transform:rotateX(var(--jp-scene-x,0deg)) rotateY(var(--jp-scene-y,0deg));transition:transform .22s ease-out}
 .hero-bottle__cap{position:absolute;z-index:4;top:2%;left:39%;width:22%;height:13%;border:1px solid rgba(255,238,176,.55);border-radius:5px 5px 3px 3px;background:linear-gradient(90deg,#604914 0%,#d9b344 20%,#fff0aa 38%,#b48a23 68%,#5a4312 100%);box-shadow:inset 0 1px 3px rgba(255,255,255,.55),0 9px 18px rgba(0,0,0,.35);transform:translateZ(16px)}
 .hero-bottle__neck{position:absolute;z-index:3;top:13%;left:42%;width:16%;height:10%;border:1px solid rgba(243,220,153,.45);background:linear-gradient(90deg,rgba(113,84,27,.8),rgba(255,241,183,.65),rgba(129,94,29,.82));transform:translateZ(8px)}
-.hero-bottle__body{position:absolute;top:20%;left:12%;right:12%;bottom:3%;overflow:hidden;border:1px solid rgba(244,220,151,.62);border-radius:20px 20px 28px 28px;background:linear-gradient(100deg,rgba(255,255,255,.28),rgba(255,255,255,.035) 19%,rgba(57,43,14,.28) 53%,rgba(255,235,169,.18));box-shadow:inset 8px 0 16px rgba(255,255,255,.1),inset -9px 0 15px rgba(0,0,0,.34),0 28px 48px rgba(0,0,0,.5);transform-style:preserve-3d;backdrop-filter:blur(2px)}
+.hero-bottle__body{position:absolute;top:20%;left:12%;right:12%;bottom:3%;overflow:hidden;border:1px solid rgba(244,220,151,.62);border-radius:20px 20px 28px 28px;background:linear-gradient(100deg,rgba(255,255,255,.28),rgba(255,255,255,.035) 19%,rgba(57,43,14,.28) 53%,rgba(255,235,169,.18));box-shadow:inset 8px 0 16px rgba(255,255,255,.1),inset -9px 0 15px rgba(0,0,0,.34),0 22px 38px rgba(0,0,0,.42);transform-style:preserve-3d}
 .hero-bottle__juice{position:absolute;left:4%;right:4%;bottom:3%;height:53%;border-radius:0 0 23px 23px;background:linear-gradient(180deg,rgba(242,205,104,.44),rgba(161,111,28,.72) 26%,rgba(73,45,13,.9));box-shadow:inset 0 7px 11px rgba(255,240,179,.2);clip-path:polygon(0 7%,100% 0,100% 100%,0 100%)}
-.hero-bottle__shine{position:absolute;z-index:2;top:7%;bottom:8%;left:8%;width:9%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.56),rgba(255,255,255,.08) 56%,transparent);filter:blur(.5px);transform:translateZ(5px)}
+.hero-bottle__shine{position:absolute;z-index:2;top:7%;bottom:8%;left:8%;width:9%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.48),rgba(255,255,255,.07) 56%,transparent);transform:translateZ(5px)}
 .hero-bottle__label{position:absolute;z-index:3;top:42%;left:13%;right:13%;min-height:25%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid rgba(232,202,98,.6);background:linear-gradient(145deg,rgba(10,10,10,.92),rgba(30,24,12,.88));box-shadow:0 8px 18px rgba(0,0,0,.4);transform:translateZ(15px)}
 .hero-bottle__label span{font-family:var(--serif);font-size:clamp(1.5rem,4vw,2.1rem);line-height:1;color:#f2d77e;letter-spacing:2px}
 .hero-bottle__label small{font-size:.43rem;letter-spacing:2px;color:#e8dfc8}
@@ -284,6 +284,7 @@ nav.menu a:hover{color:var(--oro)}
 @keyframes jpOrbit{to{transform:rotateX(69deg) rotateZ(338deg)}}
 @keyframes jpOrbitInner{to{transform:rotateY(64deg) rotateZ(390deg)}}
 @keyframes jpSpark{0%,100%{opacity:.3;transform:translate3d(0,4px,0) scale(.8)}50%{opacity:1;transform:translate3d(0,-8px,0) scale(1.15)}}
+.hero.jp-hero-idle .hero-art__orbit,.hero.jp-hero-idle .hero-bottle-float,.hero.jp-hero-idle .hero-art__spark{animation-play-state:paused}
 .jp-reveal{opacity:0;transform:translate3d(0,22px,0) scale(.99);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .72s cubic-bezier(.2,.7,.2,1);transition-delay:var(--jp-reveal-delay,0ms)}
 .jp-reveal.jp-visible{opacity:1;transform:translate3d(0,0,0) scale(1)}
 @media(max-width:820px){.hero .hero-art{right:-25px;width:230px;height:300px;opacity:.34}}
@@ -658,7 +659,7 @@ select#ciudad:focus,select#puntoEntrega:focus{border-color:var(--oro);outline:no
 .card:hover{transform:translateY(-3px);border-color:rgba(201,162,39,.45);box-shadow:0 10px 26px rgba(0,0,0,.4)}
 @media(hover:hover) and (pointer:fine){
   .card.jp-3d-active{transform:perspective(950px) translateY(-4px) rotateX(var(--jp-tilt-x)) rotateY(var(--jp-tilt-y));border-color:rgba(232,202,98,.68);box-shadow:0 22px 40px -24px rgba(0,0,0,.95),0 0 22px rgba(201,162,39,.08)}
-  .card.jp-3d-active::before{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(circle at var(--jp-shine-x) var(--jp-shine-y),rgba(255,255,255,.13),transparent 48%);mix-blend-mode:screen}
+  .card.jp-3d-active::before{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(circle at var(--jp-shine-x) var(--jp-shine-y),rgba(255,255,255,.11),transparent 48%)}
   .card.jp-3d-active .frasco{transform:translateZ(14px)}
   .card.jp-3d-active .card-txt{transform:translateZ(7px)}
 }
@@ -2420,7 +2421,7 @@ function listaVisible(){
 }
 
 let arrActual = [], pintados = 0;
-const TANDA = 48;   /* tarjetas que se dibujan por tanda (render progresivo) */
+const TANDA = typeof window.matchMedia==="function" && window.matchMedia("(max-width: 640px)").matches ? 16 : 24; /* lotes pequeños para no bloquear el scroll */
 
 const TOP_VENTAS_NUMS = new Set(["001","005","026","039","056","091","092","096","098","100","101","118"]);
 function ES_TOP_VENTA(p){ return TOP_VENTAS_NUMS.has(String(p.num)); }
@@ -2499,7 +2500,7 @@ function observarBotonera(bar){
     observador = new IntersectionObserver(entradas => {
       if(Date.now() - navEnCurso < 1500) return;   /* no agregar tarjetas mientras se salta a Precios/Preguntas/Nosotros */
       if(entradas.some(e => e.isIntersecting)) agregarTanda();
-    }, { rootMargin: "900px 0px" });
+    }, { rootMargin: "480px 0px" });
   }
   observador.disconnect();
   observador.observe(bar);
@@ -3938,7 +3939,8 @@ function aplicarDatosExcel(){
 function activarReveladoScroll(){
   const reducido=typeof window.matchMedia==="function"&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(reducido||!("IntersectionObserver" in window)) return;
-  const secciones=Array.from(document.querySelectorAll("main > section.bloque"));
+  /* El catálogo puede ser muy alto; no se oculta ni se anima como un único bloque gigante. */
+  const secciones=Array.from(document.querySelectorAll("main > section.bloque:not(#catalogo)"));
   if(!secciones.length) return;
   const observadorRevelado=new IntersectionObserver(entradas=>{
     entradas.forEach(entrada=>{
@@ -3946,7 +3948,7 @@ function activarReveladoScroll(){
       entrada.target.classList.add("jp-visible");
       observadorRevelado.unobserve(entrada.target);
     });
-  },{threshold:.12,rootMargin:"0px 0px -5% 0px"});
+  },{threshold:0,rootMargin:"0px 0px 120px 0px"});
   secciones.forEach((seccion,i)=>{
     seccion.classList.add("jp-reveal");
     seccion.style.setProperty("--jp-reveal-delay",`${(i%3)*65}ms`);
@@ -3956,25 +3958,52 @@ function activarReveladoScroll(){
 function activarExperiencia3D(){
   const reducido=typeof window.matchMedia==="function"&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const punteroFino=typeof window.matchMedia!=="function"||window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  if(reducido||!punteroFino) return;
+  if(reducido) return;
   const hero=document.querySelector(".hero"),escena=hero&&hero.querySelector(".hero-art");
+  if(hero){
+    let heroEnVista=true;
+    const rectHero=hero.getBoundingClientRect();
+    if(typeof window.innerHeight==="number") heroEnVista=rectHero.bottom>0&&rectHero.top<window.innerHeight;
+    const actualizarEstadoHero=()=>hero.classList.toggle("jp-hero-idle",!heroEnVista||document.hidden);
+    actualizarEstadoHero();
+    if("IntersectionObserver" in window){
+      const observadorHero=new IntersectionObserver(entradas=>{
+        heroEnVista=!!(entradas[0]&&entradas[0].isIntersecting);
+        actualizarEstadoHero();
+      },{threshold:0});
+      observadorHero.observe(hero);
+    }
+    document.addEventListener("visibilitychange",actualizarEstadoHero);
+  }
+  if(!punteroFino) return;
   if(hero&&escena){
-    hero.addEventListener("pointermove",evento=>{
-      if(evento.pointerType==="touch") return;
+    let frameHero=0,posicionHero=null;
+    const aplicarInclinacionHero=()=>{
+      frameHero=0;
+      const punto=posicionHero;posicionHero=null;
+      if(!punto) return;
       const caja=hero.getBoundingClientRect();
       if(!caja.width||!caja.height) return;
-      const x=(evento.clientX-caja.left)/caja.width-.5,y=(evento.clientY-caja.top)/caja.height-.5;
+      const x=(punto.x-caja.left)/caja.width-.5,y=(punto.y-caja.top)/caja.height-.5;
       escena.style.setProperty("--jp-scene-x",`${(-y*8).toFixed(2)}deg`);
       escena.style.setProperty("--jp-scene-y",`${(x*12).toFixed(2)}deg`);
-    },{passive:true});
-    hero.addEventListener("pointerleave",()=>{
+    };
+    const reiniciarInclinacionHero=()=>{
+      if(frameHero){cancelAnimationFrame(frameHero);frameHero=0;}
+      posicionHero=null;
       escena.style.setProperty("--jp-scene-x","0deg");
       escena.style.setProperty("--jp-scene-y","0deg");
-    });
+    };
+    hero.addEventListener("pointermove",evento=>{
+      if(evento.pointerType==="touch") return;
+      posicionHero={x:evento.clientX,y:evento.clientY};
+      if(!frameHero) frameHero=requestAnimationFrame(aplicarInclinacionHero);
+    },{passive:true});
+    hero.addEventListener("pointerleave",reiniciarInclinacionHero);
   }
   const catalogo=document.getElementById("productos");
   if(!catalogo) return;
-  let tarjetaActiva=null;
+  let tarjetaActiva=null,frameTarjeta=0,posicionTarjeta=null;
   const resetTarjeta=tarjeta=>{
     if(!tarjeta) return;
     tarjeta.classList.remove("jp-3d-active");
@@ -3984,28 +4013,47 @@ function activarExperiencia3D(){
     tarjeta.style.removeProperty("--jp-shine-y");
     if(tarjetaActiva===tarjeta) tarjetaActiva=null;
   };
-  catalogo.addEventListener("pointermove",evento=>{
-    if(evento.pointerType==="touch") return;
-    const objetivo=evento.target;
-    const tarjeta=objetivo&&objetivo.closest?objetivo.closest(".card"):null;
-    if(!tarjeta||!catalogo.contains(tarjeta)){resetTarjeta(tarjetaActiva);return;}
+  const cancelarTarjetaPendiente=()=>{
+    if(frameTarjeta){cancelAnimationFrame(frameTarjeta);frameTarjeta=0;}
+    posicionTarjeta=null;
+  };
+  const aplicarInclinacionTarjeta=()=>{
+    frameTarjeta=0;
+    const punto=posicionTarjeta;posicionTarjeta=null;
+    if(!punto) return;
+    const tarjeta=punto.tarjeta;
+    if(!catalogo.contains(tarjeta)){resetTarjeta(tarjetaActiva);return;}
     if(tarjetaActiva&&tarjetaActiva!==tarjeta) resetTarjeta(tarjetaActiva);
     const caja=tarjeta.getBoundingClientRect();
     if(!caja.width||!caja.height) return;
-    const x=Math.max(0,Math.min(1,(evento.clientX-caja.left)/caja.width));
-    const y=Math.max(0,Math.min(1,(evento.clientY-caja.top)/caja.height));
+    const x=Math.max(0,Math.min(1,(punto.x-caja.left)/caja.width));
+    const y=Math.max(0,Math.min(1,(punto.y-caja.top)/caja.height));
     tarjeta.style.setProperty("--jp-tilt-x",`${((.5-y)*8).toFixed(2)}deg`);
     tarjeta.style.setProperty("--jp-tilt-y",`${((x-.5)*10).toFixed(2)}deg`);
     tarjeta.style.setProperty("--jp-shine-x",`${(x*100).toFixed(1)}%`);
     tarjeta.style.setProperty("--jp-shine-y",`${(y*100).toFixed(1)}%`);
     tarjeta.classList.add("jp-3d-active");
     tarjetaActiva=tarjeta;
+  };
+  catalogo.addEventListener("pointermove",evento=>{
+    if(evento.pointerType==="touch") return;
+    const objetivo=evento.target,tarjeta=objetivo&&objetivo.closest?objetivo.closest(".card"):null;
+    if(!tarjeta||!catalogo.contains(tarjeta)){
+      cancelarTarjetaPendiente();resetTarjeta(tarjetaActiva);return;
+    }
+    posicionTarjeta={tarjeta,x:evento.clientX,y:evento.clientY};
+    if(!frameTarjeta) frameTarjeta=requestAnimationFrame(aplicarInclinacionTarjeta);
   },{passive:true});
   catalogo.addEventListener("pointerout",evento=>{
     const objetivo=evento.target,tarjeta=objetivo&&objetivo.closest?objetivo.closest(".card"):null;
-    if(tarjeta&&(!evento.relatedTarget||!tarjeta.contains(evento.relatedTarget))) resetTarjeta(tarjeta);
+    if(tarjeta&&(!evento.relatedTarget||!tarjeta.contains(evento.relatedTarget))){
+      if(posicionTarjeta&&posicionTarjeta.tarjeta===tarjeta) cancelarTarjetaPendiente();
+      resetTarjeta(tarjeta);
+    }
   });
-  catalogo.addEventListener("pointerleave",()=>resetTarjeta(tarjetaActiva));
+  catalogo.addEventListener("pointerleave",()=>{
+    cancelarTarjetaPendiente();resetTarjeta(tarjetaActiva);
+  });
 }
 function irArriba(){ window.scrollTo({ top:0, behavior:"smooth" }); }
 
