@@ -422,7 +422,10 @@ p.conoce-ej{color:var(--oro-claro);font-size:.82rem;line-height:1.6}
   .card:hover{border-color:rgba(201,162,39,.6);transform:translateY(-3px);box-shadow:0 14px 28px -18px rgba(0,0,0,.9)}
 }
 .botonera-catalogo{display:flex;justify-content:center;margin:26px 0 8px}
+.botonera-catalogo__acciones{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}
+.botonera-catalogo__acciones .btn{min-height:42px}
 #cargarMas{min-width:240px}
+@media(max-width:520px){.botonera-catalogo{padding:0 10px}.botonera-catalogo__acciones{display:grid;grid-template-columns:minmax(0,1fr);max-width:420px;margin:0 auto}.botonera-catalogo__acciones .btn{width:100%;min-width:0}}
 .frasco{
   position:relative;display:flex;align-items:center;justify-content:center;
   min-height:196px;padding:18px 0 12px;background:linear-gradient(180deg,#1a1a1a,#121212);border-bottom:1px solid #232323;
@@ -515,7 +518,15 @@ p.conoce-ej{color:var(--oro-claro);font-size:.82rem;line-height:1.6}
 .med-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#a6821c,var(--oro))}
 .btn-duda-wa{display:block;margin:8px auto 0;text-align:center;font-size:.77rem;font-weight:700;color:var(--oro);text-decoration:none;padding:8px 12px;border-radius:9px;border:1px solid rgba(201,162,39,.32);background:rgba(201,162,39,.06);transition:background .2s,border-color .2s}
 .btn-duda-wa:hover{background:rgba(201,162,39,.14);border-color:var(--oro)}
-@media(max-width:520px){.medidor-aroma{grid-template-columns:1fr;gap:8px}}
+.modal-similares{margin-top:14px;padding-top:12px;border-top:1px solid #262218}
+.modal-similares-titulo{font-size:.73rem;font-weight:800;color:#e7d9b0;margin:0 0 8px}
+.modal-similares-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.modal-sim-btn{min-width:0;min-height:54px;padding:8px;border:1px solid #2d281a;border-radius:9px;background:#151515;color:#f3efe6;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.modal-sim-btn:hover,.modal-sim-btn:focus-visible{border-color:var(--oro);background:#1e1b13}
+.modal-sim-btn:focus-visible{outline:2px solid rgba(201,162,39,.55);outline-offset:2px}
+.modal-sim-btn b{display:block;overflow:hidden;color:#fff;font-size:.7rem;line-height:1.25;text-overflow:ellipsis;white-space:nowrap}
+.modal-sim-btn span{display:block;overflow:hidden;margin-top:3px;color:#a8a090;font-size:.64rem;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:520px){.medidor-aroma{grid-template-columns:1fr;gap:8px}.modal-similares-grid{grid-template-columns:1fr}.modal-sim-btn{min-height:48px}}
 
 /* ---------- CARRITO ---------- */
 .panel-lateral{
@@ -2850,7 +2861,9 @@ function actualizarCuenta(){
 function actualizarBotonera(){
   const cont = document.getElementById("productos");
   let bar = document.getElementById("botoneraCatalogo");
-  if(pintados >= arrActual.length){ if(bar) bar.remove(); return; }
+  const rest = arrActual.length - pintados;
+  const mostrarVolver = arrActual.length > 12;
+  if(rest <= 0 && !mostrarVolver){ if(bar) bar.remove(); return; }
   if(!bar){
     bar = document.createElement("div");
     bar.id = "botoneraCatalogo";
@@ -2858,9 +2871,11 @@ function actualizarBotonera(){
     cont.insertAdjacentElement("afterend", bar);
     observarBotonera(bar);
   }
-  const rest = arrActual.length - pintados;
-  bar.innerHTML = `<button class="btn btn-fantasma" id="cargarMas">Ver más fragancias (${rest.toLocaleString("es-EC")} restantes)</button>`;
-  document.getElementById("cargarMas").onclick = () => agregarTanda();
+  const btnMas = rest > 0 ? `<button type="button" class="btn btn-fantasma" id="cargarMas">Ver más fragancias (${rest.toLocaleString("es-EC")} restantes)</button>` : "";
+  const btnArriba = mostrarVolver ? `<button type="button" class="btn btn-fantasma" id="volverFiltros" onclick="irASeccion('catalogo')" aria-label="Volver a la búsqueda y los filtros">↑ Volver a filtros</button>` : "";
+  bar.innerHTML = `<div class="botonera-catalogo__acciones">${btnMas}${btnArriba}</div>`;
+  const cargarMas = document.getElementById("cargarMas");
+  if(cargarMas) cargarMas.onclick = () => agregarTanda();
 }
 
 let observador = null;
@@ -3032,6 +3047,30 @@ document.addEventListener("keydown", e => {
    ===================================================================== */
 let productoActual = null;
 
+function raizFamiliaAroma(palabra){
+  const w=norm(palabra||"");
+  return w.length>5?w.replace(/[ao]$/g,""):w;
+}
+function aromasParecidosHTML(producto,ficha){
+  const familiaBase=norm(ficha.fam||"");
+  const palabrasFamilia=familiaBase.split(/\s+/).filter(w=>w.length>3);
+  const palabrasNotas=new Set(norm(ficha.notas||"").split(/[^a-z0-9]+/).filter(w=>w.length>3));
+  const similares=CATALOGO.filter(x=>x.id!==producto.id&&x.g===producto.g).map(x=>{
+    const fx=fichaDe(x),familia=norm(fx.fam||""),palabrasCandidatas=familia.split(/\s+/).filter(Boolean);
+    const familiaCompartida=palabrasFamilia.filter(w=>palabrasCandidatas.some(c=>raizFamiliaAroma(c)===raizFamiliaAroma(w))).length;
+    const notasCandidatas=new Set(norm(fx.notas||"").split(/[^a-z0-9]+/).filter(w=>w.length>3));
+    const notasCompartidas=Array.from(palabrasNotas).filter(w=>notasCandidatas.has(w)).length;
+    const mismaFamilia=familiaBase&&familia===familiaBase;
+    const puntaje=(mismaFamilia?100:0)+(familiaCompartida*20)+(Math.min(notasCompartidas,5)*2)+(ES_TOP_VENTA(x)?1:0);
+    return{x,fx,puntaje};
+  }).sort((a,b)=>b.puntaje-a.puntaje||a.x.n.localeCompare(b.x.n,"es")).slice(0,3);
+  if(!similares.length) return "";
+  return `<section class="modal-similares" aria-label="Aromas parecidos para combinar">
+    <p class="modal-similares-titulo">✨ Combina con aromas parecidos (2–3 del mismo tamaño = ${CONFIG.descuentoCombo15}% OFF)</p>
+    <div class="modal-similares-grid">${similares.map(s=>`<button type="button" class="modal-sim-btn" onclick="abrirProducto(${s.x.id})"><b>${esc(s.x.n)}</b><span>${esc(s.fx.fam||TAG[s.x.g])}</span></button>`).join("")}</div>
+  </section>`;
+}
+
 function abrirProducto(id){
   const p = CATALOGO.find(x => x.id === id);
   if(!p) return;
@@ -3116,6 +3155,7 @@ function abrirProducto(id){
       <button class="btn-agregar" id="btnAgregarModal" aria-describedby="modalSubtotalInfo" onclick="agregarDesdeModal()">🛒 Agregar a mi pedido</button>
       <p class="modal-garantia">🛡️ Cambio gratis el mismo día si llega dañado · Pagas al confirmar (transferencia, Deuna! o efectivo)</p>
       <a class="btn-duda-wa" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Hola, me interesa ' + p.n + '. ¿Me recomiendan qué tamaño llevar o con qué aroma combinarlo?')}" target="_blank" rel="noopener noreferrer">💬 ¿Dudas con este aroma? Preguntar por WhatsApp</a>
+      ${aromasParecidosHTML(p,f)}
     </div>`;
   actualizarResumenModal();
   document.getElementById("overlayProducto").classList.add("abierto");
