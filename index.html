@@ -642,6 +642,10 @@ select#ciudad:focus,select#puntoEntrega:focus{border-color:var(--oro);outline:no
 .regalo-box{margin:10px 0 6px;padding:10px 12px;background:#151515;border:1px solid #2b2616;border-radius:10px}
 .regalo-check{display:flex;align-items:center;gap:8px;font-size:.78rem;color:#f3efe6;cursor:pointer;font-weight:700}
 .regalo-check input{accent-color:#c9a227;width:16px;height:16px;flex:0 0 16px}
+.regalo-plantillas{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.regalo-tpl{background:#1d1a12;border:1px solid #3c3219;color:#e7d9b0;border-radius:99px;padding:6px 10px;min-height:32px;font-size:.69rem;font-weight:700;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.regalo-tpl:hover,.regalo-tpl:focus-visible{border-color:var(--oro);color:#fff;background:#282113}
+.regalo-tpl:focus-visible{outline:2px solid rgba(201,162,39,.55);outline-offset:2px}
 .regalo-nota{width:100%;margin-top:8px;background:#0e0e0e;border:1px solid #333;border-radius:8px;color:#fff;padding:8px 10px;font:inherit;font-size:.76rem}
 .regalo-tamano{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px;margin-top:9px;color:#e8ca62;font-size:.72rem;font-weight:700}
 .regalo-tamano output{color:#fff;font-variant-numeric:tabular-nums}
@@ -1261,13 +1265,14 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
           <button class="chip-filtro" data-f="fav" id="btnFiltroFav" aria-pressed="false" onclick="setFiltro('fav',this)">❤️ Favoritos <span id="cuentaFavs" aria-live="polite"></span></button>
         </div>
 
-        <p class="filtros-titulo">Filtra por clima u ocasión</p>
-        <div class="filtros filtro-uso" id="filtrosUso" role="group" aria-label="Filtrar por clima u ocasión">
+        <p class="filtros-titulo">Filtra por clima, ocasión o regalo</p>
+        <div class="filtros filtro-uso" id="filtrosUso" role="group" aria-label="Filtrar por clima, ocasión o regalo">
           <button class="chip-filtro" data-uso="todos" aria-pressed="true" onclick="setFiltroUso('todos',this)">Todos los usos</button>
           <button class="chip-filtro" data-uso="calor" aria-pressed="false" onclick="setFiltroUso('calor',this)">☀️ Calor / Diario</button>
           <button class="chip-filtro" data-uso="noche" aria-pressed="false" onclick="setFiltroUso('noche',this)">🌙 Noche / Fiesta / Citas</button>
           <button class="chip-filtro" data-uso="oficina" aria-pressed="false" onclick="setFiltroUso('oficina',this)">💼 Oficina / Elegante</button>
           <button class="chip-filtro" data-uso="dulce" aria-pressed="false" onclick="setFiltroUso('dulce',this)">🍬 Dulces / Gourmand</button>
+          <button class="chip-filtro" data-uso="regalo" aria-pressed="false" onclick="setFiltroUso('regalo',this)">🎁 Ideales para regalo</button>
         </div>
       </div>
     </div>
@@ -1991,6 +1996,10 @@ const CLAVES_FILTRO_USO={
 };
 const CLAVES_INTENSAS_OFICINA=["gourmand","vainilla","caramelo","algodon de azucar","praline","miel","tonka","cacao","chocolate","oud","cuero","tabaco","incienso","ambar","resina"];
 function coincideFiltroUso(perfume,filtro){
+  if(filtro==="regalo"){
+    const ficha=fichaDe(perfume),blob=norm([ficha.fam||"",ficha.notas||""].join(" "));
+    return ES_TOP_VENTA(perfume)||/vainilla|floral|frutal|ambar|praline|rosa|coco|caramelo|bergamota/.test(blob);
+  }
   const claves=CLAVES_FILTRO_USO[filtro];
   if(!claves) return true;
   const ficha=fichaDe(perfume),blob=norm([ficha.fam||"",ficha.notas||""].join(" "));
@@ -2007,6 +2016,11 @@ const LS_PUNTO_ENTREGA = "jp_punto_entrega_v1";
 const LS_ES_REGALO = "jp_es_regalo_v1";
 const LS_NOTA_REGALO = "jp_nota_regalo_v1";
 const DEDICATORIA_PREVIEW_DEFAULT = "Con mucho cariño para ti. Que este aroma te acompañe en cada momento especial.";
+const PLANTILLAS_DEDICATORIA = [
+  {etiqueta:"🎄 Feliz Navidad", texto:"¡Feliz Navidad! Que este aroma te acompañe en cada momento especial."},
+  {etiqueta:"🎁 Cumpleaños", texto:"¡Feliz cumpleaños! Disfruta esta fragancia pensada para ti."},
+  {etiqueta:"💛 Con cariño", texto:"Con mucho cariño para ti. Un detalle especial de JESÚS PARFUM."}
+];
 const LS_BANNER  = "jp_banner_v1";
 const PUNTOS_ENTREGA_GUAYAQUIL = ["San Marino","Policentro","CityMall","Riocentro Ceibos","Mall del Sur","Riocentro Sur","Albán Borja"];
 
@@ -3028,11 +3042,17 @@ function toggleRegaloPedido(chk){
   const box = chk.closest(".regalo-box");
   if(!box) return;
   let campo = box.querySelector(".regalo-nota");
+  let plantillas = box.querySelector(".regalo-plantillas");
   let tarjeta = box.querySelector(".tarjeta-regalo-composer");
   if(esRegaloPedido){
+    if(!plantillas){
+      plantillas=crearPlantillasRegalo();
+      box.appendChild(plantillas);
+    }
     if(!campo){
       campo = document.createElement("input");
       campo.type = "text";
+      campo.id = "inpNotaRegalo";
       campo.className = "regalo-nota";
       campo.maxLength = 120;
       campo.setAttribute("aria-label","Dedicatoria para el regalo (opcional)");
@@ -3043,6 +3063,7 @@ function toggleRegaloPedido(chk){
     }
     if(!tarjeta) box.appendChild(crearVistaPreviaRegalo());
   }else{
+    if(plantillas) plantillas.remove();
     if(campo) campo.remove();
     if(tarjeta) tarjeta.remove();
   }
@@ -3053,6 +3074,37 @@ function setNotaRegalo(inp){
   const preview = document.getElementById("previewDedicatoriaTxt");
   if(preview) preview.textContent = notaRegaloPedido.trim() || DEDICATORIA_PREVIEW_DEFAULT;
   guardar();
+}
+function aplicarPlantillaRegalo(texto){
+  const nota=String(texto||"").replace(/\s+/g," ").slice(0,120);
+  const campo=document.getElementById("inpNotaRegalo");
+  if(campo){
+    campo.value=nota;
+    setNotaRegalo(campo);
+    return;
+  }
+  notaRegaloPedido=nota;
+  const preview=document.getElementById("previewDedicatoriaTxt");
+  if(preview) preview.textContent=notaRegaloPedido.trim()||DEDICATORIA_PREVIEW_DEFAULT;
+  guardar();
+}
+function plantillasRegaloHTML(){
+  return `<div class="regalo-plantillas" role="group" aria-label="Dedicatorias rápidas">${PLANTILLAS_DEDICATORIA.map(p=>`<button type="button" class="regalo-tpl" data-texto="${esc(p.texto)}" onclick="aplicarPlantillaRegalo(this.dataset.texto)">${esc(p.etiqueta)}</button>`).join("")}</div>`;
+}
+function crearPlantillasRegalo(){
+  const grupo=document.createElement("div");
+  grupo.className="regalo-plantillas";
+  grupo.setAttribute("role","group");
+  grupo.setAttribute("aria-label","Dedicatorias rápidas");
+  PLANTILLAS_DEDICATORIA.forEach(p=>{
+    const boton=document.createElement("button");
+    boton.type="button";
+    boton.className="regalo-tpl";
+    boton.textContent=p.etiqueta;
+    boton.addEventListener("click",()=>aplicarPlantillaRegalo(p.texto));
+    grupo.appendChild(boton);
+  });
+  return grupo;
 }
 function tamanoFuenteDedicatoriaCqw(){
   return `${(tamanoFuenteDedicatoria/15).toFixed(2)}cqw`;
@@ -3232,7 +3284,7 @@ function renderCarrito(){
     ${genAlEnviar ? `<p class="desc" style="margin:8px 0 0"><span>🎁 Al enviar se incluirá un código para tu cliente</span><button class="btn-mini" onclick="quitarGen()">Quitar</button></p>` : ""}
     <div class="regalo-box">
       <label class="regalo-check"><input type="checkbox" id="chkRegaloPedido" ${esRegaloPedido ? "checked" : ""} onchange="toggleRegaloPedido(this)"> 🎁 ¿Es para regalo? (coordinamos la presentación)</label>
-      ${esRegaloPedido ? `<input type="text" class="regalo-nota" maxlength="120" aria-label="Dedicatoria para el regalo (opcional)" placeholder="Dedicatoria corta (opcional)" value="${esc(notaRegaloPedido)}" oninput="setNotaRegalo(this)">
+      ${esRegaloPedido ? `${plantillasRegaloHTML()}<input type="text" id="inpNotaRegalo" class="regalo-nota" maxlength="120" aria-label="Dedicatoria para el regalo (opcional)" placeholder="Dedicatoria corta (opcional)" value="${esc(notaRegaloPedido)}" oninput="setNotaRegalo(this)">
       <div class="tarjeta-regalo-composer">
         ${controlTamanoDedicatoriaHTML()}
         <div class="tarjeta-regalo-preview" style="--tr-font-size:${tamanoFuenteDedicatoriaCqw()}" role="group" aria-label="Vista previa de tarjeta de dedicatoria">
