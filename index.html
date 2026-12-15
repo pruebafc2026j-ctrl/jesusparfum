@@ -881,9 +881,75 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
   .reco-panel{padding:10px}
 }
 
+
+/* ---------- AMBIENTE NAVIDEÑO ---------- */
+.jp-navidad{position:fixed;inset:0;z-index:25;overflow:hidden;pointer-events:none}
+.jp-navidad__copo{position:absolute;top:-12vh;left:var(--jp-x);display:block;color:#f4f8ff;font-family:"Segoe UI Symbol","Apple Symbols",sans-serif;font-size:var(--jp-size);line-height:1;text-shadow:0 0 10px rgba(219,239,255,.48);opacity:var(--jp-opacity,.72);animation:jpNavidadCaer var(--jp-duration) linear var(--jp-delay) infinite}
+@keyframes jpNavidadCaer{from{transform:translate3d(0,-8vh,0) rotate(0deg)}to{transform:translate3d(var(--jp-drift),114vh,0) rotate(360deg)}}
+.jp-navidad__reno{position:absolute;bottom:18px;width:clamp(58px,7vw,88px);height:auto;opacity:.9;filter:drop-shadow(0 6px 12px rgba(0,0,0,.55));transform-origin:center bottom;animation:jpNavidadMecer 4.8s ease-in-out infinite}
+.jp-navidad__reno--izq{left:clamp(8px,2vw,26px)}
+.jp-navidad__reno--der{right:clamp(8px,2vw,26px);transform:scaleX(-1);animation-name:jpNavidadMecerEspejo;animation-delay:-2.4s}
+@keyframes jpNavidadMecer{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}
+@keyframes jpNavidadMecerEspejo{0%,100%{transform:scaleX(-1) translateY(0) rotate(-1deg)}50%{transform:scaleX(-1) translateY(-4px) rotate(1deg)}}
+@media(max-width:860px){.jp-navidad__reno{width:56px;bottom:12px}.jp-navidad__reno--izq{left:7px}.jp-navidad__reno--der{right:7px;bottom:78px}}
+@media(max-width:520px){.jp-navidad__copo:nth-of-type(even){display:none}}
+@media(max-width:380px){.jp-navidad__reno{width:48px;opacity:.78}.jp-navidad__reno--der{bottom:76px}}
+@media(prefers-reduced-motion:reduce){.jp-navidad__copo,.jp-navidad__reno{animation:none!important}.jp-navidad__copo{top:var(--jp-y);transform:none!important}}
+
 </style>
 </head>
 <body>
+
+<div class="jp-navidad" aria-hidden="true">
+  <span class="jp-navidad__copo" style="--jp-x:4%;--jp-y:9vh;--jp-size:13px;--jp-duration:18s;--jp-delay:-7s;--jp-drift:28px;--jp-opacity:.68">❄</span>
+  <span class="jp-navidad__copo" style="--jp-x:11%;--jp-y:34vh;--jp-size:9px;--jp-duration:23s;--jp-delay:-15s;--jp-drift:-22px;--jp-opacity:.58">❄</span>
+  <span class="jp-navidad__copo" style="--jp-x:18%;--jp-y:72vh;--jp-size:15px;--jp-duration:20s;--jp-delay:-4s;--jp-drift:34px;--jp-opacity:.74">❄</span>
+  <span class="jp-navidad__copo" style="--jp-x:26%;--jp-y:18vh;--jp-size:10px;--jp-duration:25s;--jp-delay:-20s;--jp-drift:-18px;--jp-opacity:.54">❄</span>
+  <span class="jp-navidad__copo" style="--jp-x:34%;--jp-y:57vh;--jp-size:12px;--jp-duration:19s;--jp-delay:-11s;--jp-drift:24px;--jp-opacity:.7">❄</span>
+  <span class="jp-navidad__copo" style="--jp-x:42%;--jp-y:28vh;--jp-size:8px;--jp-duration:24s;--jp-delay:-3s;--jp-drift:16px;--jp-opacity:.5">❄</span>
+  <span class="jp-navidad__copo" style="--jp-x:49%;--jp-y:83vh;--jp-size:14px;--jp-duration:21s;--jp-delay:-17s;--jp-drift:-30px;--jp-opacity:.68">❄</span>
+  <span class="jp-navidad__copo" style="--jp-x:57%;--jp-y:43vh;--jp-size:10px;--jp-duration:26s;--jp-delay:-9s;--jp-drift:21px;--jp-opacity:.56">❄</span>
+  <span class="jp-navidad__copo" style="--jp-x:64%;--jp-y:12vh;--jp-size:13px;--jp-duration:18s;--jp-delay:-13s;--jp-drift:-26px;--jp-opacity:.7">❄</span>
+  <span class="jp-navidad__copo" style="--jp-x:71%;--jp-y:66vh;--jp-size:9px;--jp-duration:23s;--jp-delay:-5s;--jp-drift:30px;--jp-opacity:.52">❄</span>
+  <span class="jp-navidad__copo" style="--jp-x:79%;--jp-y:25vh;--jp-size:15px;--jp-duration:20s;--jp-delay:-18s;--jp-drift:-20px;--jp-opacity:.73">❄</span>
+  <span class="jp-navidad__copo" style="--jp-x:86%;--jp-y:51vh;--jp-size:10px;--jp-duration:25s;--jp-delay:-10s;--jp-drift:25px;--jp-opacity:.57">❄</span>
+  <span class="jp-navidad__copo" style="--jp-x:93%;--jp-y:77vh;--jp-size:12px;--jp-duration:19s;--jp-delay:-2s;--jp-drift:-24px;--jp-opacity:.66">❄</span>
+  <span class="jp-navidad__copo" style="--jp-x:97%;--jp-y:39vh;--jp-size:8px;--jp-duration:22s;--jp-delay:-16s;--jp-drift:18px;--jp-opacity:.5">❄</span>
+
+  <svg class="jp-navidad__reno jp-navidad__reno--izq" viewBox="0 0 140 140" focusable="false">
+    <g fill="none" stroke="#d1ad67" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M53 49C43 37 36 25 34 8M42 37 25 32 17 20M42 37 25 44 10 42M87 49C97 37 104 25 106 8M98 37 115 32 123 20M98 37 115 44 130 42"/>
+    </g>
+    <path d="M47 55C32 43 23 45 18 54c8 10 17 14 29 12Zm46 0c15-12 24-10 29-1-8 10-17 14-29 12Z" fill="#83502f" stroke="#d4b474" stroke-width="2"/>
+    <path d="M47 55c-8-6-13-6-17-3 5 6 9 8 16 9Zm46 0c8-6 13-6 17-3-5 6-9 8-16 9Z" fill="#c88672"/>
+    <path d="M47 48c6-7 15-9 23-3 8-6 17-4 23 3 11 11 13 28 8 43-5 14-16 25-31 32-15-7-26-18-31-32-5-15-3-32 8-43Z" fill="#744322" stroke="#d4b474" stroke-width="2.5"/>
+    <path d="M52 69c3-3 7-3 10 0m16 0c3-3 7-3 10 0" fill="none" stroke="#3c2117" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="58" cy="70" r="2.2" fill="#f5e9cf"/><circle cx="82" cy="70" r="2.2" fill="#f5e9cf"/>
+    <path d="M51 80c4-9 11-14 19-14s15 5 19 14c-1 13-8 22-19 22s-18-9-19-22Z" fill="#ddbd8d" stroke="#a77d4b" stroke-width="1.5"/>
+    <ellipse cx="70" cy="82" rx="8" ry="6.5" fill="#c84443" stroke="#f18779" stroke-width="1.5"/><ellipse cx="67" cy="80" rx="2.2" ry="1.4" fill="#ffe4d8"/>
+    <path d="M44 102q26 14 52 0l-5 15q-21 13-42 0Z" fill="#276a4c" stroke="#9fc49a" stroke-width="2"/>
+    <path d="M51 108q19 10 38 0" fill="none" stroke="#cb4545" stroke-width="3" stroke-linecap="round"/>
+    <path d="m86 116 8 2-5 7-8-2Z" fill="#276a4c" stroke="#9fc49a" stroke-width="1.5"/>
+    <circle cx="70" cy="122" r="3.5" fill="#e8ca62" stroke="#fff0b8" stroke-width="1"/>
+  </svg>
+
+  <svg class="jp-navidad__reno jp-navidad__reno--der" viewBox="0 0 140 140" focusable="false">
+    <g fill="none" stroke="#d1ad67" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M53 49C43 37 36 25 34 8M42 37 25 32 17 20M42 37 25 44 10 42M87 49C97 37 104 25 106 8M98 37 115 32 123 20M98 37 115 44 130 42"/>
+    </g>
+    <path d="M47 55C32 43 23 45 18 54c8 10 17 14 29 12Zm46 0c15-12 24-10 29-1-8 10-17 14-29 12Z" fill="#83502f" stroke="#d4b474" stroke-width="2"/>
+    <path d="M47 55c-8-6-13-6-17-3 5 6 9 8 16 9Zm46 0c8-6 13-6 17-3-5 6-9 8-16 9Z" fill="#c88672"/>
+    <path d="M47 48c6-7 15-9 23-3 8-6 17-4 23 3 11 11 13 28 8 43-5 14-16 25-31 32-15-7-26-18-31-32-5-15-3-32 8-43Z" fill="#744322" stroke="#d4b474" stroke-width="2.5"/>
+    <path d="M52 69c3-3 7-3 10 0m16 0c3-3 7-3 10 0" fill="none" stroke="#3c2117" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="58" cy="70" r="2.2" fill="#f5e9cf"/><circle cx="82" cy="70" r="2.2" fill="#f5e9cf"/>
+    <path d="M51 80c4-9 11-14 19-14s15 5 19 14c-1 13-8 22-19 22s-18-9-19-22Z" fill="#ddbd8d" stroke="#a77d4b" stroke-width="1.5"/>
+    <ellipse cx="70" cy="82" rx="8" ry="6.5" fill="#c84443" stroke="#f18779" stroke-width="1.5"/><ellipse cx="67" cy="80" rx="2.2" ry="1.4" fill="#ffe4d8"/>
+    <path d="M44 102q26 14 52 0l-5 15q-21 13-42 0Z" fill="#276a4c" stroke="#9fc49a" stroke-width="2"/>
+    <path d="M51 108q19 10 38 0" fill="none" stroke="#cb4545" stroke-width="3" stroke-linecap="round"/>
+    <path d="m86 116 8 2-5 7-8-2Z" fill="#276a4c" stroke="#9fc49a" stroke-width="1.5"/>
+    <circle cx="70" cy="122" r="3.5" fill="#e8ca62" stroke="#fff0b8" stroke-width="1"/>
+  </svg>
+</div>
 
 <a class="saltar" href="#catalogo">Saltar al catálogo</a>
 
