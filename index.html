@@ -560,6 +560,10 @@ p.conoce-ej{color:var(--oro-claro);font-size:.82rem;line-height:1.6}
 .lista-totales .tot{font-size:1.05rem;font-weight:900;color:var(--oro);border-top:1px solid var(--linea);margin-top:6px;padding-top:10px}
 select#ciudad,select#puntoEntrega{width:100%;padding:11px;border-radius:9px;border:1.5px solid #2c2c2c;background:#161616;color:#fff;font-size:.83rem;margin-bottom:6px}
 select#ciudad:focus,select#puntoEntrega:focus{border-color:var(--oro);outline:none}
+.campo-error{border-color:#ff6b6b!important;box-shadow:0 0 0 2px rgba(255,107,107,.25)}
+.err-inline{display:block;margin-top:5px;font-size:.73rem;font-weight:700;color:#ff8a8a}
+.err-inline[hidden]{display:none!important}
+.entrega-estimada{margin:7px 0 12px;padding:8px 10px;border-radius:8px;background:#131613;border:1px solid #263226;color:#cde4cd;font-size:.74rem;line-height:1.45}
 .nota-corta{font-size:.7rem;color:var(--tenue);margin-bottom:12px;display:block}
 .btn-confirmar{width:100%;background:var(--verde);color:#04331a;border:0;padding:15px;border-radius:12px;font-weight:900;font-size:.92rem;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn-confirmar:hover{filter:brightness(1.07)}
@@ -3742,11 +3746,13 @@ function renderCarrito(){
       <option value="guayaquil"${ciudadActual === "guayaquil" ? " selected" : ""}>Guayaquil (centros comerciales) — ${dinero(CONFIG.envio.guayaquil)} · gratis desde ${dinero(CONFIG.envioGratisDesde)}</option>
       <option value="provincia"${ciudadActual === "provincia" ? " selected" : ""}>Otra provincia (Servientrega) — ${dinero(CONFIG.envio.provincia)} · tarifa fija</option>
     </select>
+    <div class="entrega-estimada" role="note">${soloGuayaquil ? "📅 <b>Entrega estimada:</b> coordinamos hoy o el siguiente día hábil (Lun–Sáb) en el centro comercial elegido." : "📅 <b>Entrega estimada Servientrega:</b> 24 a 48 horas laborables con número de guía."}</div>
     ${soloGuayaquil ? `<label for="puntoEntrega" class="etiqueta-sel">Punto de entrega acordado</label>
-    <select id="puntoEntrega" onchange="guardar();renderCarrito()" required aria-required="true">
+    <select id="puntoEntrega" onchange="guardar();renderCarrito()" required aria-required="true" aria-describedby="errPuntoEntrega">
       <option value=""${c.puntoEntrega ? "" : " selected"}>Selecciona un centro comercial</option>
       ${PUNTOS_ENTREGA_GUAYAQUIL.map(p => `<option value="${esc(p)}"${c.puntoEntrega === p ? " selected" : ""}>${esc(p)}</option>`).join("")}
     </select>
+    <span class="err-inline" id="errPuntoEntrega" hidden role="alert" aria-live="assertive">⚠️ Elige uno de los 7 centros comerciales para coordinar tu entrega.</span>
     <span class="nota-corta">Elige el punto donde coordinaremos la entrega, por ejemplo Albán Borja.</span>` : ""}
     <span class="nota-corta">${soloGuayaquil ? `Envío gratis desde ${dinero(CONFIG.envioGratisDesde)} después del descuento, solo en Guayaquil.` : `Envío provincial fijo: ${dinero(CONFIG.envio.provincia)} por Servientrega; no aplica envío gratis.`}</span>
     ${genAlEnviar ? `<p class="desc" style="margin:8px 0 0"><span>🎁 Al enviar se incluirá un código para tu cliente</span><button class="btn-mini" onclick="quitarGen()">Quitar</button></p>` : ""}
@@ -3855,9 +3861,20 @@ function validarPuntoGuayaquil(){
   const ciudad = document.getElementById("ciudad");
   if(!ciudad || ciudad.value !== "guayaquil") return true;
   const selector = document.getElementById("puntoEntrega");
-  if(selector && PUNTOS_ENTREGA_GUAYAQUIL.includes(selector.value)) return true;
-  toast("Selecciona el punto de entrega acordado para Guayaquil.");
-  if(selector) selector.focus();
+  const error = document.getElementById("errPuntoEntrega");
+  if(selector && PUNTOS_ENTREGA_GUAYAQUIL.includes(selector.value)){
+    selector.classList.remove("campo-error");
+    selector.setAttribute("aria-invalid","false");
+    if(error) error.hidden = true;
+    return true;
+  }
+  if(error) error.hidden = false;
+  if(selector){
+    selector.classList.add("campo-error");
+    selector.setAttribute("aria-invalid","true");
+    selector.scrollIntoView({behavior:"smooth",block:"center"});
+    try{ selector.focus({preventScroll:true}); }catch(e){ selector.focus(); }
+  }
   return false;
 }
 function enviarWhatsApp(){
