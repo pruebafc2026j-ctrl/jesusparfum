@@ -404,6 +404,7 @@ p.conoce-ej{color:var(--oro-claro);font-size:.82rem;line-height:1.6}
 .filtros{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .chip-filtro{background:var(--panel2);color:#cfcac2;border:1px solid var(--linea);padding:8px 16px;border-radius:99px;font-weight:700;font-size:.79rem;transition:.18s}
 .chip-filtro:hover{border-color:var(--oro);color:var(--oro)}
+.chip-cnt{opacity:.75;font-weight:600;font-size:.82em;margin-left:3px}
 .chip-filtro[aria-pressed="true"]{background:var(--oro);color:#1a1400;border-color:var(--oro)}
 .barra-resultados{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 16px}
 #cuenta{color:var(--tenue);font-size:.82rem}
@@ -1553,9 +1554,10 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       <div class="barra-resultados">
         <p id="cuenta" aria-live="polite"></p>
         <select id="orden" aria-label="Ordenar resultados">
+          <option value="top">Ordenar: Más vendidos primero</option>
           <option value="az">Ordenar: A → Z</option>
           <option value="za">Ordenar: Z → A</option>
-          <option value="precio">Menor precio primero</option>
+          <option value="familia">Ordenar: Por familia olfativa</option>
         </select>
       </div>
       <div class="grid" id="productos"></div>
@@ -2800,9 +2802,10 @@ function listaVisible(){
     }
   }
   const orden = document.getElementById("orden").value;
-  if(orden === "az") arr.sort((a,b) => a.n.localeCompare(b.n,"es"));
-  if(orden === "za") arr.sort((a,b) => b.n.localeCompare(a.n,"es"));
-  if(orden === "precio") arr.sort((a,b) => CONFIG.precios["30"] - CONFIG.precios["30"]);
+  if(orden === "top") arr.sort((a,b) => (ES_TOP_VENTA(b)?1:0) - (ES_TOP_VENTA(a)?1:0) || a.n.localeCompare(b.n,"es"));
+  else if(orden === "az") arr.sort((a,b) => a.n.localeCompare(b.n,"es"));
+  else if(orden === "za") arr.sort((a,b) => b.n.localeCompare(a.n,"es"));
+  else if(orden === "familia") arr.sort((a,b) => ((fichaDe(a).fam||"zzz").localeCompare(fichaDe(b).fam||"zzz","es")) || a.n.localeCompare(b.n,"es"));
   return arr;
 }
 
@@ -2945,8 +2948,28 @@ function agregarTanda(){
   actualizarBotonera();
 }
 
+function actualizarConteosFiltros(){
+  const cont = document.getElementById("filtrosGenero");
+  if(!cont || !Array.isArray(CATALOGO)) return;
+  const baseUso = CATALOGO.filter(p => filtroUsoActual === "todos" || coincideFiltroUso(p, filtroUsoActual));
+  const map = {
+    todos: baseUso.length,
+    f: baseUso.filter(p => p.g === "f").length,
+    m: baseUso.filter(p => p.g === "m").length,
+    u: baseUso.filter(p => p.g === "u").length,
+    top: baseUso.filter(p => ES_TOP_VENTA(p)).length
+  };
+  Object.entries(map).forEach(([k, n]) => {
+    const btn = cont.querySelector(`.chip-filtro[data-f="${k}"]`);
+    if(!btn) return;
+    let sp = btn.querySelector(".chip-cnt");
+    if(!sp){ sp = document.createElement("span"); sp.className = "chip-cnt"; btn.appendChild(sp); }
+    sp.textContent = `(${n})`;
+  });
+}
 function pintarCatalogo(){
   numCatEl();
+  actualizarConteosFiltros();
   arrActual = listaVisible();
   pintados = 0;
   const cont = document.getElementById("productos");
