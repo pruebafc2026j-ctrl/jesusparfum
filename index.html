@@ -584,6 +584,17 @@ select#ciudad:focus,select#puntoEntrega:focus{border-color:var(--oro);outline:no
 .tiktok-manual button,.tiktok-manual a{min-height:40px;display:flex;align-items:center;justify-content:center;padding:8px;border:1px solid #414141;border-radius:8px;background:#222;color:#fff;font:inherit;font-size:.73rem;font-weight:800;text-decoration:none}
 .tiktok-manual a{color:#e8ca62}
 .vacio{text-align:center;color:#6f6b64;padding:44px 10px;font-size:.86rem}
+.vacio-acciones{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 10px}
+.vacio-acciones .btn{min-height:38px}
+.vacio-sugs{margin-top:14px;text-align:left;border-top:1px solid #242118;padding-top:12px}
+.vacio-sugs-titulo{font-size:.73rem;font-weight:800;color:#e7d9b0;margin:0 0 8px}
+.vacio-sug-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;background:#141414;border:1px solid #262218;border-radius:9px;margin-bottom:6px}
+.vacio-sug-info{min-width:0;flex:1}
+.vacio-sug-info b{display:block;font-size:.74rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vacio-sug-info span{display:block;font-size:.66rem;color:#a8a090;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vacio-sug-btn{background:#211c10;border:1px solid var(--oro);color:#f4df9b;border-radius:7px;padding:6px 10px;font-size:.7rem;font-weight:800;cursor:pointer;white-space:nowrap}
+.vacio-sug-btn:hover,.vacio-sug-btn:focus-visible{background:var(--oro);color:#111}
+.vacio-sug-btn:focus-visible{outline:2px solid rgba(201,162,39,.55);outline-offset:2px}
 .vacio span{display:block;font-size:2rem;margin-bottom:10px;opacity:.5}
 
 /* ---------- TOAST ---------- */
@@ -1585,7 +1596,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       </div>
     </div>
     <div class="pagos-locales" aria-label="Métodos de pago aceptados">
-        <span><b>💳 Pagos locales por WhatsApp:</b> Transferencia (Banco Pichincha, Banco Guayaquil, Produbanco), DeUna! y efectivo en centros comerciales de Guayaquil.</span>
+        <span><b>💳 Pagos locales por WhatsApp:</b> Transferencia (Banco Pichincha, Banco Guayaquil, Banco del Pacífico), Deuna! y efectivo en centros comerciales de Guayaquil.</span>
       </div>
       <div class="aviso-legal" id="nosotros">
       <h3>💡 ¿Qué estás comprando exactamente?</h3>
@@ -3684,6 +3695,15 @@ function crearControlTamanoDedicatoria(){
   return control;
 }
 
+function contenidoCarritoVacio(){
+  const favoritos=CATALOGO.filter(c=>misLikes&&misLikes["p-"+c.id]);
+  const topVentas=CATALOGO.filter(c=>ES_TOP_VENTA(c)&&!favoritos.some(f=>f.id===c.id));
+  const sugerencias=favoritos.concat(topVentas).slice(0,3);
+  const tituloSugerencias=favoritos.length?"❤️ Retoma tus favoritos o más pedidos":"⭐ Más pedidos para empezar";
+  const listaSugerencias=sugerencias.length?`<div class="vacio-sugs"><p class="vacio-sugs-titulo">${tituloSugerencias}</p>${sugerencias.map(p=>`<div class="vacio-sug-item"><div class="vacio-sug-info"><b>${esc(p.n)}</b><span>${esc(fichaDe(p).fam||TAG[p.g])}</span></div><button type="button" class="vacio-sug-btn" onclick="agregarSugerenciaCombo(${Number(p.id)},'30')">+30 ml</button></div>`).join("")}</div>`:"";
+  return `<div class="vacio"><span>🛍️</span>Tu pedido está vacío.<br>Empieza con un frasco de 30 ml (${dinero(CONFIG.precios["30"])}) o arma un combo con ${CONFIG.descuentoCombo15}% OFF.<div class="vacio-acciones"><button type="button" class="btn btn-oro" onclick="cerrarCarrito();if(typeof window.irASeccion==='function')window.irASeccion('catalogo')">Explorar catálogo</button><button type="button" class="btn btn-fantasma" onclick="cerrarCarrito();if(typeof window.irASeccion==='function')window.irASeccion('elige-perfume')">Hacer el test</button></div>${listaSugerencias}</div>`;
+}
+
 function renderCarrito(){
   const cont = document.getElementById("itemsCarrito");
   const pie = document.getElementById("pieCarrito");
@@ -3718,7 +3738,7 @@ function renderCarrito(){
   }
 
   if(!pedido.length){
-    cont.innerHTML = `<div class="vacio"><span>🛍️</span>Tu pedido está vacío.<br>Elige una fragancia del catálogo.</div>`;
+    cont.innerHTML = contenidoCarritoVacio();
     pie.innerHTML = `<button class="btn-confirmar" disabled>🛒 Agrega productos para continuar</button>`;
     renderTotalesVacios(pie);
     return;
