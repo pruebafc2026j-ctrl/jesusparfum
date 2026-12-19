@@ -411,6 +411,15 @@ p.conoce-ej{color:var(--oro-claro);font-size:.82rem;line-height:1.6}
 .chip-filtro:hover{border-color:var(--oro);color:var(--oro)}
 .chip-cnt{opacity:.75;font-weight:600;font-size:.82em;margin-left:3px}
 .chip-filtro[aria-pressed="true"]{background:var(--oro);color:#1a1400;border-color:var(--oro)}
+.filtros-activos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;padding:8px 12px;background:#141310;border:1px solid #2b2517;border-radius:10px}
+.filtros-activos[hidden]{display:none}
+.filtros-activos-label{font-size:.73rem;font-weight:700;color:#b8ad94}
+.filtro-activo-chip{display:inline-flex;align-items:center;gap:6px;background:#221d11;border:1px solid rgba(201,162,39,.55);color:#f3e3ad;border-radius:999px;padding:3px 6px 3px 10px;font-size:.74rem;font-weight:700;max-width:100%;overflow-wrap:anywhere}
+.filtro-activo-x{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;background:transparent;border:0;border-radius:50%;color:#f3e3ad;font-size:.82rem;line-height:1;cursor:pointer;font-weight:800;touch-action:manipulation}
+.filtro-activo-x:hover{background:rgba(255,255,255,.1);color:#fff}
+.filtro-activo-x:focus-visible,.filtro-limpiar-todo:focus-visible{outline:2px solid var(--oro-claro);outline-offset:2px}
+.filtro-limpiar-todo{background:transparent;border:1px solid #3c3626;color:#e7d9b0;border-radius:999px;min-height:44px;padding:7px 12px;font-size:.72rem;font-weight:700;cursor:pointer;margin-left:auto;touch-action:manipulation}
+.filtro-limpiar-todo:hover{border-color:var(--oro);color:#fff}
 .barra-resultados{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 16px}
 #cuenta{color:var(--tenue);font-size:.82rem}
 #cuenta b{color:var(--texto)}
@@ -1598,6 +1607,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
     </div>
 
     <div class="contenedor">
+      <div id="filtrosActivos" class="filtros-activos" role="region" hidden aria-label="Filtros activos" aria-live="polite" aria-atomic="true"></div>
       <div class="barra-resultados">
         <p id="cuenta" aria-live="polite"></p>
         <select id="orden" aria-label="Ordenar resultados">
@@ -3014,9 +3024,85 @@ function actualizarConteosFiltros(){
     sp.textContent = `(${n})`;
   });
 }
+
+const NOMBRES_FILTRO_GEN = { f:"Mujer", m:"Hombre", u:"Unisex", top:"⭐ Más vendidos", fav:"❤️ Favoritos" };
+const NOMBRES_FILTRO_USO = { calor:"☀️ Calor / Diario", noche:"🌙 Noche / Fiesta / Citas", oficina:"💼 Oficina / Elegante", dulce:"🍬 Dulces / Gourmand", regalo:"🎁 Ideales para regalo" };
+let tmpBusqueda = null;
+function cancelarBusquedaPendiente(){
+  if(tmpBusqueda !== null){ clearTimeout(tmpBusqueda); tmpBusqueda = null; }
+}
+function actualizarEstadoBotonesFiltro(){
+  document.querySelectorAll("#filtrosGenero .chip-filtro").forEach(btn=>btn.setAttribute("aria-pressed",btn.dataset.f===filtroActual?"true":"false"));
+  document.querySelectorAll("#filtrosUso .chip-filtro").forEach(btn=>btn.setAttribute("aria-pressed",btn.dataset.uso===filtroUsoActual?"true":"false"));
+}
+function renderFiltrosActivos(){
+  const box=document.getElementById("filtrosActivos");
+  if(!box) return;
+  const chips=[];
+  const agregarChip=(tipo,etiqueta,ariaLabel)=>chips.push(`<span class="filtro-activo-chip">${esc(etiqueta)}<button type="button" class="filtro-activo-x" data-quitar-filtro="${tipo}" aria-label="${esc(ariaLabel)}">✕</button></span>`);
+  if(filtroActual!=="todos"){
+    const etiqueta=NOMBRES_FILTRO_GEN[filtroActual]||filtroActual;
+    agregarChip("genero",etiqueta,`Quitar filtro ${etiqueta}`);
+  }
+  if(filtroUsoActual!=="todos"){
+    const etiqueta=NOMBRES_FILTRO_USO[filtroUsoActual]||filtroUsoActual;
+    agregarChip("uso",etiqueta,`Quitar filtro ${etiqueta}`);
+  }
+  const textoBusqueda=query.trim();
+  if(textoBusqueda) agregarChip("busqueda",`Búsqueda: “${textoBusqueda}”`,`Quitar filtro de búsqueda: ${textoBusqueda}`);
+  if(!chips.length){ box.hidden=true; box.innerHTML=""; return; }
+  box.hidden=false;
+  box.innerHTML=`<span class="filtros-activos-label">Activos:</span>${chips.join("")}<button type="button" class="filtro-limpiar-todo" data-limpiar-filtros aria-label="Limpiar todos los filtros activos">Limpiar todo</button>`;
+}
+function enfocarTrasQuitarFiltro(tipo){
+  requestAnimationFrame(()=>{
+    const siguiente=document.querySelector("#filtrosActivos .filtro-activo-x");
+    const respaldo=tipo==="genero"?document.querySelector('#filtrosGenero [data-f="todos"]'):
+      (tipo==="uso"?document.querySelector('#filtrosUso [data-uso="todos"]'):document.getElementById("buscador"));
+    const destino=siguiente||respaldo;
+    if(destino&&typeof destino.focus==="function") destino.focus({preventScroll:true});
+  });
+}
+function quitarFiltroGenero(){
+  cancelarBusquedaPendiente();
+  filtroActual="todos";
+  actualizarEstadoBotonesFiltro();
+  pintarCatalogo();
+  enfocarTrasQuitarFiltro("genero");
+}
+function quitarFiltroUso(){
+  cancelarBusquedaPendiente();
+  filtroUsoActual="todos";
+  actualizarEstadoBotonesFiltro();
+  pintarCatalogo();
+  enfocarTrasQuitarFiltro("uso");
+}
+function limpiarBusquedaCatalogo(){
+  cancelarBusquedaPendiente();
+  query="";
+  const buscador=document.getElementById("buscador");
+  if(buscador) buscador.value="";
+  const limpiar=document.getElementById("btnLimpiar");
+  if(limpiar) limpiar.dataset.visible="0";
+}
+function quitarBusqueda(){
+  limpiarBusquedaCatalogo();
+  pintarCatalogo();
+  enfocarTrasQuitarFiltro("busqueda");
+}
+const filtrosActivos=document.getElementById("filtrosActivos");
+if(filtrosActivos) filtrosActivos.addEventListener("click",evento=>{
+  const boton=evento.target.closest("button");
+  if(!boton||!filtrosActivos.contains(boton)) return;
+  if(boton.dataset.quitarFiltro==="genero") quitarFiltroGenero();
+  else if(boton.dataset.quitarFiltro==="uso") quitarFiltroUso();
+  else if(boton.dataset.quitarFiltro==="busqueda") quitarBusqueda();
+  else if(boton.hasAttribute("data-limpiar-filtros")) limpiarFiltrosCatalogo();
+});
 function pintarCatalogo(){
   numCatEl();
   actualizarConteosFiltros();
+  renderFiltrosActivos();
   arrActual = listaVisible();
   pintados = 0;
   const cont = document.getElementById("productos");
@@ -3051,60 +3137,55 @@ function pintarCatalogo(){
 }
 
 function limpiarFiltrosCatalogo(){
-  query = "";
-  const buscador = document.getElementById("buscador");
-  if(buscador) buscador.value = "";
-  const botonLimpiar = document.getElementById("btnLimpiar");
-  if(botonLimpiar) botonLimpiar.dataset.visible = "0";
-  filtroActual = "todos";
-  filtroUsoActual = "todos";
-  document.querySelectorAll("#filtrosGenero .chip-filtro").forEach(btn => btn.setAttribute("aria-pressed", btn.dataset.f === "todos" ? "true" : "false"));
-  document.querySelectorAll("#filtrosUso .chip-filtro").forEach(btn => btn.setAttribute("aria-pressed", btn.dataset.uso === "todos" ? "true" : "false"));
+  cancelarBusquedaPendiente();
+  limpiarBusquedaCatalogo();
+  filtroActual="todos";
+  filtroUsoActual="todos";
+  actualizarEstadoBotonesFiltro();
   pintarCatalogo();
+  const buscador=document.getElementById("buscador");
+  if(buscador) requestAnimationFrame(()=>buscador.focus({preventScroll:true}));
 }
 
 function buscarRapido(termino){
   const buscador=document.getElementById("buscador");
   if(!buscador) return;
-  if(tmpBusqueda){ clearTimeout(tmpBusqueda); tmpBusqueda=null; }
-  buscador.value=termino;
-  query=termino;
+  cancelarBusquedaPendiente();
+  const texto=String(termino||"");
+  buscador.value=texto;
+  query=texto;
   const limpiar=document.getElementById("btnLimpiar");
-  if(limpiar) limpiar.dataset.visible="1";
-  filtroActual="todos";
-  document.querySelectorAll("#filtrosGenero .chip-filtro").forEach(btn=>btn.setAttribute("aria-pressed",btn.dataset.f==="todos"?"true":"false"));
+  if(limpiar) limpiar.dataset.visible=texto?"1":"0";
   pintarCatalogo();
 }
-function setFiltro(f, btn){
-  filtroActual = f;
-  document.querySelectorAll("#filtrosGenero .chip-filtro").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+function setFiltro(f){
+  cancelarBusquedaPendiente();
+  filtroActual=f;
+  actualizarEstadoBotonesFiltro();
   pintarCatalogo();
 }
-function setFiltroUso(uso, btn){
+function setFiltroUso(uso){
+  cancelarBusquedaPendiente();
   filtroUsoActual=uso;
-  document.querySelectorAll("#filtrosUso .chip-filtro").forEach(b=>b.setAttribute("aria-pressed",b===btn?"true":"false"));
+  actualizarEstadoBotonesFiltro();
   pintarCatalogo();
 }
 
-let tmpBusqueda = null;
-document.getElementById("buscador").addEventListener("input", e => {
-  const valor = e.target.value;
-  document.getElementById("btnLimpiar").dataset.visible = valor ? "1" : "0";
-  clearTimeout(tmpBusqueda);
-  tmpBusqueda = setTimeout(() => {
-    query = valor;
-    if(query){                                // al buscar, se limpia el filtro para no ocultar resultados
-      filtroActual = "todos";
-      document.querySelectorAll("#filtrosGenero .chip-filtro").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === "todos" ? "true" : "false"));
-    }
+document.getElementById("buscador").addEventListener("input",evento=>{
+  const valor=evento.currentTarget.value;
+  query=valor;
+  const limpiar=document.getElementById("btnLimpiar");
+  if(limpiar) limpiar.dataset.visible=valor?"1":"0";
+  cancelarBusquedaPendiente();
+  tmpBusqueda=setTimeout(()=>{
+    tmpBusqueda=null;
     requestAnimationFrame(pintarCatalogo);
-  }, 140);
+  },140);
 });
-document.getElementById("btnLimpiar").addEventListener("click", () => {
-  query = "";
-  const b = document.getElementById("buscador");
-  b.value = ""; b.focus();
-  document.getElementById("btnLimpiar").dataset.visible = "0";
+document.getElementById("btnLimpiar").addEventListener("click",()=>{
+  limpiarBusquedaCatalogo();
+  const buscador=document.getElementById("buscador");
+  if(buscador) buscador.focus();
   pintarCatalogo();
 });
 document.getElementById("orden").addEventListener("change", pintarCatalogo);
