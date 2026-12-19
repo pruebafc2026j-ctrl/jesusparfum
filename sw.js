@@ -1,4 +1,6 @@
-/* JESÚS PARFUM — trabajador de servicio (modo sin conexión)
+/* AVISO DE DERECHOS © 2026 JESÚS PARFUM: consulte AVISO-DERECHOS.md.
+   Los recursos y marcas de terceros conservan sus propias licencias.
+   JESÚS PARFUM — trabajador de servicio (modo sin conexión)
    Guarda la tienda en el dispositivo: después de la primera visita,
    la página abre sin internet. Los enlaces a WhatsApp/TikTok y los
    datos en vivo (reseñas, contadores) sí necesitan conexión. */

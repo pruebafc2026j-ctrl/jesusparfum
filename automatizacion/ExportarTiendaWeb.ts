@@ -1,4 +1,6 @@
 /**
+ * AVISO DE DERECHOS © 2026 JESÚS PARFUM: consulte ../AVISO-DERECHOS.md.
+ * Los materiales originales no se ofrecen con licencia abierta; recursos de terceros conservan sus licencias.
  * Office Script para Power Automate.
  * Lee las tablas del Excel maestro y devuelve el JavaScript que consume la tienda.
  * No edites los nombres de tablas ni los encabezados del libro.
