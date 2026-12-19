@@ -786,6 +786,37 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
 @media(max-width:520px){.diag-form{display:grid;grid-template-columns:1fr}.diag-form input{width:100%}.diag-acciones{display:grid;grid-template-columns:1fr}.diag-acciones button{width:100%}}
 @media(min-width:861px){footer{padding-bottom:34px}}
 
+/* ---------- ASISTENTE GUÍA DE LA TIENDA ---------- */
+.jp-guia-launcher{position:fixed;left:16px;bottom:16px;z-index:90;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 16px;border:1px solid #e6c757;border-radius:999px;background:linear-gradient(135deg,#e8ca62,#c9a227);color:#1a1400;font:inherit;font-size:.82rem;font-weight:900;box-shadow:0 10px 28px rgba(0,0,0,.48);cursor:pointer}
+.jp-guia-launcher:hover{filter:brightness(1.06)}
+.jp-guia-launcher:focus-visible,.jp-guia-cerrar:focus-visible,.jp-guia-atajos button:focus-visible,.jp-guia-acciones button:focus-visible,.jp-guia-form button:focus-visible{outline:2px solid #f5e5ae;outline-offset:3px}
+.jp-guia-panel{position:fixed;left:16px;bottom:76px;z-index:90;display:flex;flex-direction:column;width:min(390px,calc(100vw - 24px));height:min(620px,76vh);max-height:calc(100dvh - 96px);overflow:hidden;border:1px solid rgba(201,162,39,.7);border-radius:16px;background:#101010;color:#f3efe6;box-shadow:0 18px 55px rgba(0,0,0,.72)}
+.jp-guia-panel[hidden]{display:none!important}
+.jp-guia-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid #332b18;background:linear-gradient(120deg,#1d1a12,#111)}
+.jp-guia-titulo{display:block;color:#f3d978;font-family:var(--serif);font-size:.98rem;font-weight:800}
+.jp-guia-subtitulo{display:block;margin-top:2px;color:#aaa397;font-size:.67rem}
+.jp-guia-cerrar{flex:0 0 36px;width:36px;height:36px;border:1px solid #49402a;border-radius:50%;background:#191919;color:#f3efe6;font-size:1rem;cursor:pointer}
+.jp-guia-mensajes{display:flex;flex:1;flex-direction:column;gap:10px;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:13px;scroll-behavior:smooth}
+.jp-guia-mensaje{max-width:94%;padding:10px 12px;border:1px solid #302a1c;border-radius:12px;background:#191816;color:#eee9dd;font-size:.78rem;line-height:1.55;overflow-wrap:anywhere}
+.jp-guia-mensaje p{margin:0;white-space:pre-line}
+.jp-guia-mensaje.asistente{align-self:flex-start;border-top-left-radius:4px}
+.jp-guia-mensaje.visitante{align-self:flex-end;border-color:#66531e;background:#2a2414;color:#fff8df;border-top-right-radius:4px}
+.jp-guia-acciones{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.jp-guia-acciones button{min-height:36px;padding:7px 10px;border:1px solid #8b7026;border-radius:8px;background:#241f12;color:#f3d978;font:inherit;font-size:.7rem;font-weight:800;cursor:pointer}
+.jp-guia-acciones button:hover{background:#3a3018}
+.jp-guia-atajos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:9px 12px;border-top:1px solid #29251d;background:#121212}
+.jp-guia-atajos button{min-height:36px;padding:6px 8px;border:1px solid #34302a;border-radius:8px;background:#191919;color:#e9e3d6;font:inherit;font-size:.68rem;font-weight:700;cursor:pointer}
+.jp-guia-atajos button:hover{border-color:#9b7b25;color:#f3d978}
+.jp-guia-form{display:flex;gap:7px;padding:10px 12px;border-top:1px solid #29251d;background:#101010}
+.jp-guia-form input{flex:1;min-width:0;height:42px;padding:9px 11px;border:1px solid #474134;border-radius:9px;background:#080808;color:#fff;font:inherit;font-size:16px}
+.jp-guia-form input:focus{outline:2px solid rgba(201,162,39,.55);outline-offset:1px}
+.jp-guia-form button{min-width:72px;padding:8px 11px;border:1px solid #d5b74b;border-radius:9px;background:#c9a227;color:#171200;font:inherit;font-size:.75rem;font-weight:900;cursor:pointer}
+.jp-guia-pie{margin:0;padding:0 12px 10px;color:#8e887d;background:#101010;font-size:.63rem;line-height:1.4}
+@media(max-width:860px){.jp-guia-launcher{left:12px;bottom:calc(82px + env(safe-area-inset-bottom,0px))}.jp-guia-panel{left:10px;bottom:calc(140px + env(safe-area-inset-bottom,0px));width:calc(100vw - 20px);height:min(560px,56vh);max-height:calc(100dvh - 150px)}}
+@media(max-height:420px) and (max-width:860px){.jp-guia-panel{height:calc(100vh - 150px);height:calc(100dvh - 150px);max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);bottom:calc(132px + env(safe-area-inset-bottom,0px))}.jp-guia-atajos{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;max-height:72px;overflow-y:auto}.jp-guia-atajos button{min-height:30px;padding:4px;font-size:.62rem}.jp-guia-pie{display:none}}
+@media(max-height:340px) and (max-width:860px){.jp-guia-atajos{display:none}.jp-guia-panel{height:calc(100vh - 144px);height:calc(100dvh - 144px);max-height:calc(100vh - 144px);max-height:calc(100dvh - 144px)}}
+@media(prefers-reduced-motion:reduce){.jp-guia-mensajes{scroll-behavior:auto}}
+
 [hidden]{display:none !important}
 
 /* aviso "no lo encuentras" */
@@ -4608,6 +4639,176 @@ if('serviceWorker' in navigator){ window.addEventListener('load', function(){ na
   }else{
     arrancar();
   }
+})();
+</script>
+<!-- ASISTENTE GUÍA: respuestas locales basadas en información confirmada de la tienda -->
+<button type="button" id="jpGuiaLauncher" class="jp-guia-launcher" aria-expanded="false" aria-controls="jpGuiaPanel" aria-label="Abrir el asistente guía de Jesús Parfum">
+  <span aria-hidden="true">💬</span><span>Asistente Jesús Parfum</span>
+</button>
+<section id="jpGuiaPanel" class="jp-guia-panel" role="region" aria-labelledby="jpGuiaTitulo" hidden>
+  <div class="jp-guia-cab">
+    <div><strong class="jp-guia-titulo" id="jpGuiaTitulo">Guía de Jesús Parfum</strong><span class="jp-guia-subtitulo">Ayuda para elegir y hacer tu pedido</span></div>
+    <button type="button" class="jp-guia-cerrar" id="jpGuiaCerrar" aria-label="Cerrar el asistente">✕</button>
+  </div>
+  <div id="jpGuiaMensajes" class="jp-guia-mensajes" role="log" aria-live="polite" aria-relevant="additions text">
+    <div class="jp-guia-mensaje asistente"><p>¡Hola! Tienda online en Guayaquil, Ecuador.
+Fragancias inspiradas, hechas bajo pedido.
+Busca un aroma en el Catálogo (1.179 opciones).</p><div class="jp-guia-acciones"><button type="button" data-jp-guia-accion="catalogo">Ir al catálogo</button></div></div>
+  </div>
+  <div class="jp-guia-atajos" role="group" aria-label="Preguntas frecuentes">
+    <button type="button" data-jp-guia-pregunta="¿Cómo busco un aroma?">🔎 Buscar un aroma</button>
+    <button type="button" data-jp-guia-pregunta="¿Cuáles son los precios?">💵 Precios</button>
+    <button type="button" data-jp-guia-pregunta="¿Qué descuentos hay?">🎁 Descuentos</button>
+    <button type="button" data-jp-guia-pregunta="¿Cuánto cuesta el envío?">🚚 Envíos</button>
+    <button type="button" data-jp-guia-pregunta="¿Cómo hago mi pedido?">🛒 Cómo comprar</button>
+    <button type="button" data-jp-guia-pregunta="¿Qué hace el test de aromas?">🧪 Test de aromas</button>
+  </div>
+  <form id="jpGuiaForm" class="jp-guia-form">
+    <label class="sr-only" for="jpGuiaInput">Escribe tu pregunta</label>
+    <input type="text" id="jpGuiaInput" maxlength="220" autocomplete="off" placeholder="Escribe tu pregunta…">
+    <button type="submit">Enviar</button>
+  </form>
+  <p class="jp-guia-pie">Si un dato no está confirmado, te orientaré a consultar por WhatsApp.</p>
+</section>
+<script>
+const JP_GUIA_PRECIOS={"30":"$12.50","50":"$15.50","100":"$24.00"};
+const JP_GUIA_PUNTOS=["San Marino","Policentro","CityMall","Riocentro Ceibos","Mall del Sur","Riocentro Sur","Albán Borja"];
+function jpGuiaNormalizar(texto){return String(texto||"").toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();}
+function jpGuiaRespuesta(texto,acciones){return {texto,acciones:acciones||[]};}
+function jpGuiaNoConfirmado(tipo){
+  const mensaje=tipo==="seccion"?"No tengo confirmada la función de ese botón o sección. Dime su nombre exacto o pega el texto que aparece; también puedes consultarlo por WhatsApp.":"No tengo ese dato confirmado y no quiero inventarlo. Consúltalo por WhatsApp para verificarlo.";
+  return jpGuiaRespuesta(mensaje,[{id:"whatsapp",label:"Consultar por WhatsApp"}]);
+}
+function jpGuiaResponder(entrada){
+  const q=jpGuiaNormalizar(entrada);
+  const accion=(id,label)=>[{id,label}];
+  const puntosNormalizados=JP_GUIA_PUNTOS.map(jpGuiaNormalizar);
+  const puntoMencionado=puntosNormalizados.some(p=>q.includes(p));
+  const preguntaCostoEnvio=/cuanto|precio|costo|coste|tarifa|pagar|cuesta|cobran/.test(q)||q.includes("$");
+  const entregaEnCentro=/mall|centro comercial|punto de entrega/.test(q)||puntoMencionado;
+  const hablaEnvio=/envio|entrega|domicilio|servientrega|provincia|delivery|reparto/.test(q)||(/enviar|mandar/.test(q)&&(!/pedido|comprar|carrito/.test(q)||preguntaCostoEnvio||puntoMencionado))||(/llevar/.test(q)&&(preguntaCostoEnvio||puntoMencionado));
+  if(!q)return jpGuiaRespuesta("Escribe una pregunta o elige uno de los temas rápidos: búsqueda, precios, descuentos, envíos o pedido.");
+  if(/^(hola|buenas|buenos dias|buenas tardes|buenas noches|saludos|hey)[!. ]*$/.test(q)||/para que (sirve|es) (?:esta |la )?(?:pagina|tienda|sitio|web|jesus parfum)|que es (?:esta |la )?(?:pagina|tienda|sitio|web)|que es jesus parfum|de que (?:trata|va) (?:esta |la )?(?:pagina|tienda|sitio|web)|primera vez/.test(q)){
+    return jpGuiaRespuesta("¡Hola! Tienda online en Guayaquil, Ecuador.\nFragancias inspiradas, hechas bajo pedido.\nBusca un aroma en el Catálogo (1.179 opciones).",accion("catalogo","Ir al catálogo"));
+  }
+  if(/cuantas opciones|cuantos perfumes|cuantas fragancias|cuantas alternativas|numero del catalogo/.test(q))return jpGuiaRespuesta("La lista principal tiene 1.179 opciones.",accion("catalogo","Explorar el catálogo"));
+  if(/tiempo|tarda|demora|cuando llega|cuantos dias|horario de entrega/.test(q)&&/envio|entrega|servientrega|pedido/.test(q))return jpGuiaNoConfirmado("envio");
+  if(/(?:gratis|gratuito|sin costo).*(?:domicilio|casa)|(?:domicilio|casa).*(?:gratis|gratuito|sin costo)/.test(q)){
+    return jpGuiaRespuesta("El envío gratis desde $60.00 después de descuentos está confirmado con entrega en los siete centros comerciales indicados. No tengo confirmada la gratuidad a domicilio; consúltala por WhatsApp.",accion("whatsapp","Consultar por WhatsApp"));
+  }
+  if(hablaEnvio&&preguntaCostoEnvio&&entregaEnCentro)return jpGuiaRespuesta("En estos puntos, el envío es gratis en compras desde $60.00 después de descuentos. No tengo confirmada una tarifa para otros montos; consúltala por WhatsApp.",accion("whatsapp","Consultar por WhatsApp"));
+  if(hablaEnvio){
+    const destino=q.match(/\b(?:a|en|para|hasta)\s+([a-z][a-z0-9-]{2,})\b/);
+    const destinosGenericos=["guayaquil","domicilio","casa","provincia","provincias","servientrega","ecuador","todo","toda","todos","todas"];
+    if(destino&&!destinosGenericos.includes(destino[1])&&!puntoMencionado&&!/provincia|servientrega|guayaquil|todo ecuador/.test(q))return jpGuiaNoConfirmado("destino");
+    const esGuayaquil=/guayaquil|domicilio|casa/.test(q)||puntoMencionado;
+    const esProvincia=/provincia|servientrega|fuera de guayaquil/.test(q);
+    if(esGuayaquil&&!esProvincia)return jpGuiaRespuesta(`En Guayaquil, el envío cuesta $5.00 a domicilio. En compras desde $60.00 después de descuentos, es gratis con entrega en estos puntos: ${JP_GUIA_PUNTOS.join(", ")}.`);
+    if(esProvincia&&!esGuayaquil){
+      const extra=/gratis|gratuito|sin costo/.test(q)?" No tengo otra regla de envío gratis para provincias confirmada; consúltala por WhatsApp.":"";
+      return jpGuiaRespuesta("A provincias, el envío cuesta $7.00 fijos por Servientrega."+extra,extra?accion("whatsapp","Consultar por WhatsApp"):[]);
+    }
+    return jpGuiaRespuesta(`En Guayaquil, el envío cuesta $5.00 a domicilio. Es gratis en compras desde $60.00 después de descuentos con entrega en: ${JP_GUIA_PUNTOS.join(", ")}.\nA provincias, son $7.00 fijos por Servientrega.`);
+  }
+  if(/boton.*whatsapp|whatsapp.*boton|contactar por whatsapp|abrir whatsapp/.test(q))return jpGuiaRespuesta("El botón de WhatsApp abre el chat con la tienda. Puedes consultar datos no confirmados o enviar allí tu pedido después de revisar el total.",accion("whatsapp","Abrir WhatsApp"));
+  if(/pago|pagar|transferencia|metodos? de pago/.test(q)){
+    if(/pedido|comprar|carrito/.test(q))return jpGuiaRespuesta("El total se revisa en Mi pedido y luego envías el pedido por WhatsApp. No tengo confirmados aquí los métodos de pago; consúltalos por WhatsApp.",[{id:"pedido",label:"Abrir Mi pedido"},{id:"whatsapp",label:"Consultar por WhatsApp"}]);
+    return jpGuiaNoConfirmado("forma de pago");
+  }
+  const mencionaCantidadFragancias=/\b(?:[2-9]|\d{2,}|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)\s*\+?\s*(?:(?:o|y)\s*(?:[2-9]|\d{2,}|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|mas)\s*\+?\s*)?(?:fragancias?|perfumes?|frascos?)\b/.test(q);
+  const esPreguntaPromocional=/promocion|promo|oferta|rebaja/.test(q);
+  const consultaCombo=/combo|descuento/.test(q)||(esPreguntaPromocional&&mencionaCantidadFragancias);
+  if(esPreguntaPromocional&&!consultaCombo)return jpGuiaNoConfirmado("promoción");
+  if(consultaCombo){
+    const tamanosCombo=[...new Set(Array.from(q.matchAll(/\b(30|50|100)\s*(?:ml|mililitros?)\b/g),m=>m[1]))];
+    if(tamanosCombo.length>1||/mismo tamano|tamanos?\s+(?:diferentes?|distintos?)|(?:diferentes?|distintos?)\s+tamanos?|(?:mezcl|combin).*(?:tamanos?|medidas?)|(?:tamanos?|medidas?).*(?:mezcl|combin)/.test(q))return jpGuiaNoConfirmado("regla de combinación");
+    return jpGuiaRespuesta("Los descuentos por combo son: 15% al llevar 2 o 3 fragancias, y 20% al llevar 4 o más.");
+  }
+  if(/precio|cuanto cuesta|cuanto vale|costo|coste|valor|barato/.test(q)){
+    const tamanosMencionados=Array.from(q.matchAll(/\b(\d+)\s*(?:ml|mililitros?)\b/g),m=>m[1]);
+    if(tamanosMencionados.some(t=>!JP_GUIA_PRECIOS[t]))return jpGuiaNoConfirmado("precio");
+    const tamanos=[...new Set(Array.from(q.matchAll(/\b(30|50|100)\s*(?:ml|mililitros?)\b/g),m=>m[1]))];
+    if(tamanos.length===1)return jpGuiaRespuesta(`El precio de ${tamanos[0]} ml es ${JP_GUIA_PRECIOS[tamanos[0]]}.`);
+    return jpGuiaRespuesta(`Precios confirmados por tamaño:\n• 30 ml: ${JP_GUIA_PRECIOS["30"]}\n• 50 ml: ${JP_GUIA_PRECIOS["50"]}\n• 100 ml: ${JP_GUIA_PRECIOS["100"]}`,accion("precios","Ver sección de precios"));
+  }
+  if(/stock|disponible|disponibilidad|existencia|tienen|queda|quedan/.test(q))return jpGuiaNoConfirmado("perfume");
+  if(/recomiend|que perfume|cual perfume|notas de|a que huele|como huele|duracion|cuanto dura|fuerte|dulce|fresco|amaderado|floral|frutal|tropical|acuatico|especiado|aromatico|oriental|vainilla|\boud\b|elegante|seductor|sexy|jovial|juvenil|maduro|intenso|elegir|escoger|que aroma|cual aroma|ayudame a elegir|ayudame a escoger|sugerencia|para hombre|para mujer|unisex|para regalar|para un regalo|para regalo|para oficina|para noche|para (?:el )?dia|olfativa|olor/.test(q)&&!/filtros?|filtrar|favorito|agregar|anadir|sumar|pedido|carrito|ordenar/.test(q)){
+    return jpGuiaRespuesta("Para elegir sin inventar detalles:\n1. Abre “Encuentra el perfume que va contigo” y prueba el Test de aromas o el Quiz de 3 clics.\n2. En el Catálogo, busca una marca o aroma y pulsa “Ver más” para abrir su ficha.\nNo tengo confirmadas aquí las notas ni la disponibilidad de un perfume específico; consúltalo por WhatsApp.",[{id:"test",label:"Abrir Test y Quiz"},{id:"catalogo",label:"Buscar en el catálogo"},{id:"whatsapp",label:"Consultar por WhatsApp"}]);
+  }
+  if(/como hago mi pedido|como comprar|como pedir|quiero comprar|quisiera comprar|quiero pedir|quisiera pedir|ayudame a comprar|completar mi pedido|enviar mi pedido|hacer un pedido|comprar por whatsapp|pedido por whatsapp|enviar.*pedido.*whatsapp|mandar.*pedido.*whatsapp|mi pedido|carrito/.test(q)){
+    return jpGuiaRespuesta("Para completar tu pedido:\n1. Entra al Catálogo y busca un aroma o nombre.\n2. Elige la fragancia y el tamaño.\n3. Agrégala a Mi pedido.\n4. Revisa el total y envía el pedido por WhatsApp.",[{id:"catalogo",label:"Ir al catálogo"},{id:"pedido",label:"Abrir Mi pedido"}]);
+  }
+  if(/ver mas fragancias|cargar mas/.test(q))return jpGuiaRespuesta("Al final de la lista, pulsa “Ver más fragancias” para cargar más opciones.",accion("catalogo","Ir al catálogo"));
+  if(/ver mas|ver la ficha|detalles de|abrir ficha/.test(q))return jpGuiaRespuesta("En el Catálogo, pulsa “Ver más” en la tarjeta de una fragancia para abrir su ficha y revisar la información que aparece.",accion("catalogo","Ir al catálogo"));
+  if(/agregar|anadir|sumar al pedido/.test(q))return jpGuiaRespuesta("Primero elige la fragancia y el tamaño en el Catálogo; luego usa el botón para agregarla a Mi pedido. Desde ahí puedes revisar el total.",[{id:"catalogo",label:"Ir al catálogo"},{id:"pedido",label:"Abrir Mi pedido"}]);
+  if(/limpiar busqueda|borrar busqueda/.test(q))return jpGuiaRespuesta("Pulsa ✕ “Borrar búsqueda” para limpiar el texto y empezar otra búsqueda.",accion("catalogo","Volver al catálogo"));
+  if(/volver a filtros/.test(q))return jpGuiaRespuesta("Después de revisar resultados, pulsa “↑ Volver a filtros” para volver a la búsqueda y los filtros.",accion("catalogo","Volver al catálogo"));
+  if(/favorito|corazon|me gusta/.test(q))return jpGuiaRespuesta("Pulsa el corazón de una fragancia para guardarla en Favoritos. Luego usa el filtro “❤️ Favoritos” para verlas.",accion("catalogo","Ver Favoritos"));
+  if(/filtros|filtrar|filtro/.test(q))return jpGuiaRespuesta("En el Catálogo:\n1. Pulsa un filtro por género, más vendidos, Favoritos o por clima, ocasión y regalo.\n2. Combina la búsqueda con los filtros para acotar resultados.\n3. Usa “Todos” o “Todos los usos” para volver a ver opciones.",accion("catalogo","Abrir los filtros"));
+  if(/ordenar|orden alfabetico|mas vendidos/.test(q))return jpGuiaRespuesta("En el Catálogo, abre “Ordenar” y elige Más vendidos, A → Z, Z → A o Por familia olfativa.",accion("catalogo","Abrir el catálogo"));
+  if(/test|quiz|encuentra el perfume|seccion de aromas/.test(q))return jpGuiaRespuesta("Para usar el Test de aromas:\n1. Elige para quién es y el tipo de aroma o vibra.\n2. Selecciona la ocasión; si quieres, indica notas que te gustan o prefieres evitar.\n3. Pulsa “Recomiéndame perfumes”.\nEl Quiz de 3 clics es otra opción rápida.",[{id:"test",label:"Abrir el Test y el Quiz"},{id:"catalogo",label:"Ir al catálogo"}]);
+  if(/buscar|buscador|catalogo|aroma/.test(q))return jpGuiaRespuesta("Entra al Catálogo y escribe un aroma o nombre en el buscador. Revisa las opciones, elige una fragancia y su tamaño; después agrégala a Mi pedido.",accion("catalogo","Abrir el buscador"));
+  if(/recomendaciones|opiniones/.test(q))return jpGuiaRespuesta("La sección “Recomendaciones” abre el espacio de recomendaciones de la tienda. Para confirmar datos de una fragancia concreta, consulta por WhatsApp.",accion("recomendaciones","Abrir recomendaciones"));
+  if(/como usar la pagina|como usar la tienda|como funciona (?:esta )?pagina|como navegar|como usar los botones|que hacen los botones/.test(q))return jpGuiaRespuesta("Para usar la tienda:\n1. Busca un aroma en el Catálogo o explora el Test y el Quiz.\n2. Elige una fragancia y un tamaño; agrégala a Mi pedido.\n3. Revisa el total y envía el pedido por WhatsApp.",[{id:"catalogo",label:"Ir al catálogo"},{id:"test",label:"Abrir Test y Quiz"},{id:"pedido",label:"Ver mi pedido"}]);
+  if(/secciones|menu/.test(q))return jpGuiaRespuesta("En el menú “Secciones”:\n1. Pulsa el nombre para ir a esa parte de la página.\n2. En el Catálogo, busca, filtra y abre “Ver más” para revisar una ficha.\n3. Elige tamaño, agrégalo a Mi pedido y envíalo por WhatsApp tras revisar el total.",[{id:"menu",label:"Ver secciones"},{id:"catalogo",label:"Empezar en el catálogo"}]);
+  if(/ayuda|ayudame|orientacion|que puedes hacer|como me ayudas|en que puedes ayudar/.test(q))return jpGuiaRespuesta("¡Claro! Puedo guiarte para elegir con el Test o el Quiz, buscar un aroma, revisar precios y envíos confirmados, o completar tu pedido. ¿Por dónde empezamos?",[{id:"test",label:"Elegir un perfume"},{id:"catalogo",label:"Buscar un aroma"},{id:"pedido",label:"Ver mi pedido"}]);
+  if(/seccion|boton|pagina/.test(q))return jpGuiaNoConfirmado("seccion");
+  return jpGuiaNoConfirmado("general");
+}
+(function iniciarAsistenteGuia(){
+  if(typeof document==="undefined")return;
+  const launcher=document.getElementById("jpGuiaLauncher"),panel=document.getElementById("jpGuiaPanel"),cerrar=document.getElementById("jpGuiaCerrar"),mensajes=document.getElementById("jpGuiaMensajes"),form=document.getElementById("jpGuiaForm"),input=document.getElementById("jpGuiaInput");
+  if(!launcher||!panel||!cerrar||!mensajes||!form||!input)return;
+  function alternar(abierto,devolverFoco){
+    panel.hidden=!abierto;
+    launcher.setAttribute("aria-expanded",abierto?"true":"false");
+    if(abierto){try{localStorage.setItem("jp_guia_presentado_v1","1");}catch(e){}}
+    else if(devolverFoco)launcher.focus();
+  }
+  function agregarMensaje(texto,clase,acciones){
+    const caja=document.createElement("div"),parrafo=document.createElement("p");
+    caja.className="jp-guia-mensaje "+clase;
+    parrafo.textContent=texto;
+    caja.appendChild(parrafo);
+    if(acciones&&acciones.length){
+      const grupo=document.createElement("div");grupo.className="jp-guia-acciones";
+      acciones.forEach(accion=>{const boton=document.createElement("button");boton.type="button";boton.textContent=accion.label;boton.dataset.jpGuiaAccion=accion.id;boton.addEventListener("click",()=>ejecutarAccion(accion.id));grupo.appendChild(boton);});
+      caja.appendChild(grupo);
+    }
+    mensajes.appendChild(caja);mensajes.scrollTop=mensajes.scrollHeight;
+  }
+  function ejecutarAccion(id){
+    if(id==="whatsapp"){
+      const enlace=document.getElementById("waHeader");if(enlace&&enlace.href&&enlace.getAttribute("href")!=="#"){enlace.click();return;}
+      return;
+    }
+    if(id==="pedido"){
+      alternar(false,true);if(typeof abrirCarrito==="function")abrirCarrito();return;
+    }
+    if(id==="menu"){
+      alternar(false,true);const menu=document.querySelector(".menu-secciones");if(menu){menu.open=true;menu.querySelector("summary").focus();}return;
+    }
+    if(id==="recomendaciones"){alternar(false,true);window.location.href=new URL("recomendaciones/",window.location.href).href;return;}
+    const destinos={catalogo:"catalogo",precios:"precios",como:"como",test:"elige-perfume"};
+    const destino=destinos[id];if(!destino)return;
+    alternar(false,true);
+    if(typeof window.irASeccion==="function")window.irASeccion(destino);else{const seccion=document.getElementById(destino);if(seccion)seccion.scrollIntoView({block:"start",behavior:"smooth"});}
+    if(id==="catalogo")setTimeout(()=>{const buscador=document.getElementById("buscador");if(buscador)buscador.focus({preventScroll:true});},180);
+  }
+  function enviarPregunta(texto){
+    const pregunta=String(texto||"").trim();if(!pregunta)return;
+    agregarMensaje(pregunta,"visitante");
+    const respuesta=jpGuiaResponder(pregunta);agregarMensaje(respuesta.texto,"asistente",respuesta.acciones);
+  }
+  let interaccionUsuario=false;
+  launcher.addEventListener("click",()=>{interaccionUsuario=true;alternar(panel.hidden,true);});
+  cerrar.addEventListener("click",()=>{interaccionUsuario=true;alternar(false,true);});
+  form.addEventListener("submit",evento=>{evento.preventDefault();enviarPregunta(input.value);input.value="";input.focus();});
+  panel.querySelectorAll("[data-jp-guia-pregunta]").forEach(boton=>boton.addEventListener("click",()=>enviarPregunta(boton.dataset.jpGuiaPregunta)));
+  panel.querySelectorAll("[data-jp-guia-accion]").forEach(boton=>boton.addEventListener("click",()=>ejecutarAccion(boton.dataset.jpGuiaAccion)));
+  document.addEventListener("keydown",evento=>{if(evento.key==="Escape"&&!panel.hidden)alternar(false,true);});
+  let yaPresentado=false;try{yaPresentado=localStorage.getItem("jp_guia_presentado_v1")==="1";}catch(e){}
+  if(!yaPresentado)setTimeout(()=>{if(!interaccionUsuario&&panel.hidden)alternar(true,false);},1100);
 })();
 </script>
 </body>
