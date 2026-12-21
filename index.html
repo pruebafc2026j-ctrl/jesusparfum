@@ -411,6 +411,14 @@ p.conoce-ej{color:var(--oro-claro);font-size:.82rem;line-height:1.6}
 .chip-filtro:hover{border-color:var(--oro);color:var(--oro)}
 .chip-cnt{opacity:.75;font-weight:600;font-size:.82em;margin-left:3px}
 .chip-filtro[aria-pressed="true"]{background:var(--oro);color:#1a1400;border-color:var(--oro)}
+.vistos-recientes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;background:#11100d;border:1px solid #262218;border-radius:10px}
+.vistos-recientes[hidden]{display:none}
+.vistos-label{font-size:.72rem;font-weight:700;color:#b8ad94;white-space:nowrap}
+.visto-pill{background:#191713;border:1px solid #352f20;color:#efe6cc;border-radius:999px;min-height:44px;padding:6px 12px;font-size:.73rem;font-weight:700;cursor:pointer;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation}
+.visto-pill:hover{border-color:var(--oro);color:#fff}
+.visto-pill:focus-visible,.vistos-limpiar:focus-visible{outline:2px solid var(--oro-claro);outline-offset:2px}
+.vistos-limpiar{background:transparent;border:0;color:#b8ad94;font-size:.72rem;text-decoration:underline;cursor:pointer;margin-left:auto;min-height:44px;padding:6px 10px;touch-action:manipulation}
+.vistos-limpiar:hover{color:#fff}
 .filtros-activos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;padding:8px 12px;background:#141310;border:1px solid #2b2517;border-radius:10px}
 .filtros-activos[hidden]{display:none}
 .filtros-activos-label{font-size:.73rem;font-weight:700;color:#b8ad94}
@@ -531,6 +539,15 @@ p.conoce-ej{color:var(--oro-claro);font-size:.82rem;line-height:1.6}
 .med-item .med-top b{color:var(--oro);text-align:right}
 .med-bar{height:6px;border-radius:99px;background:#262626;overflow:hidden}
 .med-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#a6821c,var(--oro))}
+.modal-buy-bar{display:none}
+@media(max-width:640px){
+  .modal-buy-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;bottom:-1px;z-index:5;margin:14px -16px -16px;padding:10px 14px;background:rgba(15,14,12,.96);border-top:1px solid rgba(201,162,39,.45);backdrop-filter:blur(8px)}
+  .modal-buy-meta{min-width:0;line-height:1.2}
+  .modal-buy-meta b{display:block;font-size:.92rem;color:#fff}
+  .modal-buy-meta span{display:block;font-size:.7rem;color:#c7bfa8}
+  .modal-buy-cta{background:linear-gradient(135deg,#e5c158,#c9a227);color:#111;border:0;border-radius:10px;padding:11px 16px;font-size:.82rem;font-weight:800;min-height:44px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+  .modal-buy-cta:focus-visible{outline:2px solid var(--oro-claro);outline-offset:2px}
+}
 .btn-duda-wa{display:block;margin:8px auto 0;text-align:center;font-size:.77rem;font-weight:700;color:var(--oro);text-decoration:none;padding:8px 12px;border-radius:9px;border:1px solid rgba(201,162,39,.32);background:rgba(201,162,39,.06);transition:background .2s,border-color .2s}
 .btn-duda-wa:hover{background:rgba(201,162,39,.14);border-color:var(--oro)}
 .modal-similares{margin-top:14px;padding-top:12px;border-top:1px solid #262218}
@@ -1607,6 +1624,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
     </div>
 
     <div class="contenedor">
+      <div id="vistosRecientes" class="vistos-recientes" role="region" hidden aria-label="Fragancias vistas recientemente" aria-live="polite" aria-atomic="true"></div>
       <div id="filtrosActivos" class="filtros-activos" role="region" hidden aria-label="Filtros activos" aria-live="polite" aria-atomic="true"></div>
       <div class="barra-resultados">
         <p id="cuenta" aria-live="polite"></p>
@@ -3226,10 +3244,54 @@ function aromasParecidosHTML(producto,ficha){
   </section>`;
 }
 
+const LS_VISTOS = "jp_vistos_v1";
+function leerVistos(){
+  let guardados=[];
+  try{ guardados=JSON.parse(localStorage.getItem(LS_VISTOS)||"[]"); }catch(e){ return []; }
+  if(!Array.isArray(guardados)||!Array.isArray(CATALOGO)) return [];
+  const vistos=[],unicos=new Set();
+  for(const valor of guardados){
+    const id=Number(valor);
+    if(!Number.isSafeInteger(id)||id<0||unicos.has(id)||!CATALOGO.some(p=>Number(p.id)===id)) continue;
+    unicos.add(id);
+    vistos.push(id);
+    if(vistos.length===5) break;
+  }
+  return vistos;
+}
+function registrarVisto(id){
+  const numId=Number(id);
+  if(!Number.isSafeInteger(numId)||!Array.isArray(CATALOGO)||!CATALOGO.some(p=>Number(p.id)===numId)) return;
+  const vistos=[numId,...leerVistos().filter(v=>v!==numId)].slice(0,5);
+  try{ localStorage.setItem(LS_VISTOS,JSON.stringify(vistos)); }catch(e){}
+  renderVistosRecientes();
+}
+function limpiarVistos(){
+  try{ localStorage.removeItem(LS_VISTOS); }catch(e){}
+  renderVistosRecientes();
+}
+function renderVistosRecientes(){
+  const box=document.getElementById("vistosRecientes");
+  if(!box||!Array.isArray(CATALOGO)) return;
+  const items=leerVistos().map(id=>CATALOGO.find(p=>Number(p.id)===id)).filter(Boolean);
+  if(!items.length){ box.hidden=true; box.innerHTML=""; return; }
+  box.hidden=false;
+  box.innerHTML=`<span class="vistos-label">👀 Vistos recientemente:</span>${items.map(p=>`<button type="button" class="visto-pill" data-visto-id="${Number(p.id)}" aria-label="Volver a ver la ficha de ${esc(p.n)}">${esc(p.n)}</button>`).join("")}<button type="button" class="vistos-limpiar" data-limpiar-vistos aria-label="Limpiar vistos recientemente">Limpiar</button>`;
+}
+const cajaVistosRecientes=document.getElementById("vistosRecientes");
+if(cajaVistosRecientes) cajaVistosRecientes.addEventListener("click",evento=>{
+  const boton=evento.target.closest("button");
+  if(!boton||!cajaVistosRecientes.contains(boton)) return;
+  if(boton.hasAttribute("data-limpiar-vistos")){ limpiarVistos(); return; }
+  const id=Number(boton.dataset.vistoId);
+  if(Number.isSafeInteger(id)) abrirProducto(id);
+});
+
 function abrirProducto(id){
   const p = CATALOGO.find(x => x.id === id);
   if(!p) return;
   productoActual = p.id;
+  registrarVisto(p.id);
   const f = fichaDe(p);
   const txtAroma = `${f.fam || ""} ${f.notas || ""}`.toLowerCase();
   const esFresco = /cítr|citr|fresc|acuát|acuat|mar|verde|menta|lima|limón/.test(txtAroma);
@@ -3311,6 +3373,10 @@ function abrirProducto(id){
       <p class="modal-garantia">🛡️ Cambio gratis el mismo día si llega dañado · Pagas al confirmar (transferencia, Deuna! o efectivo)</p>
       <a class="btn-duda-wa" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Hola, me interesa ' + p.n + '. ¿Me recomiendan qué tamaño llevar o con qué aroma combinarlo?')}" target="_blank" rel="noopener noreferrer">💬 ¿Dudas con este aroma? Preguntar por WhatsApp</a>
       ${aromasParecidosHTML(p,f)}
+      <div class="modal-buy-bar" id="modalBuyBar" role="group" aria-label="Resumen rápido para agregar">
+        <div class="modal-buy-meta" aria-live="polite" aria-atomic="true"><b id="buyBarPrecio">$12.50</b><span id="buyBarMeta">30 ml · x1</span></div>
+        <button type="button" class="modal-buy-cta" aria-label="Agregar la selección actual al pedido" onclick="agregarDesdeModal()">🛒 Agregar</button>
+      </div>
     </div>`;
   actualizarResumenModal();
   document.getElementById("overlayProducto").classList.add("abierto");
@@ -3348,10 +3414,15 @@ function actualizarResumenModal(){
   const ahorroActual = subtotalExistente * porcentajeActual / 100;
   const subtotalGrupo = subtotalExistente + subtotalSeleccion;
   const ahorroGrupo = subtotalGrupo * porcentajeTotal / 100;
+  const ahorroAdicional = Math.max(0, ahorroGrupo - ahorroActual);
+  const totalSeleccionConDescuento = Math.max(0, subtotalSeleccion - ahorroAdicional);
+  const buyBarPrecio=document.getElementById("buyBarPrecio");
+  const buyBarMeta=document.getElementById("buyBarMeta");
+  if(buyBarPrecio) buyBarPrecio.textContent=dinero(totalSeleccionConDescuento);
+  if(buyBarMeta) buyBarMeta.textContent=`${tam} ml · x${q}${porcentajeTotal>0?` · ${porcentajeTotal}% OFF`:""}`;
 
   if(porcentajeTotal > 0){
     if(cantidadExistente){
-      const ahorroAdicional = Math.max(0, ahorroGrupo - ahorroActual);
       info.innerHTML = `Con esta selección habrá ${cantidadTotal} frascos de ${tam} ml en tu pedido: <b>${porcentajeTotal}% OFF</b> en ese tamaño. Ahorro adicional: ${dinero(ahorroAdicional)}.`;
       boton.textContent = `🛒 Agregar ${q} × ${tam} ml · base ${dinero(subtotalSeleccion)}`;
     }else{
@@ -4671,6 +4742,7 @@ function irArriba(){ window.scrollTo({ top:0, behavior:"smooth" }); }
     if(refUrl){ const r0 = referido(); if(r0) setTimeout(() => toast("👋 ¡Hola! Llegas recomendado por " + r0), 1200); }
   } catch(e){}
   pintarCatalogo();
+  renderVistosRecientes();
   activarExperiencia3D();
   activarReveladoScroll();
   iniciarCuponNavidad();
