@@ -602,6 +602,9 @@ select#ciudad:focus,select#puntoEntrega:focus{border-color:var(--oro);outline:no
 .btn-confirmar:disabled{opacity:.45;cursor:not-allowed;filter:none}
 .confianza-checkout{margin:10px 0 0;padding:8px 10px;border-radius:9px;background:#141414;border:1px solid #2b2616;color:#d6d0c4;font-size:.73rem;line-height:1.45;text-align:center}
 .confianza-checkout b{color:var(--oro)}
+.pasos-post-envio{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;margin:8px 0 0;padding:7px 9px;border-radius:8px;background:rgba(201,164,77,.06);border:1px dashed rgba(201,164,77,.28);color:#c7bfa9;font-size:.69rem;line-height:1.35;text-align:center}
+.pasos-post-envio span{white-space:nowrap}
+.pasos-post-envio b{color:var(--oro)}
 .checkout-opciones{display:grid;gap:9px;margin-top:10px}
 .btn-confirmar.tiktok{background:#171717;color:#fff;border:1px solid #484848;text-decoration:none}
 .btn-confirmar.tiktok:hover{border-color:var(--oro);filter:none}
@@ -634,7 +637,11 @@ select#ciudad:focus,select#puntoEntrega:focus{border-color:var(--oro);outline:no
   background:#1c1c1c;border:1px solid rgba(201,162,39,.6);color:#fff;
   padding:12px 20px;border-radius:99px;font-size:.82rem;font-weight:700;
   box-shadow:0 14px 34px -12px #000;transition:transform .3s ease;max-width:92vw;text-align:center;
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
 }
+.toast-accion{min-height:40px;background:linear-gradient(135deg,#e5c158,#c9a227);color:#111;border:0;border-radius:999px;padding:4px 12px;font-size:.73rem;font-weight:800;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+.toast-accion:hover{filter:brightness(1.08)}
+.toast-accion:focus-visible{outline:2px solid var(--oro-claro);outline-offset:2px}
 #toast.visible{transform:translate(-50%,0)}
 
 /* ---------- FLOAT CARRITO MOBILE ---------- */
@@ -3479,7 +3486,7 @@ function agregarAlPedido(nombre, tam, cant){
   else pedido.push({ n: nombre, t: tam, q: cant });
   guardar();
   renderCarrito();
-  toast(`✓ ${nombre.split(" ").slice(0,3).join(" ")} (${tam} ml) agregado`);
+  toast(`✓ ${nombre.split(" ").slice(0,3).join(" ")} (${tam} ml) agregado`, true);
   const botonCarrito=document.querySelector(".float-carrito");
   if(botonCarrito){
     botonCarrito.classList.remove("pulso");
@@ -4021,6 +4028,7 @@ function renderCarrito(){
       <button class="btn-confirmar" onclick="enviarWhatsApp()">WhatsApp</button>
       <button type="button" class="btn-confirmar tiktok" onclick="prepararPedidoTikTok()">🎵 Elegir TikTok</button>
     </div>
+    <div class="pasos-post-envio" aria-label="Qué pasa después de enviar tu pedido"><span><b>1.</b> Envías sin pagar</span><span><b>2.</b> Confirmamos stock y entrega</span><span><b>3.</b> Pagas al confirmar</span></div>
     <span class="nota-corta nota-tiktok-pedido">Escoge el canal. En TikTok verás aquí el mismo resumen del pedido para copiarlo y pegarlo en el chat.</span>
     <p class="estado-tiktok" id="estadoTikTok" role="status" aria-live="polite"></p>
     <div class="tiktok-manual" id="respaldoTikTok" hidden>
@@ -4056,7 +4064,12 @@ function crearMensajePedido(canal){
   const c = calc();
   const esWhatsApp = canal === "whatsapp";
   const resaltar = texto => esWhatsApp ? `*${texto}*` : texto;
+  const hoyRef = new Date();
+  const mmdd = String(hoyRef.getMonth()+1).padStart(2,"0") + String(hoyRef.getDate()).padStart(2,"0");
+  const sufRef = Math.random().toString(36).slice(2,6).toUpperCase().padEnd(4,"0");
+  const refPedido = `JP-${mmdd}-${sufRef}`;
   let m = `🛍️ ${resaltar("PEDIDO JESÚS PARFUM")}\n`;
+  m += `🆔 ${resaltar("Ref:")} #${refPedido}\n`;
   const ref = referido();
   if(ref) m += `👥 Recomendado por: ${ref}${referidoTel() ? " · Tel: " + referidoTel() : ""}\n`;
   m += "\n";
@@ -4290,12 +4303,27 @@ function engancharLikes(raiz){
   if(claves.length) cargarContadores(Array.from(new Set(claves)));
 }
 
-function toast(msg){
+function toast(msg, verPedido){
   const t = document.getElementById("toast");
-  t.textContent = msg;
+  t.textContent = "";
+  const sp = document.createElement("span");
+  sp.textContent = msg;
+  t.appendChild(sp);
+  if(verPedido){
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "toast-accion";
+    btn.textContent = "Ver pedido";
+    btn.onclick = () => {
+      t.classList.remove("visible");
+      if(typeof cerrarProducto === "function") cerrarProducto();
+      if(typeof abrirCarrito === "function") abrirCarrito();
+    };
+    t.appendChild(btn);
+  }
   t.classList.add("visible");
   clearTimeout(t._timer);
-  t._timer = setTimeout(() => t.classList.remove("visible"), 2400);
+  t._timer = setTimeout(() => t.classList.remove("visible"), verPedido ? 3400 : 2400);
 }
 
 function activarDiagnostico(evento){
