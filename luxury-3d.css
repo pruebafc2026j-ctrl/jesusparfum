@@ -1,0 +1,579 @@
+/* ==========================================================================
+   JESÚS PARFUM · LUXURY 3D EXPERIENCE (60 FPS GPU-COMPOSITED)
+   Archivo modular: cero dependencias externas, respeto a prefers-reduced-motion
+   ========================================================================== */
+
+:root {
+  --jp-accent: var(--oro, #c9a227);
+  --jp-accent-hi: var(--oro-claro, #e6c757);
+  --jp-accent-glow: rgba(201, 162, 39, 0.34);
+  --jp-accent-soft: rgba(201, 162, 39, 0.14);
+  --jp-glass-bg: rgba(16, 15, 13, 0.72);
+  --jp-glass-border: rgba(232, 202, 98, 0.24);
+  --jp-tilt-rx: 0deg;
+  --jp-tilt-ry: 0deg;
+}
+
+/* ---------- ATMÓSFERAS DE LUJO ---------- */
+html[data-jp-mood="champagne"] {
+  --oro: #d8b98b;
+  --oro-claro: #f2dfbe;
+  --jp-accent: #d8b98b;
+  --jp-accent-hi: #f2dfbe;
+  --jp-accent-glow: rgba(216, 185, 139, 0.34);
+  --jp-accent-soft: rgba(216, 185, 139, 0.14);
+  --jp-glass-border: rgba(242, 223, 190, 0.25);
+}
+
+html[data-jp-mood="esmeralda"] {
+  --oro: #34b88e;
+  --oro-claro: #7de8c4;
+  --jp-accent: #34b88e;
+  --jp-accent-hi: #7de8c4;
+  --jp-accent-glow: rgba(52, 184, 142, 0.32);
+  --jp-accent-soft: rgba(52, 184, 142, 0.14);
+  --jp-glass-border: rgba(125, 232, 196, 0.24);
+}
+
+/* ---------- BARRA DE PROGRESO DE SCROLL DORADA ---------- */
+#jpScrollBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 120;
+  pointer-events: none;
+  background: transparent;
+}
+#jpScrollBar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--jp-accent), var(--jp-accent-hi), #fff4c2);
+  box-shadow: 0 0 10px var(--jp-accent-glow);
+  will-change: transform;
+}
+
+/* ---------- HEADER GLASSMORPHISM AL HACER SCROLL ---------- */
+header {
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  transition: background-color 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+header.jp-scrolled {
+  background: rgba(8, 8, 8, 0.86);
+  border-bottom-color: var(--jp-glass-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- CANVAS 3D EN EL HERO (60 FPS) ---------- */
+#jpHeroCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+/* Frasco 3D interactivo: arrastrable y con brillo especular */
+.hero .hero-art {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.hero .hero-art.jp-dragging {
+  cursor: grabbing;
+}
+.hero-bottle-tilt {
+  will-change: transform;
+  transform: rotateX(var(--jp-scene-x, 4deg)) rotateY(var(--jp-scene-y, -10deg)) translateZ(0);
+  transition: transform 0.14s ease-out;
+}
+.hero-bottle-tilt::after {
+  content: "";
+  position: absolute;
+  inset: 20% 12% 3%;
+  border-radius: 20px 20px 28px 28px;
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(
+    circle at var(--jp-glare-x, 30%) var(--jp-glare-y, 25%),
+    rgba(255, 250, 224, 0.42),
+    rgba(255, 232, 150, 0.12) 28%,
+    transparent 62%
+  );
+  mix-blend-mode: screen;
+}
+.hero-bottle__body {
+  box-shadow:
+    inset 8px 0 18px rgba(255, 255, 255, 0.14),
+    inset -10px 0 18px rgba(0, 0, 0, 0.4),
+    0 24px 48px rgba(0, 0, 0, 0.52),
+    0 0 36px var(--jp-accent-soft);
+}
+
+/* Botón interactivo flotante bajo el frasco en escritorio */
+.jp-hero-lab-hint {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--jp-accent-hi);
+  background: rgba(12, 11, 9, 0.78);
+  border: 1px solid var(--jp-glass-border);
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* Acciones extra de lujo en el Hero */
+.jp-hero-extras {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.jp-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--jp-accent-hi);
+  background: linear-gradient(145deg, rgba(28, 24, 15, 0.92), rgba(14, 13, 11, 0.92));
+  border: 1px solid var(--jp-glass-border);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.jp-pill-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--jp-accent);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.44), 0 0 18px var(--jp-accent-soft);
+}
+.jp-pill-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Selector de atmósfera (Oro / Champagne / Esmeralda) */
+.jp-mood-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: rgba(16, 15, 13, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.jp-mood-switch small {
+  font-size: 0.66rem;
+  color: var(--tenue, #a8a49c);
+  letter-spacing: 0.4px;
+  margin-right: 2px;
+}
+.jp-mood-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  padding: 0;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.jp-mood-dot:hover {
+  transform: scale(1.18);
+}
+.jp-mood-dot[aria-pressed="true"] {
+  border-color: #fff;
+  transform: scale(1.15);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+.jp-mood-dot[data-mood="oro"] {
+  background: linear-gradient(135deg, #b88c17, #f3d97d);
+}
+.jp-mood-dot[data-mood="champagne"] {
+  background: linear-gradient(135deg, #bfa074, #f7e9d1);
+}
+.jp-mood-dot[data-mood="esmeralda"] {
+  background: linear-gradient(135deg, #1a8f6a, #8cf2cf);
+}
+
+/* Las tarjetas conservan el tilt y el brillo ya implementados en index.html.
+   Este módulo no vuelve a registrar listeners ni redefine su transform. */
+
+/* Botón Comparar en cada tarjeta */
+.jp-cmp-btn {
+  position: absolute;
+  top: 43px;
+  right: 9px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 99px;
+  font-size: 0.67rem;
+  font-weight: 800;
+  color: #efe7cf;
+  background: rgba(12, 11, 9, 0.82);
+  border: 1px solid rgba(232, 202, 98, 0.3);
+  backdrop-filter: blur(6px);
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.jp-cmp-btn:hover {
+  border-color: var(--jp-accent);
+  color: var(--jp-accent-hi);
+  transform: scale(1.06);
+}
+.jp-cmp-btn[aria-pressed="true"] {
+  background: var(--jp-accent);
+  border-color: var(--jp-accent);
+  color: #120e02;
+}
+
+/* ---------- BARRA FLOTANTE DEL COMPARADOR ---------- */
+#jpCmpBar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  z-index: 95;
+  transform: translate(-50%, 140%);
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: min(680px, calc(100vw - 24px));
+  padding: 11px 16px;
+  border-radius: 18px;
+  background: rgba(14, 13, 11, 0.94);
+  border: 1px solid var(--jp-glass-border);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.68), 0 0 28px var(--jp-accent-soft);
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.24s ease;
+}
+#jpCmpBar.jp-open {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.jp-cmp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.jp-cmp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.72rem;
+  color: #f4f2ee;
+}
+.jp-cmp-chip button {
+  background: none;
+  border: 0;
+  color: var(--jp-accent-hi);
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 0 2px;
+}
+.jp-cmp-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.jp-cmp-go {
+  padding: 8px 14px;
+  border-radius: 99px;
+  border: 0;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #161102;
+  background: linear-gradient(135deg, var(--jp-accent), var(--jp-accent-hi));
+}
+.jp-cmp-go:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.jp-cmp-clear {
+  background: none;
+  border: 1px solid #3a3a3a;
+  color: #bdb8af;
+  border-radius: 99px;
+  padding: 7px 11px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+@media (max-width: 860px) {
+  #jpCmpBar {
+    bottom: calc(140px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ---------- OVERLAY DE LUJO (COMPARADOR & RULETA) ---------- */
+.jp-lx-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(4, 4, 4, 0.78);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+.jp-lx-overlay.jp-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.jp-lx-modal {
+  position: relative;
+  width: min(880px, 100%);
+  max-height: min(88vh, 760px);
+  overflow-y: auto;
+  border-radius: 22px;
+  padding: 26px 24px 24px;
+  background: linear-gradient(165deg, #191713, #0d0c0a);
+  border: 1px solid var(--jp-glass-border);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.78), 0 0 40px var(--jp-accent-soft);
+  transform: translateY(18px) scale(0.97);
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.jp-lx-overlay.jp-open .jp-lx-modal {
+  transform: translateY(0) scale(1);
+}
+.jp-lx-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #3c382c;
+  background: #141310;
+  color: var(--jp-accent-hi);
+  font-size: 1rem;
+  line-height: 1;
+}
+.jp-lx-head {
+  text-align: center;
+  margin-bottom: 18px;
+  padding-right: 28px;
+}
+.jp-lx-head h2 {
+  font-family: var(--serif, Georgia, serif);
+  font-weight: 400;
+  color: var(--jp-accent-hi);
+  font-size: clamp(1.35rem, 3.2vw, 1.8rem);
+  margin-bottom: 4px;
+}
+.jp-lx-head p {
+  font-size: 0.84rem;
+  color: var(--tenue, #a8a49c);
+}
+
+/* Grid del comparador */
+.jp-cmp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+.jp-cmp-col {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid #2e2b22;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.jp-cmp-col img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #0c0c0b;
+}
+.jp-cmp-col h3 {
+  font-size: 0.96rem;
+  color: #fff;
+  line-height: 1.25;
+}
+.jp-cmp-fam {
+  font-size: 0.72rem;
+  color: var(--jp-accent-hi);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-weight: 700;
+}
+.jp-cmp-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.jp-cmp-note {
+  font-size: 0.68rem;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: #1d1c19;
+  border: 1px solid #333028;
+  color: #dcd6c8;
+}
+.jp-cmp-note.jp-shared {
+  background: var(--jp-accent-soft);
+  border-color: var(--jp-accent);
+  color: var(--jp-accent-hi);
+  font-weight: 700;
+}
+.jp-cmp-shared-banner {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--jp-accent-soft);
+  border: 1px solid var(--jp-glass-border);
+  font-size: 0.8rem;
+  color: #f4efe2;
+  text-align: center;
+}
+
+/* Ruleta de lujo */
+.jp-roulette-stage {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) 1fr;
+  gap: 20px;
+  align-items: center;
+}
+.jp-roulette-frame {
+  position: relative;
+  border-radius: 18px;
+  padding: 14px;
+  background: radial-gradient(circle at 50% 35%, var(--jp-accent-soft), rgba(10, 10, 10, 0.96) 72%);
+  border: 1px solid var(--jp-glass-border);
+  text-align: center;
+  min-height: 230px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.jp-roulette-frame img {
+  max-height: 195px;
+  width: auto;
+  border-radius: 12px;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.6));
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+.jp-roulette-frame.jp-spinning img {
+  transform: scale(0.92) rotate(-3deg);
+  opacity: 0.65;
+}
+.jp-roulette-info h3 {
+  font-family: var(--serif, Georgia, serif);
+  font-size: clamp(1.25rem, 3vw, 1.7rem);
+  font-weight: 400;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.jp-roulette-insp {
+  color: var(--jp-accent-hi);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.jp-roulette-notas {
+  color: #d6d0c4;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+.jp-roulette-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+@media (max-width: 640px) {
+  .jp-roulette-stage {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .jp-roulette-btns {
+    justify-content: center;
+  }
+}
+
+/* ---------- TOAST NOTIFICATIONS ---------- */
+#jpToastWrap {
+  position: fixed;
+  top: 76px;
+  right: 16px;
+  z-index: 180;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.jp-toast {
+  padding: 10px 15px;
+  border-radius: 12px;
+  background: rgba(15, 14, 11, 0.94);
+  border: 1px solid var(--jp-glass-border);
+  color: #f6f1e4;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52);
+  transform: translateX(24px);
+  opacity: 0;
+  transition: transform 0.24s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.24s ease;
+}
+.jp-toast.jp-show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* ---------- ACCESIBILIDAD: MOVIMIENTO REDUCIDO ---------- */
+@media (prefers-reduced-motion: reduce) {
+  #jpHeroCanvas {
+    display: none !important;
+  }
+  .hero .hero-art {
+    pointer-events: none;
+    cursor: default;
+  }
+  .grid .card {
+    transform: none !important;
+    transition: none !important;
+  }
+  .hero-bottle-tilt {
+    will-change: auto;
+    transition: none !important;
+  }
+  .jp-pill-btn:hover,
+  .jp-pill-btn:active,
+  .jp-mood-dot:hover,
+  .jp-mood-dot[aria-pressed="true"] {
+    transform: none !important;
+  }
+}
