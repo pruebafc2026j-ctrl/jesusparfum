@@ -876,9 +876,11 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
   .aviso-pedido .btn-aviso{width:100%;justify-content:center}
 }
 
-/* VIDEO PROPIO */
-.marco-tk{position:relative;width:min(360px,100%);margin:0 auto;aspect-ratio:9/16;background:#000;border:1px solid var(--linea);border-radius:18px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.55)}
+/* VIDEOS PROPIOS */
+.videos-tk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:min(736px,100%);margin:0 auto}
+.marco-tk{position:relative;width:100%;max-width:360px;margin:0 auto;aspect-ratio:9/16;background:#000;border:1px solid var(--linea);border-radius:18px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.55)}
 .marco-tk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:block}
+@media(max-width:760px){.videos-tk{grid-template-columns:minmax(0,1fr);max-width:360px}}
 .sonido-btn{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.72);color:var(--oro-claro);border:1px solid rgba(201,162,39,.5);border-radius:99px;padding:7px 13px;font-weight:700;font-size:.78rem;cursor:pointer;transition:opacity .3s;white-space:nowrap;z-index:2}
 .sonido-btn.off{opacity:0;pointer-events:none}
 .nota-tk{text-align:center;color:var(--tenue);font-size:.82rem;margin-top:12px}
@@ -1443,17 +1445,23 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
     <div class="top-grid" id="topEcuador" aria-live="polite"></div>
   </section>
 
-  <!-- VIDEO TIKTOK -->
+  <!-- VIDEOS DE JESÚS PARFUM -->
   <section class="bloque contenedor" id="video-tk">
     <div class="titulo-sec">
-      <h2>Jesus Parfum en TikTok</h2>
-      <p>@jesusparfumec — mira cómo se ven nuestras fragancias</p>
+      <h2>Videos de Jesús Parfum</h2>
+      <p>@jesusparfumec — mira nuestros videos; toca uno para pausar o reanudarlo</p>
     </div>
-    <div class="marco-tk" id="marcoTk">
-      <video id="videoPropio" src="video-jesusparfum.mp4" playsinline loop preload="metadata" aria-label="Video de Jesus Parfum"></video>
-      <button type="button" class="sonido-btn off" id="sonidoBtn" aria-label="Reproducir con sonido">▶ 🔊 Con sonido</button>
+    <div class="videos-tk" id="videosTk" role="group" aria-label="Videos de Jesús Parfum">
+      <div class="marco-tk" id="marcoTk">
+        <video class="video-propio" id="videoPropio" src="video-jesusparfum.mp4" playsinline loop preload="metadata" aria-label="Video original de Jesús Parfum"></video>
+        <button type="button" class="sonido-btn off" id="sonidoBtn" aria-label="Reproducir el video original con sonido">▶ 🔊 Con sonido</button>
+      </div>
+      <div class="marco-tk" id="marcoTkNuevo">
+        <video class="video-propio" id="videoNuevo" src="jesusparfum.mp4" playsinline loop preload="metadata" aria-label="Video nuevo de Jesús Parfum"></video>
+        <button type="button" class="sonido-btn off" id="sonidoBtnNuevo" aria-label="Reproducir el video nuevo con sonido">▶ 🔊 Con sonido</button>
+      </div>
     </div>
-    <p class="nota-tk">Sale con sonido al aparecer · un clic lo pausa · se detiene al bajar · <a class="tk-link" href="https://www.tiktok.com/@jesusparfumec" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">▶ Ver perfil en TikTok</a></p>
+    <p class="nota-tk">Cada video intenta reproducirse con sonido al aparecer y se detiene al salir de vista. Toca el video para pausar o reanudar; solo uno reproduce audio a la vez · <a class="tk-link" href="https://www.tiktok.com/@jesusparfumec" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">▶ Ver perfil en TikTok</a></p>
   </section>
 
   <!-- CONOCE JESÚS PARFUM -->
@@ -4352,7 +4360,7 @@ function mostrarReporteDiagnostico(id,pruebas){
 async function ejecutarDiagnostico(){
   const pruebas=[];
   const agregar=(estado,titulo,detalle)=>pruebas.push({estado,titulo,detalle});
-  const requeridos=["productos","buscador","modalCuerpo","overlayProducto","panelCarrito","itemsCarrito","pieCarrito","recoPanelTest","recoPanelChat","recoPanelQuiz","formQuizRapido","recoResultadoTest","recoChatMensajes","topEcuador","filtrosUso","pagos-entregas","videoPropio","waHeader","waFooter"];
+  const requeridos=["productos","buscador","modalCuerpo","overlayProducto","panelCarrito","itemsCarrito","pieCarrito","recoPanelTest","recoPanelChat","recoPanelQuiz","formQuizRapido","recoResultadoTest","recoChatMensajes","topEcuador","filtrosUso","pagos-entregas","videoPropio","videoNuevo","waHeader","waFooter"];
   const faltan=requeridos.filter(id=>!document.getElementById(id));
   agregar(faltan.length?"error":"ok","Estructura principal",faltan.length?`Faltan elementos: ${faltan.join(", ")}`:`Están presentes los ${requeridos.length} elementos principales.`);
 
@@ -4797,30 +4805,57 @@ function irArriba(){ window.scrollTo({ top:0, behavior:"smooth" }); }
 if('serviceWorker' in navigator){ window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
 </script>
 <script>
-/* Video propio: siempre CON sonido (si no hay sonido, no reproduce),
-   un clic = pausa/seguir, al bajar de vista se detiene */
+/* Videos propios: sonido al reproducir, pausa al salir de vista y un solo audio a la vez. */
 (function(){
-  var v=document.getElementById('videoPropio'), btn=document.getElementById('sonidoBtn');
-  if(!v) return;
-  function ocultarBtn(){ if(btn) btn.classList.add('off'); }
-  function mostrarBtn(){ if(btn) btn.classList.remove('off'); }
-  function conSonido(){ v.muted=false; return v.play(); }
-  function arrancar(){                                /* reproduce con sonido; si el navegador exige gesto, NO reproduce mudo: espera */
-    conSonido().then(ocultarBtn).catch(function(){ mostrarBtn(); });
+  var videos=Array.prototype.slice.call(document.querySelectorAll('.video-propio'));
+  if(!videos.length) return;
+  var reproduccionSolicitada=null;
+  function pausar(v){
+    v.pause();
+    if(reproduccionSolicitada===v) reproduccionSolicitada=null;
   }
-  if(btn) btn.addEventListener('click', arrancar);    /* botón: reproducir con sonido (un clic = gesto) */
-  v.addEventListener('click', function(){             /* un clic = pausar / seguir con sonido */
-    if(v.paused){ conSonido().then(ocultarBtn).catch(function(){}); }
-    else v.pause();
+  function pausarOtros(actual){
+    videos.forEach(function(otro){ if(otro!==actual) pausar(otro); });
+  }
+  videos.forEach(function(v){
+    var marco=v.closest('.marco-tk');
+    var btn=marco&&marco.querySelector('.sonido-btn');
+    function ocultarBtn(){ if(btn) btn.classList.add('off'); }
+    function mostrarBtn(){ if(btn) btn.classList.remove('off'); }
+    function conSonido(){
+      v.muted=false;
+      reproduccionSolicitada=v;
+      pausarOtros(v);
+      var intento;
+      try{ intento=v.play(); }
+      catch(e){ if(reproduccionSolicitada===v) reproduccionSolicitada=null; return Promise.reject(e); }
+      function confirmarReproduccion(){
+        if(reproduccionSolicitada===v) return true;
+        pausar(v);
+        return false;
+      }
+      if(intento&&typeof intento.then==='function'){
+        return intento.then(function(){
+          if(!confirmarReproduccion()) throw new Error('La reproducción fue reemplazada.');
+        });
+      }
+      return confirmarReproduccion()?Promise.resolve():Promise.reject(new Error('La reproducción fue reemplazada.'));
+    }
+    function arrancar(){ conSonido().then(ocultarBtn).catch(function(){ mostrarBtn(); }); }
+    if(btn) btn.addEventListener('click',arrancar);
+    v.addEventListener('click',function(){
+      if(v.paused){ conSonido().then(ocultarBtn).catch(function(){}); }
+      else pausar(v);
+    });
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        if(es[0]&&es[0].isIntersecting){ arrancar(); }
+        else { pausar(v); }
+      },{rootMargin:'100px 0px',threshold:.25}).observe(v);
+    }else{
+      arrancar();
+    }
   });
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){
-      if(es[0].isIntersecting){ arrancar(); }         /* aparece: intenta con sonido */
-      else { v.pause(); }                             /* baja de vista: se detiene y calla */
-    },{rootMargin:'100px 0px',threshold:.25}).observe(v);
-  }else{
-    arrancar();
-  }
 })();
 </script>
 <!-- ASISTENTE GUÍA: respuestas locales basadas en información confirmada de la tienda -->
