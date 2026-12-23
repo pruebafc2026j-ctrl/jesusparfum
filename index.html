@@ -1896,7 +1896,10 @@ if(!/^\d{10,15}$/.test(CONFIG.whatsapp)) CONFIG.whatsapp = CONFIG_BASE.whatsapp;
    - Cada código generado es de un solo uso: al usarse queda marcado.
    ===================================================================== */
 const CODIGOS = {};   // sin códigos escritos: todos se generan al azar
-const LS_CODIGO_NAVIDAD_DISPOSITIVO = "jp_navidad_codigo_dispositivo_2026_v2"; // renueva el cupón en cada navegador para una nueva oportunidad de canje
+const LS_CODIGO_NAVIDAD_DISPOSITIVO = "jp_navidad_codigo_dispositivo_2026"; // conserva el mismo código por navegador
+const LS_CODIGO_NAVIDAD_DISPOSITIVO_RENOVADO = "jp_navidad_codigo_dispositivo_2026_v2"; // reutiliza el código si ya se visitó la versión anterior
+const LS_NAVIDAD_CANJES = "jp_navidad_canjeos_2026";
+const MAX_CANJES_NAVIDAD = 2; // permite un canje de prueba y uno real con el mismo código
 const CODIGO_NAVIDAD_ANTERIOR = "JESUS-N7NC4T"; // desactiva el código global de la versión anterior
 const CLAVE_NAVIDAD = "JESUS NAVIDAD";
 const LS_NAVIDAD_DESBLOQUEADO = "jp_navidad_desbloqueado_2026";
@@ -1904,7 +1907,7 @@ try { localStorage.removeItem(LS_NAVIDAD_DESBLOQUEADO); } catch(e){} // limpia d
 const NAVIDAD_2026_INICIO = Date.parse("2026-12-25T00:00:00-05:00"); // medianoche de Guayaquil
 const NAVIDAD_2026_FIN = Date.parse("2026-12-26T00:00:00-05:00");
 const ALFABETO_NAVIDAD_DISPOSITIVO = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-let navidadDesbloqueadoMemoria = false, navidadCanjeMemoria = false;
+let navidadDesbloqueadoMemoria = false, navidadCanjesMemoria = 0;
 function indiceAleatorioNavidad(max){
   try{
     const fuente=window.crypto;
@@ -1924,8 +1927,21 @@ function generarCodigoNavidadDispositivo(){
 function obtenerCodigoNavidadDispositivo(){
   const formato=/^JP26-[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8}$/;
   try{
-    const guardado=localStorage.getItem(LS_CODIGO_NAVIDAD_DISPOSITIVO);
-    if(formato.test(guardado||"")) return guardado;
+    const candidatos=[localStorage.getItem(LS_CODIGO_NAVIDAD_DISPOSITIVO),localStorage.getItem(LS_CODIGO_NAVIDAD_DISPOSITIVO_RENOVADO)]
+      .filter((codigo,i,lista)=>formato.test(codigo||"")&&lista.indexOf(codigo)===i);
+    if(candidatos.length){
+      let usados=[],historial={};
+      try{const lista=JSON.parse(localStorage.getItem("jp_codigos_usados")||"[]");if(Array.isArray(lista))usados=lista;}catch(e){}
+      try{const datos=JSON.parse(localStorage.getItem(LS_NAVIDAD_CANJES)||"{}");if(datos&&typeof datos==="object"&&!Array.isArray(datos))historial=datos;}catch(e){}
+      const canjesPrevios=codigo=>Math.max(usados.includes(codigo)?1:0,Number(historial[codigo])||0);
+      const aplicado=localStorage.getItem("jp_codigo_aplicado");
+      const elegido=candidatos.find(codigo=>canjesPrevios(codigo)===1)
+        ||candidatos.find(codigo=>codigo===aplicado)
+        ||candidatos.find(codigo=>canjesPrevios(codigo)<MAX_CANJES_NAVIDAD)
+        ||candidatos[0];
+      localStorage.setItem(LS_CODIGO_NAVIDAD_DISPOSITIVO,elegido);
+      return elegido;
+    }
     const nuevo=generarCodigoNavidadDispositivo();
     localStorage.setItem(LS_CODIGO_NAVIDAD_DISPOSITIVO,nuevo);
     return nuevo;
@@ -2029,7 +2045,22 @@ try { genAlEnviar = localStorage.getItem(LS_GEN_ENVIAR) === "1"; } catch(e){}
 let codigoAplicado = "";
 try { codigoAplicado = localStorage.getItem(LS_CODIGO) || ""; } catch(e){}
 function codigosUsados(){
-  try { return JSON.parse(localStorage.getItem(LS_USADOS) || "[]"); } catch(e){ return []; }
+  try {
+    const lista=JSON.parse(localStorage.getItem(LS_USADOS) || "[]");
+    return Array.isArray(lista)?lista:[];
+  } catch(e){ return []; }
+}
+function contarCanjesNavidad(cod=CODIGO_NAVIDAD){
+  let guardados=0;
+  try{
+    const historial=JSON.parse(localStorage.getItem(LS_NAVIDAD_CANJES) || "{}");
+    const n=historial&&typeof historial==="object"&&!Array.isArray(historial)?Number(historial[cod]):0;
+    if(Number.isFinite(n)) guardados=Math.max(0,Math.floor(n));
+  }catch(e){}
+  // El historial antiguo solo distingue usado/no usado; cuenta como un canje previo.
+  const historialAnterior=codigosUsados().includes(cod)?1:0;
+  const memoria=cod===CODIGO_NAVIDAD?navidadCanjesMemoria:0;
+  return Math.min(MAX_CANJES_NAVIDAD,Math.max(guardados,historialAnterior,memoria));
 }
 function codigosGen(){
   try { return JSON.parse(localStorage.getItem(LS_GEN) || "[]"); } catch(e){ return []; }
@@ -2041,7 +2072,7 @@ function cuponNavidadDesbloqueado(){
   return navidadDesbloqueadoMemoria;
 }
 function cuponNavidadCanjeado(){
-  return navidadCanjeMemoria || codigosUsados().includes(CODIGO_NAVIDAD);
+  return contarCanjesNavidad(CODIGO_NAVIDAD)>=MAX_CANJES_NAVIDAD;
 }
 /* Letra de control: el último carácter se calcula de los 5 primeros.
    Así cualquier celular valida que el código es auténtico, sin servidor. */
@@ -2065,7 +2096,7 @@ function existeCodigo(cod){
 function codigoValido(cod){
   if(!existeCodigo(cod)) return false;
   if(cod in CODIGOS && CODIGOS[cod]) return true;   // código de prueba reutilizable
-  if(cod===CODIGO_NAVIDAD) return cuponNavidadEnFecha() && !cuponNavidadCanjeado();
+  if(cod===CODIGO_NAVIDAD) return cuponNavidadEnFecha() && contarCanjesNavidad(cod)<MAX_CANJES_NAVIDAD;
   return !codigosUsados().includes(cod);              // un solo uso
 }
 /* genera un código nuevo (con letra de control) para la próxima compra del cliente */
@@ -2076,7 +2107,15 @@ function generarCodigo(){
 }
 function marcarUsado(cod){
   if(!cod || CODIGOS[cod]) return;            // el de prueba no se gasta
-  if(cod===CODIGO_NAVIDAD) navidadCanjeMemoria=true;
+  if(cod===CODIGO_NAVIDAD){
+    navidadCanjesMemoria=Math.min(MAX_CANJES_NAVIDAD,contarCanjesNavidad(cod)+1);
+    try{
+      let historial=JSON.parse(localStorage.getItem(LS_NAVIDAD_CANJES) || "{}");
+      if(!historial||typeof historial!=="object"||Array.isArray(historial)) historial={};
+      historial[cod]=navidadCanjesMemoria;
+      localStorage.setItem(LS_NAVIDAD_CANJES,JSON.stringify(historial));
+    }catch(e){}
+  }
   const u = codigosUsados();
   if(!u.includes(cod)){ u.push(cod); try { localStorage.setItem(LS_USADOS, JSON.stringify(u)); } catch(e){} }
   if(cod===CODIGO_NAVIDAD) actualizarCuponNavidad();
@@ -2097,6 +2136,7 @@ function actualizarCuponNavidad(){
     if(estado) estado.textContent=texto;
   };
   const ahora=Date.now();
+  const canjesRealizados=contarCanjesNavidad(CODIGO_NAVIDAD);
   if(ahora>=NAVIDAD_2026_FIN){
     if(reloj) reloj.hidden=true;
     if(codigoPanel) codigoPanel.hidden=true;
@@ -2110,7 +2150,7 @@ function actualizarCuponNavidad(){
     if(codigoPanel) codigoPanel.hidden=true;
     if(aplicarWrap) aplicarWrap.hidden=true;
     if(form) form.hidden=true;
-    ponerEstado("usado","Este cupón ya se canjeó en este navegador. Es de un solo uso por navegador.");
+    ponerEstado("usado","Este cupón ya llegó a su límite de dos canjes en este navegador.");
     return;
   }
   if(cuponNavidadEnFecha(ahora)){
@@ -2124,7 +2164,8 @@ function actualizarCuponNavidad(){
       aplicarBtn.disabled=yaAplicado;
       aplicarBtn.textContent=yaAplicado?"Cupón aplicado ✓":"Aplicar 5% a mi pedido";
     }
-    ponerEstado("activo","¡Hoy es 25 de diciembre! El código se puede canjear hasta las 23:59, hora de Guayaquil.");
+    if(canjesRealizados===1) ponerEstado("activo-restante","Este código ya se usó una vez; queda un canje disponible hasta las 23:59, hora de Guayaquil.");
+    else ponerEstado("activo","¡Hoy es 25 de diciembre! El código admite hasta dos canjes y vence a las 23:59, hora de Guayaquil.");
     return;
   }
   if(cuponNavidadDesbloqueado()){
@@ -2272,7 +2313,7 @@ function aplicarCodigo(){
   }
   if(!existeCodigo(cod)){ toast("❌ Ese código no existe."); return; }
   if(!codigoValido(cod)){
-    toast(cod===CODIGO_NAVIDAD?"❌ El cupón ya fue canjeado en este navegador.":"❌ Ese código ya fue usado.");
+    toast(cod===CODIGO_NAVIDAD?"❌ El cupón ya llegó a su límite de dos canjes en este navegador.":"❌ Ese código ya fue usado.");
     return;
   }
   codigoAplicado = cod;
