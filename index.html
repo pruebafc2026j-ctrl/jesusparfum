@@ -819,6 +819,53 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
 @media(max-width:520px){.diag-form{display:grid;grid-template-columns:1fr}.diag-form input{width:100%}.diag-acciones{display:grid;grid-template-columns:1fr}.diag-acciones button{width:100%}}
 @media(min-width:861px){footer{padding-bottom:34px}}
 
+/* ---------- CONSOLA LOCAL DE ADMINISTRACIÓN ---------- */
+.jp-console-overlay{position:fixed;inset:0;z-index:20000;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.84);backdrop-filter:blur(7px)}
+.jp-console-overlay[hidden]{display:none!important}
+.jp-console-card{width:min(1080px,100%);max-height:94vh;max-height:94dvh;overflow:auto;border:1px solid rgba(201,162,39,.75);border-radius:16px;background:#111;color:#f3efe6;box-shadow:0 22px 70px rgba(0,0,0,.78)}
+.jp-console-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid #3b311b;background:#14130f}
+.jp-console-head h2{margin:0;color:#f1d36b;font-size:1.08rem}
+.jp-console-head p{margin:4px 0 0;color:#aaa18d;font-size:.72rem}
+.jp-console-close{width:38px;height:38px;flex:0 0 38px;border:1px solid #524627;border-radius:50%;background:#1b1a16;color:#fff;font-size:1.1rem;cursor:pointer}
+.jp-console-content{padding:16px}
+.jp-console-warning{margin:0 0 14px;padding:11px 12px;border:1px solid #66531e;border-radius:9px;background:#211d11;color:#eddda6;font-size:.75rem;line-height:1.5}
+.jp-console-login{max-width:450px;margin:18px auto;padding:18px;border:1px solid #373124;border-radius:12px;background:#171613}
+.jp-console-login label,.jp-console-field{display:grid;gap:5px;color:#d8d2c4;font-size:.74rem;font-weight:700}
+.jp-console-login input,.jp-console-field input,.jp-console-field select,.jp-console-field textarea,.jp-console-search,.jp-console-select,.jp-console-json{width:100%;min-width:0;padding:10px 11px;border:1px solid #484234;border-radius:8px;background:#090909;color:#fff;font:inherit;font-size:.84rem}
+.jp-console-login input:focus,.jp-console-field input:focus,.jp-console-field select:focus,.jp-console-field textarea:focus,.jp-console-search:focus,.jp-console-select:focus,.jp-console-json:focus{outline:2px solid rgba(201,162,39,.5);outline-offset:1px}
+.jp-console-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.jp-console-field.full{grid-column:1/-1}
+.jp-console-field textarea{min-height:95px;resize:vertical}
+.jp-console-toolbar{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(220px,1.3fr) auto;gap:9px;align-items:end;margin-bottom:12px}
+.jp-console-toolbar label{display:grid;gap:5px;color:#c7c0b1;font-size:.72rem;font-weight:700}
+.jp-console-btn{min-height:39px;padding:9px 12px;border:1px solid #7f6825;border-radius:8px;background:#241f12;color:#f2d877;font:inherit;font-size:.75rem;font-weight:800;cursor:pointer}
+.jp-console-btn:hover{background:#342a13;border-color:#d5b74b}
+.jp-console-btn.primary{background:#c9a227;color:#171200;border-color:#e5ca6b}
+.jp-console-btn.danger{border-color:#7e3434;background:#281515;color:#ffb3aa}
+.jp-console-btn:disabled{opacity:.55;cursor:not-allowed}
+.jp-console-product-actions,.jp-console-global-actions,.jp-console-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.jp-console-tabs{margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid #302b20}
+.jp-console-tabs button[aria-selected="true"]{background:#493b18;border-color:#d5b74b;color:#fff0ae}
+.jp-console-json{min-height:320px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;line-height:1.45;white-space:pre;tab-size:2}
+.jp-console-status{min-height:1.3em;margin:10px 0 0;color:#d3c9ac;font-size:.75rem;line-height:1.45}
+.jp-console-help{margin:9px 0 0;color:#aaa18d;font-size:.7rem;line-height:1.5}
+.jp-console-separator{height:1px;margin:16px 0;border:0;background:#302b20}
+.jp-console-editor-groups{display:grid;gap:10px;margin-top:12px}
+.jp-console-editor-group{overflow:hidden;border:1px solid #393326;border-radius:10px;background:#151410}
+.jp-console-editor-group>summary{padding:11px 13px;color:#f0d77f;font-size:.82rem;font-weight:800;cursor:pointer}
+.jp-console-editor-group[open]>summary{border-bottom:1px solid #393326}
+.jp-console-editor-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+.jp-console-subtitle{margin:17px 0 8px;color:#f0d77f;font-size:.86rem}
+.jp-console-settings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.jp-console-check-field{display:flex;align-items:center;gap:9px;min-height:42px;padding:10px;border:1px solid #484234;border-radius:8px;background:#090909;color:#eee5d2;font-size:.76rem}
+.jp-console-check-field input{width:18px;height:18px;accent-color:#c9a227}
+.jp-console-data-list{display:grid;gap:10px;margin:12px 0}
+.jp-console-editor-card{padding:12px;border:1px solid #393326;border-radius:10px;background:#151410}
+.jp-console-editor-card h4{margin:0 0 9px;color:#edda9a;font-size:.78rem}
+.jp-console-editor-card .jp-console-form-grid{margin-top:8px}
+.jp-console-editor-card .jp-console-product-actions{margin-top:9px}
+@media(max-width:680px){.jp-console-content{padding:12px}.jp-console-toolbar{grid-template-columns:1fr}.jp-console-form-grid,.jp-console-editor-fields{grid-template-columns:1fr}.jp-console-field.full{grid-column:auto}.jp-console-global-actions{display:grid;grid-template-columns:1fr}.jp-console-global-actions .jp-console-btn{width:100%}.jp-console-settings-grid{grid-template-columns:1fr}.jp-console-json{min-height:260px}}
+
 /* ---------- ASISTENTE GUÍA DE LA TIENDA ---------- */
 .jp-guia-launcher{position:fixed;left:16px;bottom:16px;z-index:90;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 16px;border:1px solid #e6c757;border-radius:999px;background:linear-gradient(135deg,#e8ca62,#c9a227);color:#1a1400;font:inherit;font-size:.82rem;font-weight:900;box-shadow:0 10px 28px rgba(0,0,0,.48);cursor:pointer}
 .jp-guia-launcher:hover{filter:brightness(1.06)}
@@ -1865,7 +1912,38 @@ window.__jpDiagnostico = window.__jpDiagnostico || {errores:[]};
 /* =====================================================================
    CONFIGURACIÓN BASE + DATOS EDITABLES DESDE EXCEL
    ===================================================================== */
-const JP_WEB_DATA = window.JP_WEB_DATA && window.JP_WEB_DATA.version === 1 ? window.JP_WEB_DATA : {};
+const JP_CONSOLE_DATOS_KEY = "jp_console_datos_local_v1";
+function jpConsoleDatosValidos(datos){
+  if(!datos||typeof datos!=="object"||datos.version!==1||!Array.isArray(datos.catalogo)||!datos.catalogo.length) return false;
+  const ids=new Set(),numeros=new Set();
+  for(const p of datos.catalogo){
+    if(!p||!Number.isInteger(p.id)||p.id<0||!String(p.num||"").trim()||!String(p.n||"").trim()||!["f","m","u"].includes(p.g)) return false;
+    const numero=String(p.num).trim().toUpperCase();
+    if(ids.has(p.id)||numeros.has(numero)) return false;
+    ids.add(p.id);numeros.add(numero);
+  }
+  for(const k of ["config","promociones","textos"]){if(datos[k]!=null&&(typeof datos[k]!=="object"||Array.isArray(datos[k])))return false;}
+  for(const k of ["promociones","textos"]){if(datos[k]&&Object.values(datos[k]).some(v=>typeof v!=="string"))return false;}
+  if(datos.preguntasLegales!=null){
+    if(!Array.isArray(datos.preguntasLegales))return false;
+    const clavesContenido=new Set();
+    for(const f of datos.preguntasLegales){
+      if(!f||typeof f!=="object"||!String(f.clave||"").trim()||!["FAQ","Legal"].includes(f.tipo)||typeof f.pregunta!=="string"||typeof f.respuesta!=="string"||clavesContenido.has(f.clave))return false;
+      if(f.tipo==="FAQ"&&(!f.pregunta.trim()||!f.respuesta.trim()))return false;
+      clavesContenido.add(f.clave);
+    }
+  }
+  return true;
+}
+const JP_WEB_DATA_PUBLICADO = window.JP_WEB_DATA && window.JP_WEB_DATA.version === 1 ? window.JP_WEB_DATA : {};
+function jpConsoleCargarDatosIniciales(){
+  try{
+    const local=JSON.parse(localStorage.getItem(JP_CONSOLE_DATOS_KEY)||"null");
+    if(jpConsoleDatosValidos(local)) return local;
+  }catch(e){}
+  return JP_WEB_DATA_PUBLICADO;
+}
+const JP_WEB_DATA = jpConsoleCargarDatosIniciales();
 const CONFIG_BASE = {
   whatsapp: "593996428137",
   precios: { "30": 12.5, "50": 15.5, "100": 24 },
@@ -2271,6 +2349,12 @@ function aplicarCodigo(){
   const inp = document.getElementById("inpCodigo");
   const cod = (inp.value || "").trim().toUpperCase();
   if(!cod) return;
+  if(cod.replace(/[^A-Z0-9]/g,"")==="JESUSCONSOLE"){
+    inp.value="";
+    if(typeof window.abrirConsolaLocal==="function") window.abrirConsolaLocal();
+    else toast("❌ La consola local no está disponible en esta versión.");
+    return;
+  }
   if(cod.replace(/[^A-Z0-9]/g,"")==="JESUSTEST"){
     inp.value="";
     abrirDiagnosticoDesdeCodigoDescuento();
@@ -4547,9 +4631,42 @@ function aplicarDatosExcel(){
     "guia.titulo":"#guia .titulo-sec h2","guia.descripcion":"#guia .titulo-sec p",
     "guia.ocasion.titulo":"#guia .guia h3:nth-of-type(1)","guia.tamano.titulo":"#guia .guia h3:nth-of-type(2)","guia.cuidado.titulo":"#guia .guia h3:nth-of-type(3)",
     "faq.titulo":"#faq .titulo-sec h2","faq.descripcion":"#faq .titulo-sec p",
-    "legal.titulo":"#legal .titulo-sec h2","legal.descripcion":"#legal .titulo-sec p"
+    "legal.titulo":"#legal .titulo-sec h2","legal.descripcion":"#legal .titulo-sec p",
+    "cupon.etiqueta":".jp-cupon-navidad__tag","cupon.titulo":"#tituloCuponNavidad","cupon.descripcion":".jp-cupon-navidad__cab>p",
+    "cupon.reloj_titulo":".jp-cupon-navidad__reloj-titulo","cupon.zona":".jp-cupon-navidad__zona","cupon.codigo_info":".jp-cupon-navidad__codigo-info span",
+    "cupon.boton_copiar":".jp-cupon-navidad__codigo button","cupon.boton_aplicar":"#navidadAplicarBtn","cupon.etiqueta_clave":"label[for='navidadClave']",
+    "cupon.boton_revelar":"#navidadClaveForm button[type='submit']","cupon.nota":".jp-cupon-navidad__nota",
+    "recomienda.sello":"#recomienda .titulo-sec .top-sello","recomienda.titulo":"#recomienda .titulo-sec h2","recomienda.descripcion":"#recomienda .titulo-sec p",
+    "recomienda.entrega":"#recomienda .ref-gen>p:nth-child(1)","recomienda.instrucciones":"#recomienda .ref-gen>p:nth-child(2)","recomienda.boton_enlace":"#recomienda .ref-gen button",
+    "top.sello":"#top-ecuador .titulo-sec .top-sello","top.titulo":"#top-ecuador .titulo-sec h2","top.descripcion":"#top-ecuador .titulo-sec p",
+    "como.titulo":"#como .titulo-sec h2","como.descripcion":"#como .titulo-sec p",
+    "como.paso_1.titulo":"#como .pasos>.paso:nth-child(1) h3","como.paso_1.texto":"#como .pasos>.paso:nth-child(1) p",
+    "como.paso_2.titulo":"#como .pasos>.paso:nth-child(2) h3","como.paso_2.texto":"#como .pasos>.paso:nth-child(2) p",
+    "como.paso_3.titulo":"#como .pasos>.paso:nth-child(3) h3","como.paso_3.texto":"#como .pasos>.paso:nth-child(3) p",
+    "pagos.titulo":"#pagos-entregas .titulo-sec h2","pagos.descripcion":"#pagos-entregas .titulo-sec p",
+    "pagos.metodos.titulo":"#pagos-entregas .entregas-grid article:nth-child(1) h3","pagos.metodos.texto":"#pagos-entregas .entregas-grid article:nth-child(1)>p",
+    "pagos.guayaquil.titulo":"#pagos-entregas .entregas-grid article:nth-child(2) h3","pagos.guayaquil.texto":"#pagos-entregas .entregas-grid article:nth-child(2)>p",
+    "pagos.provincias.titulo":"#pagos-entregas .entregas-grid article:nth-child(3) h3","pagos.provincias.texto":"#pagos-entregas .entregas-grid article:nth-child(3)>p:nth-of-type(1)",
+    "pagos.provincias.demora":"#pagos-entregas .entregas-grid article:nth-child(3)>p:nth-of-type(2)",
+    "catalogo.titulo":"#catalogo .titulo-sec h2","catalogo.populares":"#catalogo .busqueda-rapida>span","catalogo.filtro_uso":"#catalogo .filtros-titulo","catalogo.ayuda":"#catalogo .filtro-ayuda",
+    "carrito.titulo":"#tituloCarrito","footer.legal":"footer .legal"
   };
   Object.keys(mapa).forEach(clave=>{if(existe(textos,clave)) fijarTexto(document.querySelector(mapa[clave]),textos[clave]);});
+  const textosAtributos={
+    "recomienda.nombre_placeholder":["#inpRef","placeholder"],"recomienda.whatsapp_placeholder":["#inpRefTel","placeholder"],
+    "cupon.placeholder_clave":["#navidadClave","placeholder"],"catalogo.busqueda_placeholder":["#buscador","placeholder"]
+  };
+  Object.entries(textosAtributos).forEach(([clave,[selector,atributo]])=>{const elemento=document.querySelector(selector);if(elemento&&existe(textos,clave))elemento.setAttribute(atributo,reemplazarValores(textos[clave]));});
+  if(existe(textos,"catalogo.descripcion")||existe(textos,"catalogo.enlace_test")){
+    const parrafo=document.querySelector("#catalogo .titulo-sec p");
+    if(parrafo){
+      const descripcion=existe(textos,"catalogo.descripcion")?reemplazarValores(textos["catalogo.descripcion"]):"Busca por nombre o marca. Toca una fragancia para ver notas, duración y tamaños.",
+        enlace=existe(textos,"catalogo.enlace_test")?reemplazarValores(textos["catalogo.enlace_test"]):"¿No sabes cuál elegir? Haz el test.",
+        a=document.createElement("a");
+      a.className="reco-inline";a.href="#elige-perfume";a.textContent=enlace;
+      parrafo.replaceChildren(document.createTextNode(descripcion+" "),a);
+    }
+  }
   if(existe(textos,"seo.titulo")) document.title=reemplazarValores(textos["seo.titulo"]);
   if(existe(textos,"seo.descripcion")){
     const descripcion=reemplazarValores(textos["seo.descripcion"]),meta=document.querySelector('meta[name="description"]');
@@ -4621,6 +4738,12 @@ function aplicarDatosExcel(){
     "promo.boton_whatsapp":"#waPromo","promo.nota":".promo > p:last-child small"
   };
   Object.keys(promoMapa).forEach(clave=>{if(existe(promos,clave)) fijarTexto(document.querySelector(promoMapa[clave]),promos[clave]);});
+  const notaPromo=document.querySelector(".promo > p:last-child small"),horarioPromo=String(CONFIG.horario||"").trim();
+  if(notaPromo&&horarioPromo){
+    const notaActual=(notaPromo.innerText||notaPromo.textContent||"").trim();
+    if(/Atendemos de lunes a sábado\.?/i.test(notaActual))fijarTexto(notaPromo,notaActual.replace(/Atendemos de lunes a sábado\.?/i,`Horario: ${horarioPromo}.`));
+    else if(!/horario:/i.test(notaActual))fijarTexto(notaPromo,`${notaActual.replace(/[.\s]+$/," ").trim()} · Horario: ${horarioPromo}.`);
+  }
   if(existe(promos,"promo.boton_catalogo")){
     const boton=document.querySelector('.promo-acciones a[href="#catalogo"]'),texto=reemplazarValores(promos["promo.boton_catalogo"]);
     if(boton&&/\bfragancias\s*$/i.test(texto)){
@@ -5178,6 +5301,454 @@ function jpGuiaResponder(entrada){
   document.addEventListener("keydown",evento=>{if(evento.key==="Escape"&&!panel.hidden)alternar(false,true);});
   let yaPresentado=false;try{yaPresentado=localStorage.getItem("jp_guia_presentado_v1")==="1";}catch(e){}
   if(!yaPresentado)setTimeout(()=>{if(!interaccionUsuario&&panel.hidden)alternar(true,false);},1100);
+})();
+</script>
+<div class="jp-console-overlay" id="jpConsoleOverlay" hidden>
+  <section class="jp-console-card" role="dialog" aria-modal="true" aria-labelledby="jpConsoleTitle">
+    <header class="jp-console-head">
+      <div><h2 id="jpConsoleTitle">Consola Jesús Parfum</h2><p>Edición local del catálogo y los datos del sitio</p></div>
+      <button type="button" class="jp-console-close" id="jpConsoleCerrar" aria-label="Cerrar consola">✕</button>
+    </header>
+    <div class="jp-console-content">
+      <div id="jpConsoleLoginPane">
+        <p class="jp-console-help">Para abrir esta ventana: ve a “Mi pedido”, escribe <b>JESUS CONSOLE</b> en el campo de descuento y pulsa “Aplicar”.</p>
+        <p class="jp-console-warning">Esta versión guarda cambios solo en este navegador. El acceso con usuario y contraseña es una barrera local, no autenticación segura; no publiques información privada aquí.</p>
+        <form class="jp-console-login" id="jpConsoleLoginForm">
+          <label for="jpConsoleUsuario">Usuario</label>
+          <input id="jpConsoleUsuario" name="username" type="text" autocomplete="username" required maxlength="80">
+          <label for="jpConsoleClave" style="margin-top:11px">Contraseña</label>
+          <input id="jpConsoleClave" name="password" type="password" autocomplete="current-password" required maxlength="120">
+          <button type="submit" class="jp-console-btn primary" id="jpConsoleLoginBtn" style="width:100%;margin-top:14px">Entrar</button>
+          <p class="jp-console-status" id="jpConsoleLoginEstado" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div id="jpConsoleWorkspace" hidden>
+        <p class="jp-console-warning">Modo local/exportable: “Guardar en este navegador” aplica los cambios solo aquí. Para publicarlos, descarga <b>datos-tienda.js</b> y reemplaza ese archivo en el repositorio. Las imágenes nuevas también se deben subir al repositorio.</p>
+        <div class="jp-console-tabs" role="tablist" aria-label="Secciones de edición">
+          <button type="button" class="jp-console-btn" data-jp-console-tab="catalogo" role="tab" aria-selected="true">Catálogo</button>
+          <button type="button" class="jp-console-btn" data-jp-console-tab="textos" role="tab" aria-selected="false">Títulos y textos</button>
+          <button type="button" class="jp-console-btn" data-jp-console-tab="configuracion" role="tab" aria-selected="false">Precios y funciones</button>
+          <button type="button" class="jp-console-btn" data-jp-console-tab="preguntas" role="tab" aria-selected="false">FAQ y legal</button>
+          <button type="button" class="jp-console-btn" data-jp-console-tab="datos" role="tab" aria-selected="false">JSON avanzado</button>
+        </div>
+        <section id="jpConsoleTabCatalogo" role="tabpanel">
+          <div class="jp-console-toolbar">
+            <label>Buscar fragancia<input class="jp-console-search" id="jpConsoleBuscar" type="search" placeholder="Nombre o código"></label>
+            <label>Seleccionar fragancia<select class="jp-console-select" id="jpConsoleLista"></select></label>
+            <button type="button" class="jp-console-btn" id="jpConsoleNuevo">＋ Agregar fragancia</button>
+          </div>
+          <form id="jpConsoleProductoForm">
+            <div class="jp-console-form-grid">
+              <div class="jp-console-field full"><span id="jpConsoleIdInterno">Selecciona una fragancia para editar.</span></div>
+              <label class="jp-console-field">Código / número<input id="jpConsoleNum" required maxlength="24"></label>
+              <label class="jp-console-field">Nombre<input id="jpConsoleNombre" required maxlength="100"></label>
+              <label class="jp-console-field">Género<select id="jpConsoleGenero"><option value="f">Mujer</option><option value="m">Hombre</option><option value="u">Unisex</option></select></label>
+              <label class="jp-console-field">Inspiración / marca<input id="jpConsoleInspiracion" maxlength="120"></label>
+              <label class="jp-console-field">Familia olfativa<input id="jpConsoleFamilia" maxlength="80"></label>
+              <label class="jp-console-field">Ruta de imagen<input id="jpConsoleImagen" maxlength="240" placeholder="imagenes/perfumes/001.jpg"></label>
+              <label class="jp-console-field full">Notas<textarea id="jpConsoleNotas" maxlength="500"></textarea></label>
+            </div>
+            <div class="jp-console-product-actions">
+              <button type="submit" class="jp-console-btn primary" id="jpConsoleGuardarProducto">Guardar en borrador</button>
+              <button type="button" class="jp-console-btn danger" id="jpConsoleEliminar" hidden>Eliminar fragancia</button>
+            </div>
+          </form>
+        </section>
+        <section id="jpConsoleTabTextos" role="tabpanel" hidden>
+          <p class="jp-console-help">Edita títulos, descripciones, etiquetas, botones y textos visibles de varias secciones. Puedes abrir y cerrar cada grupo.</p>
+          <div id="jpConsoleEditorTextos" class="jp-console-editor-groups"></div>
+          <h3 class="jp-console-subtitle">Bloque de promoción</h3>
+          <div id="jpConsoleEditorPromos" class="jp-console-editor-groups"></div>
+          <p class="jp-console-help">Estos campos cambian el contenido escrito; no modifican el código que hace funcionar la tienda.</p>
+        </section>
+        <section id="jpConsoleTabConfiguracion" role="tabpanel" hidden>
+          <p class="jp-console-help">Ajusta datos que afectan el funcionamiento de la tienda: contacto, precios, envíos y descuentos automáticos. Verifica los valores antes de guardarlos.</p>
+          <div class="jp-console-settings-grid">
+            <label class="jp-console-field">WhatsApp de la tienda (solo números)<input id="jpConsoleConfigWhatsapp" inputmode="numeric" maxlength="15"></label>
+            <label class="jp-console-field">TikTok (usuario)<input id="jpConsoleConfigTikTok" maxlength="25" placeholder="@usuario"></label>
+            <label class="jp-console-field">Horario de atención<input id="jpConsoleConfigHorario" maxlength="80"></label>
+            <label class="jp-console-field">Precio 30 ml ($)<input id="jpConsolePrecio30" type="number" min="0.01" step="0.01"></label>
+            <label class="jp-console-field">Precio 50 ml ($)<input id="jpConsolePrecio50" type="number" min="0.01" step="0.01"></label>
+            <label class="jp-console-field">Precio 100 ml ($)<input id="jpConsolePrecio100" type="number" min="0.01" step="0.01"></label>
+            <label class="jp-console-field">Envío en Guayaquil ($)<input id="jpConsoleEnvioGye" type="number" min="0" step="0.01"></label>
+            <label class="jp-console-field">Envío a provincias ($)<input id="jpConsoleEnvioProv" type="number" min="0" step="0.01"></label>
+            <label class="jp-console-field">Envío gratis desde ($)<input id="jpConsoleEnvioGratis" type="number" min="0" step="0.01"></label>
+            <label class="jp-console-field">Descuento por código (%)<input id="jpConsoleDescuentoCodigo" type="number" min="0" max="100" step="1"></label>
+            <label class="jp-console-field">Mínimo de frascos para combo 15%<input id="jpConsoleMinimo15" type="number" min="2" step="1"></label>
+            <label class="jp-console-field">Descuento de combo inicial (%)<input id="jpConsoleDescuento15" type="number" min="0" max="100" step="1"></label>
+            <label class="jp-console-field">Mínimo de frascos para combo mayor<input id="jpConsoleMinimo20" type="number" min="3" step="1"></label>
+            <label class="jp-console-field">Descuento de combo mayor (%)<input id="jpConsoleDescuento20" type="number" min="0" max="100" step="1"></label>
+          </div>
+          <label class="jp-console-check-field"><input id="jpConsolePromoPorGrupo" type="checkbox">Aplicar descuentos de combo solo a frascos del mismo tamaño</label>
+          <button type="button" class="jp-console-btn primary" id="jpConsoleAplicarConfiguracion" style="margin-top:12px">Aplicar ajustes al borrador</button>
+        </section>
+        <section id="jpConsoleTabPreguntas" role="tabpanel" hidden>
+          <p class="jp-console-help">Edita preguntas y respuestas frecuentes, además de los títulos y textos de envíos, cambios, pagos, privacidad y fragancias.</p>
+          <h3 class="jp-console-subtitle">Preguntas frecuentes</h3>
+          <div id="jpConsoleEditorFAQ" class="jp-console-data-list"></div>
+          <button type="button" class="jp-console-btn" id="jpConsoleAgregarFAQ">＋ Agregar pregunta frecuente</button>
+          <h3 class="jp-console-subtitle">Información legal</h3>
+          <div id="jpConsoleEditorLegal" class="jp-console-data-list"></div>
+        </section>
+        <section id="jpConsoleTabDatos" role="tabpanel" hidden>
+          <p class="jp-console-help">Editor para revisar el objeto completo. Las pestañas visuales son más sencillas; aquí puedes modificar cualquier campo del esquema. Conserva el formato JSON y pulsa “Validar JSON” antes de guardar o exportar.</p>
+          <textarea class="jp-console-json" id="jpConsoleJSON" spellcheck="false" aria-label="Datos completos editables en JSON"></textarea>
+          <button type="button" class="jp-console-btn" id="jpConsoleValidarJSON" style="margin-top:9px">Validar JSON</button>
+        </section>
+        <hr class="jp-console-separator">
+        <div class="jp-console-global-actions">
+          <button type="button" class="jp-console-btn primary" id="jpConsoleGuardarLocal">Guardar y aplicar aquí</button>
+          <button type="button" class="jp-console-btn" id="jpConsoleExportarJS">Descargar datos-tienda.js</button>
+          <button type="button" class="jp-console-btn" id="jpConsoleExportarJSON">Descargar respaldo JSON</button>
+          <button type="button" class="jp-console-btn" id="jpConsoleImportar">Importar JSON</button>
+          <button type="button" class="jp-console-btn danger" id="jpConsoleRestaurar">Restaurar datos publicados</button>
+          <input type="file" id="jpConsoleArchivo" accept=".json,application/json" hidden>
+        </div>
+        <p class="jp-console-status" id="jpConsoleEstado" role="status" aria-live="polite"></p>
+        <p class="jp-console-help">En “Títulos y textos” puedes editar las secciones escritas; en “Precios y funciones”, contacto, precios, envíos y combos; en “FAQ y legal”, preguntas y políticas. “Agregar fragancia” crea un registro en el catálogo. El archivo exportado no se publica por sí solo: reemplaza <code>datos-tienda.js</code> y sube las fotos que correspondan.</p>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(function(){
+  const JP_CONSOLE_USER_HASH="c9d71e0e023c249ad77ca61536adff684f5789bba0bc9c00e300aa392be321d7";
+  const JP_CONSOLE_SALT_HEX="436e2e47402e5a4a876b855974cad9b0";
+  const JP_CONSOLE_ITERATIONS=200000;
+  const overlay=document.getElementById("jpConsoleOverlay"),loginPane=document.getElementById("jpConsoleLoginPane"),workspace=document.getElementById("jpConsoleWorkspace");
+  const loginForm=document.getElementById("jpConsoleLoginForm"),loginEstado=document.getElementById("jpConsoleLoginEstado"),loginBtn=document.getElementById("jpConsoleLoginBtn");
+  const estado=document.getElementById("jpConsoleEstado"),lista=document.getElementById("jpConsoleLista"),buscar=document.getElementById("jpConsoleBuscar"),form=document.getElementById("jpConsoleProductoForm"),jsonArea=document.getElementById("jpConsoleJSON");
+  if(!overlay||!loginForm||!workspace) return;
+  let autenticado=false,borrador=null,idEditando=null,productoNuevo=false,cambiosPendientes=false,pestanaActual="catalogo";
+  function mensaje(texto,login){const destino=login?loginEstado:estado;if(destino)destino.textContent=texto||"";}
+  function clonarDatos(datos){return JSON.parse(JSON.stringify(datos));}
+  function setCampo(id,valor){const el=document.getElementById(id);if(el)el.value=valor==null?"":String(valor);}
+  function obtenerCampo(id){const el=document.getElementById(id);return el?el.value.trim():"";}
+  const JP_CONSOLE_TEXTOS_EXTRA={
+    "cupon.etiqueta":"🎄 SORPRESA NAVIDEÑA","cupon.titulo":"Un regalo de 5% de descuento","cupon.descripcion":"Este navegador recibe un código aleatorio propio. Si lo copias a otro navegador, no será válido allí. Canjeable una vez en este navegador y únicamente el 25 de diciembre de 2026. La clave secreta lo revela antes; no adelanta el día de canje.",
+    "cupon.reloj_titulo":"Faltan para que se active el cupón","cupon.zona":"Hora de Ecuador (Guayaquil)","cupon.codigo_info":"Código de este navegador · válido solo el 25/12/2026","cupon.boton_copiar":"📋 Copiar código","cupon.boton_aplicar":"Aplicar 5% a mi pedido","cupon.etiqueta_clave":"¿Tienes la clave secreta? Introdúcela para ver el código antes del 25.","cupon.boton_revelar":"Revelar código","cupon.placeholder_clave":"Escribe la clave secreta","cupon.nota":"El 5% se calcula sobre el total de productos después del descuento automático por combos; no aplica al envío.",
+    "recomienda.sello":"🎁 CLIENTE NUEVO + COMPRA = 5% PARA TI","recomienda.titulo":"Recomienda JESÚS PARFUM y gana 5%","recomienda.descripcion":"Por cada cliente nuevo que llegue por tu enlace y realice su primera compra, ganas un código del 5% de descuento para tu siguiente pedido.","recomienda.entrega":"Entrega manual: verificamos la primera compra del cliente nuevo y te enviamos el código por WhatsApp. Compartir o abrir el enlace sin una compra no activa el premio.","recomienda.instrucciones":"Genera tu enlace personal. Escribe tu nombre y agrega tu WhatsApp si quieres recibir allí el código; si no lo incluyes, escríbenos para reclamarlo.","recomienda.nombre_placeholder":"Tu nombre","recomienda.whatsapp_placeholder":"WhatsApp para el código (opcional)","recomienda.boton_enlace":"Generar enlace",
+    "top.sello":"🔥 SELECCIÓN ESTRELLA","top.titulo":"Los más pedidos en Ecuador","top.descripcion":"¿No sabes cuál elegir? Estos 6 nunca fallan.",
+    "como.titulo":"Cómo comprar","como.descripcion":"Tres pasos y listo. No necesitas crear cuenta ni tarjeta.","como.paso_1.titulo":"Arma tu pedido","como.paso_1.texto":"Busca tu fragancia, elige el tamaño (30, 50 o 100 ml) y agrégalo. Tu pedido se guarda solo, aunque cierres la página.","como.paso_2.titulo":"Elige cómo confirmar","como.paso_2.texto":"Elige WhatsApp para abrir el resumen listo o TikTok para copiarlo y pegarlo en el chat. Incluye productos, descuentos, envío y total.","como.paso_3.titulo":"Envía tus datos","como.paso_3.texto":"Completa el mensaje con nombre, dirección, ciudad y teléfono. Coordinamos el pago y la entrega por el canal que elegiste.",
+    "pagos.titulo":"Pagos y zonas de entrega","pagos.descripcion":"Confirmas tu pedido por WhatsApp o TikTok; coordinamos contigo el pago y el punto o courier.","pagos.metodos.titulo":"Métodos de pago aceptados","pagos.metodos.texto":"No pedimos datos de tarjeta en esta web. Pagas directamente al confirmar tu pedido por WhatsApp o TikTok:","pagos.guayaquil.titulo":"Puntos de entrega en Guayaquil","pagos.guayaquil.texto":"$5.00 o gratis desde $60.00 después de descuentos, solo para entregas en Guayaquil. Coordinamos día, hora y punto:","pagos.provincias.titulo":"Envíos a provincias","pagos.provincias.texto":"$7.00 por Servientrega, a domicilio o para retirar en agencia, con número de guía. La tarifa provincial es fija; el envío gratis desde $60 aplica solo en Guayaquil.","pagos.provincias.demora":"Tiempo estimado: 24 a 48 horas laborables, según la ciudad y la ruta del courier.",
+    "catalogo.titulo":"Nuestro catálogo","catalogo.descripcion":"Busca por nombre o marca. Toca una fragancia para ver notas, duración y tamaños.","catalogo.enlace_test":"¿No sabes cuál elegir? Haz el test.","catalogo.busqueda_placeholder":"Buscar: Armaf, Lattafa, Sauvage, Khamrah...","catalogo.populares":"Populares:","catalogo.filtro_uso":"Filtra por clima, ocasión o regalo","catalogo.ayuda":"Selección orientativa según las familias y notas descritas en cada ficha; la percepción puede variar.","carrito.titulo":"🛒 Tu pedido","footer.legal":"© 2026 JESÚS PARFUM. Fragancias inspiradas, no productos originales de las marcas mencionadas. Los nombres comerciales citados son propiedad de sus respectivos titulares y se usan solo como referencia olfativa."
+  };
+  const JP_CONSOLE_GRUPOS_TEXTO={seo:"Buscadores y redes",hero:"Portada",recomendador:"Recomendador de fragancias",video:"Videos",conoce:"Conoce la tienda",beneficios:"Beneficios",catalogo:"Catálogo",precios:"Precios",marca:"Información de marca",recomendaciones:"Recomendaciones",guia:"Guía de fragancias",faq:"Preguntas frecuentes",legal:"Información legal",footer:"Pie de página",cupon:"Cupón navideño",recomienda:"Programa de recomendación",top:"Más pedidos",como:"Cómo comprar",pagos:"Pagos y entregas",carrito:"Pedido"};
+  const JP_CONSOLE_NOMBRES_TEXTO={titulo:"Título",descripcion:"Descripción",texto:"Texto",detalle:"Detalle",sello:"Etiqueta pequeña",etiqueta:"Etiqueta",boton:"Texto del botón",boton_catalogo:"Botón de catálogo",boton_test:"Botón del test",boton_chat:"Botón del chat",boton_asesoria:"Botón de asesoría",boton_whatsapp:"Botón de WhatsApp",boton_enlace:"Botón para generar enlace",boton_copiar:"Botón para copiar",boton_aplicar:"Botón para aplicar",boton_revelar:"Botón para revelar",placeholder_clave:"Ayuda dentro del campo de clave",nombre_placeholder:"Ayuda dentro del campo de nombre",whatsapp_placeholder:"Ayuda dentro del campo de WhatsApp",reloj_titulo:"Título de la cuenta regresiva",codigo_info:"Texto del código",etiqueta_clave:"Instrucción de la clave",nota:"Nota",privacidad:"Aviso de privacidad",ejemplo:"Ejemplo",ayuda:"Texto de ayuda",filtro_uso:"Título de filtros",populares:"Etiqueta de búsquedas",enlace_test:"Enlace al test",demora:"Tiempo de entrega",instrucciones:"Instrucciones",entrega:"Información de entrega",paso_1:"Paso 1",paso_2:"Paso 2",paso_3:"Paso 3",nombre:"Nombre",seo:"SEO"};
+  function nombreCampoContenido(clave){
+    return clave.split(".").slice(1).map(parte=>JP_CONSOLE_NOMBRES_TEXTO[parte]||parte.replace(/_/g," ").replace(/\b[a-záéíóúñ]/g,c=>c.toLocaleUpperCase("es"))).join(" / ")||clave;
+  }
+  function crearCampoContenido(propiedad,clave,valor){
+    const etiqueta=document.createElement("label");etiqueta.className="jp-console-field";
+    const titulo=document.createElement("span");titulo.textContent=nombreCampoContenido(clave);etiqueta.appendChild(titulo);
+    const largo=String(valor||"").length>95||/(descripcion|texto|detalle|nota|instrucciones|entrega|demora|ejemplo)/i.test(clave);
+    const control=document.createElement(largo?"textarea":"input");
+    control.value=valor==null?"":String(valor);control.maxLength=1400;control.dataset.jpConsoleMapa=propiedad;control.dataset.jpConsoleClave=clave;
+    if(largo)control.rows=3;else control.type="text";
+    control.setAttribute("aria-label",`${JP_CONSOLE_GRUPOS_TEXTO[clave.split(".")[0]]||"Contenido"}: ${nombreCampoContenido(clave)}`);
+    control.addEventListener("input",()=>{cambiosPendientes=true;});etiqueta.appendChild(control);return etiqueta;
+  }
+  function renderizarEditorMapa(id,propiedad,extras){
+    const host=document.getElementById(id);if(!host||!borrador)return;
+    host.replaceChildren();
+    const valores=Object.assign({},extras||{},borrador[propiedad]||{}),grupos=new Map();
+    Object.keys(valores).forEach(clave=>{const grupo=clave.split(".")[0];if(!grupos.has(grupo))grupos.set(grupo,[]);grupos.get(grupo).push(clave);});
+    let indice=0;
+    grupos.forEach((claves,grupo)=>{
+      const detalle=document.createElement("details");detalle.className="jp-console-editor-group";detalle.open=indice<2;indice++;
+      const resumen=document.createElement("summary");resumen.textContent=JP_CONSOLE_GRUPOS_TEXTO[grupo]||grupo.replace(/_/g," ");detalle.appendChild(resumen);
+      const campos=document.createElement("div");campos.className="jp-console-editor-fields";
+      claves.forEach(clave=>campos.appendChild(crearCampoContenido(propiedad,clave,valores[clave])));
+      detalle.appendChild(campos);host.appendChild(detalle);
+    });
+  }
+  function sincronizarEditorMapa(propiedad,id){
+    const host=document.getElementById(id);if(!host||!borrador)return true;
+    const valores=Object.assign({},borrador[propiedad]||{});
+    host.querySelectorAll("[data-jp-console-mapa]").forEach(campo=>{if(campo.dataset.jpConsoleMapa===propiedad)valores[campo.dataset.jpConsoleClave]=campo.value;});
+    borrador[propiedad]=valores;cambiosPendientes=true;return true;
+  }
+  function renderizarEditoresTexto(){
+    renderizarEditorMapa("jpConsoleEditorTextos","textos",JP_CONSOLE_TEXTOS_EXTRA);
+    renderizarEditorMapa("jpConsoleEditorPromos","promociones",{});
+  }
+  function sincronizarEditoresTexto(){
+    sincronizarEditorMapa("textos","jpConsoleEditorTextos");
+    sincronizarEditorMapa("promociones","jpConsoleEditorPromos");
+    actualizarJSON();mensaje("Títulos y textos aplicados al borrador.");return true;
+  }
+  function renderizarConfiguracion(){
+    if(!borrador)return;
+    const c=borrador.config||{},precios=c.precios||{},envio=c.envio||{};
+    setCampo("jpConsoleConfigWhatsapp",c.whatsapp||"593996428137");
+    setCampo("jpConsoleConfigTikTok",c.tiktok||"@jesusparfumec");setCampo("jpConsoleConfigHorario",c.horario||"Lunes a sábado, 09:00–19:00");
+    setCampo("jpConsolePrecio30",precios["30"]==null?12.5:precios["30"]);setCampo("jpConsolePrecio50",precios["50"]==null?15.5:precios["50"]);setCampo("jpConsolePrecio100",precios["100"]==null?24:precios["100"]);
+    setCampo("jpConsoleEnvioGye",envio.guayaquil==null?5:envio.guayaquil);setCampo("jpConsoleEnvioProv",envio.provincia==null?7:envio.provincia);
+    setCampo("jpConsoleEnvioGratis",c.envioGratisDesde==null?60:c.envioGratisDesde);setCampo("jpConsoleDescuentoCodigo",c.descuentoCodigo==null?5:c.descuentoCodigo);
+    setCampo("jpConsoleMinimo15",c.minimoDesc15==null?2:c.minimoDesc15);setCampo("jpConsoleDescuento15",c.descuentoCombo15==null?15:c.descuentoCombo15);
+    setCampo("jpConsoleMinimo20",c.minimoDesc20==null?4:c.minimoDesc20);setCampo("jpConsoleDescuento20",c.descuentoCombo20==null?20:c.descuentoCombo20);
+    const combo=document.getElementById("jpConsolePromoPorGrupo");if(combo)combo.checked=c.promoPorGrupo!==false;
+  }
+  function sincronizarConfiguracion(){
+    if(!borrador)return false;
+    const digitos=obtenerCampo("jpConsoleConfigWhatsapp").replace(/\D/g,""),tiktok=obtenerCampo("jpConsoleConfigTikTok").replace(/^@/,""),horario=obtenerCampo("jpConsoleConfigHorario");
+    const numero=id=>{const e=document.getElementById(id);return e?e.valueAsNumber:NaN;};
+    const precio30=numero("jpConsolePrecio30"),precio50=numero("jpConsolePrecio50"),precio100=numero("jpConsolePrecio100"),envioGye=numero("jpConsoleEnvioGye"),envioProv=numero("jpConsoleEnvioProv"),envioGratis=numero("jpConsoleEnvioGratis");
+    const codigo=numero("jpConsoleDescuentoCodigo"),minimo15=numero("jpConsoleMinimo15"),descuento15=numero("jpConsoleDescuento15"),minimo20=numero("jpConsoleMinimo20"),descuento20=numero("jpConsoleDescuento20");
+    if(!/^\d{10,15}$/.test(digitos)){mensaje("El WhatsApp debe tener entre 10 y 15 números.");return false;}
+    if(!/^[a-zA-Z0-9._]{1,24}$/.test(tiktok)){mensaje("Revisa el usuario de TikTok: usa letras, números, puntos o guion bajo.");return false;}
+    if(!horario){mensaje("Escribe el horario que quieres mostrar en la promoción.");return false;}
+    if([precio30,precio50,precio100].some(x=>!Number.isFinite(x)||x<=0)||[envioGye,envioProv,envioGratis].some(x=>!Number.isFinite(x)||x<0)){mensaje("Revisa los precios y costos de envío; deben ser números válidos y no negativos.");return false;}
+    if(!Number.isInteger(minimo15)||minimo15<2||!Number.isInteger(minimo20)||minimo20<=minimo15){mensaje("El combo mayor debe empezar con más frascos que el combo inicial; el primer mínimo debe ser 2 o más.");return false;}
+    if([codigo,descuento15,descuento20].some(x=>!Number.isFinite(x)||x<0||x>100)){mensaje("Los porcentajes de descuento deben estar entre 0 y 100.");return false;}
+    const c=Object.assign({},borrador.config||{}),precios=Object.assign({},c.precios||{}),envio=Object.assign({},c.envio||{});
+    c.whatsapp=digitos;c.tiktok="@"+tiktok;c.horario=horario;precios["30"]=precio30;precios["50"]=precio50;precios["100"]=precio100;
+    envio.guayaquil=envioGye;envio.provincia=envioProv;c.precios=precios;c.envio=envio;c.envioGratisDesde=envioGratis;c.descuentoCodigo=codigo;
+    c.minimoDesc15=minimo15;c.descuentoCombo15=descuento15;c.minimoDesc20=minimo20;c.descuentoCombo20=descuento20;
+    c.promoPorGrupo=!!document.getElementById("jpConsolePromoPorGrupo").checked;
+    borrador.config=c;cambiosPendientes=true;actualizarJSON();mensaje("Ajustes aplicados al borrador. Guarda aquí o exporta el archivo.");return true;
+  }
+  function campoTarjeta(titulo,valor,area,atributos){
+    const label=document.createElement("label");label.className="jp-console-field";const span=document.createElement("span");span.textContent=titulo;label.appendChild(span);
+    const control=document.createElement(area?"textarea":"input");control.value=valor==null?"":String(valor);control.maxLength=1800;if(area)control.rows=4;else control.type="text";
+    Object.entries(atributos||{}).forEach(([k,v])=>control.dataset[k]=v);control.addEventListener("input",()=>{cambiosPendientes=true;});label.appendChild(control);return label;
+  }
+  function renderizarEditoresPreguntas(){
+    if(!borrador)return;
+    const filas=Array.isArray(borrador.preguntasLegales)?borrador.preguntasLegales:[],hostFAQ=document.getElementById("jpConsoleEditorFAQ"),hostLegal=document.getElementById("jpConsoleEditorLegal");
+    hostFAQ.replaceChildren();hostLegal.replaceChildren();
+    filas.filter(f=>f&&f.tipo==="FAQ").forEach(f=>{
+      const card=document.createElement("article");card.className="jp-console-editor-card";card.dataset.jpConsoleFaqCard=f.clave;
+      const title=document.createElement("h4");title.textContent=`Pregunta frecuente · ${f.clave}`;card.appendChild(title);
+      const grid=document.createElement("div");grid.className="jp-console-form-grid";
+      grid.appendChild(campoTarjeta("Pregunta",f.pregunta,false,{jpConsoleFaqClave:f.clave,jpConsoleFaqCampo:"pregunta"}));
+      const respuesta=campoTarjeta("Respuesta",f.respuesta,true,{jpConsoleFaqClave:f.clave,jpConsoleFaqCampo:"respuesta"});respuesta.classList.add("full");grid.appendChild(respuesta);card.appendChild(grid);
+      const acciones=document.createElement("div");acciones.className="jp-console-product-actions";const borrar=document.createElement("button");borrar.type="button";borrar.className="jp-console-btn danger";borrar.textContent="Eliminar pregunta";borrar.addEventListener("click",()=>eliminarPreguntaFAQ(f.clave));acciones.appendChild(borrar);card.appendChild(acciones);hostFAQ.appendChild(card);
+    });
+    const grupos=new Map();
+    filas.filter(f=>f&&f.tipo==="Legal").forEach(f=>{
+      const coincidencia=String(f.clave||"").match(/^(.*)\.(titulo|texto)$/);if(!coincidencia)return;
+      const base=coincidencia[1];if(!grupos.has(base))grupos.set(base,{});grupos.get(base)[coincidencia[2]==="titulo"?"titulo":"texto"]=f;
+    });
+    grupos.forEach((g,base)=>{
+      const card=document.createElement("article");card.className="jp-console-editor-card";card.dataset.jpConsoleLegalCard=base;
+      const title=document.createElement("h4");title.textContent=nombreCampoContenido(base+".titulo");card.appendChild(title);
+      const grid=document.createElement("div");grid.className="jp-console-form-grid";
+      const titulo=campoTarjeta("Título de la sección",g.titulo?g.titulo.pregunta:(g.texto&&g.texto.pregunta)||"",false,{jpConsoleLegalBase:base,jpConsoleLegalCampo:"titulo"});
+      const texto=campoTarjeta("Texto de la sección",g.texto?g.texto.respuesta:"",true,{jpConsoleLegalBase:base,jpConsoleLegalCampo:"texto"});texto.classList.add("full");grid.append(titulo,texto);card.appendChild(grid);hostLegal.appendChild(card);
+    });
+    if(!hostFAQ.children.length){const aviso=document.createElement("p");aviso.className="jp-console-help";aviso.textContent="No hay preguntas frecuentes todavía.";hostFAQ.appendChild(aviso);}
+    if(!hostLegal.children.length){const aviso=document.createElement("p");aviso.className="jp-console-help";aviso.textContent="No se encontraron secciones legales editables en este archivo.";hostLegal.appendChild(aviso);}
+  }
+  function sincronizarEditoresPreguntas(){
+    if(!borrador)return false;
+    if(!Array.isArray(borrador.preguntasLegales))borrador.preguntasLegales=[];
+    const filas=borrador.preguntasLegales,clavesFAQ=new Set();
+    document.querySelectorAll("[data-jp-console-faq-card]").forEach(card=>{
+      const clave=card.dataset.jpConsoleFaqCard,campos=card.querySelectorAll("[data-jp-console-faq-campo]"),fila=filas.find(f=>f&&f.tipo==="FAQ"&&f.clave===clave);
+      if(!fila)throw new Error("No se encontró una pregunta frecuente del borrador.");
+      if(!clave||clavesFAQ.has(clave))throw new Error("Cada pregunta frecuente debe tener una clave única.");clavesFAQ.add(clave);
+      campos.forEach(campo=>{fila[campo.dataset.jpConsoleFaqCampo]=campo.value;});
+      if(!String(fila.pregunta||"").trim()||!String(fila.respuesta||"").trim())throw new Error("Completa la pregunta y la respuesta de cada FAQ.");
+    });
+    document.querySelectorAll("[data-jp-console-legal-card]").forEach(card=>{
+      const base=card.dataset.jpConsoleLegalCard,titulo=card.querySelector('[data-jp-console-legal-campo="titulo"]')?.value||"",texto=card.querySelector('[data-jp-console-legal-campo="texto"]')?.value||"";
+      if(!titulo.trim()||!texto.trim())throw new Error("Completa el título y el texto de cada sección legal.");
+      let filaTitulo=filas.find(f=>f&&f.tipo==="Legal"&&f.clave===base+".titulo"),filaTexto=filas.find(f=>f&&f.tipo==="Legal"&&f.clave===base+".texto");
+      if(!filaTitulo){filaTitulo={clave:base+".titulo",tipo:"Legal",pregunta:"",respuesta:""};filas.push(filaTitulo);}if(!filaTexto){filaTexto={clave:base+".texto",tipo:"Legal",pregunta:"",respuesta:""};filas.push(filaTexto);}
+      filaTitulo.pregunta=titulo;filaTitulo.respuesta="";filaTexto.respuesta=texto;
+    });
+    cambiosPendientes=true;actualizarJSON();mensaje("Preguntas y textos legales aplicados al borrador.");return true;
+  }
+  function sincronizarEditoresPreguntasSegura(){try{return sincronizarEditoresPreguntas();}catch(e){mensaje(e.message||"Revisa preguntas y textos legales.");return false;}}
+  function agregarPreguntaFAQ(){
+    if(!sincronizarEditoresPreguntasSegura())return;
+    const usadas=new Set(borrador.preguntasLegales.filter(f=>f&&f.tipo==="FAQ").map(f=>f.clave));let n=1,clave="";
+    do{clave=`faq.personalizada_${n++}`;}while(usadas.has(clave));
+    borrador.preguntasLegales.push({clave,tipo:"FAQ",pregunta:"¿Nueva pregunta frecuente?",respuesta:"Escribe aquí la respuesta."});
+    cambiosPendientes=true;renderizarEditoresPreguntas();actualizarJSON();mensaje("Pregunta agregada al borrador. Edita su texto antes de guardar.");
+  }
+  function eliminarPreguntaFAQ(clave){
+    if(!sincronizarEditoresPreguntasSegura())return;
+    const faqs=borrador.preguntasLegales.filter(f=>f&&f.tipo==="FAQ");
+    if(faqs.length<=1){mensaje("Debe quedar al menos una pregunta frecuente.");return;}
+    const fila=faqs.find(f=>f.clave===clave);if(!fila||!confirm(`¿Eliminar la pregunta “${fila.pregunta}” del borrador?`))return;
+    borrador.preguntasLegales=borrador.preguntasLegales.filter(f=>!(f&&f.tipo==="FAQ"&&f.clave===clave));
+    cambiosPendientes=true;renderizarEditoresPreguntas();actualizarJSON();mensaje("Pregunta eliminada del borrador; guarda o exporta para conservar el cambio.");
+  }
+  function normalizarLista(){
+
+
+    if(!borrador||!Array.isArray(borrador.catalogo))return;
+    const consulta=(buscar&&buscar.value||"").trim().toLocaleLowerCase("es");
+    const visibles=borrador.catalogo.filter(p=>!consulta||`${p.num} ${p.n}`.toLocaleLowerCase("es").includes(consulta));
+    lista.replaceChildren();
+    if(!visibles.length){const o=document.createElement("option");o.value="";o.textContent="Sin resultados";lista.appendChild(o);lista.disabled=true;return;}
+    lista.disabled=false;
+    visibles.forEach(p=>{const o=document.createElement("option");o.value=String(p.id);o.textContent=`${p.num} — ${p.n}`;lista.appendChild(o);});
+    const preferido=idEditando==null?"":String(idEditando);
+    lista.value=visibles.some(p=>String(p.id)===preferido)?preferido:String(visibles[0].id);
+    cargarProducto(lista.value);
+  }
+  function cargarProducto(id){
+    const p=borrador&&borrador.catalogo.find(x=>String(x.id)===String(id));
+    if(!p)return;
+    productoNuevo=false;idEditando=p.id;
+    document.getElementById("jpConsoleIdInterno").textContent=`ID interno: ${p.id}`;
+    setCampo("jpConsoleNum",p.num);setCampo("jpConsoleNombre",p.n);setCampo("jpConsoleGenero",p.g);
+    setCampo("jpConsoleInspiracion",p.insp);setCampo("jpConsoleFamilia",p.fam);setCampo("jpConsoleImagen",p.img);setCampo("jpConsoleNotas",p.notas);
+    document.getElementById("jpConsoleEliminar").hidden=false;
+  }
+  function nuevoProducto(){
+    productoNuevo=true;idEditando=null;
+    const maximo=borrador.catalogo.reduce((m,p)=>/^\d+$/.test(String(p.num))?Math.max(m,Number(p.num)):m,0);
+    const num=String(maximo+1).padStart(3,"0");
+    document.getElementById("jpConsoleIdInterno").textContent="ID interno: se asignará automáticamente al guardar.";
+    setCampo("jpConsoleNum",num);setCampo("jpConsoleNombre","");setCampo("jpConsoleGenero","u");
+    setCampo("jpConsoleInspiracion","");setCampo("jpConsoleFamilia","");setCampo("jpConsoleImagen",`imagenes/perfumes/${num}.jpg`);setCampo("jpConsoleNotas","");
+    document.getElementById("jpConsoleEliminar").hidden=true;document.getElementById("jpConsoleNombre").focus();
+  }
+  function actualizarJSON(){if(jsonArea&&borrador)jsonArea.value=JSON.stringify(borrador,null,2);}
+  function sincronizarJSON(){
+    let datos;
+    try{datos=JSON.parse(jsonArea.value);}catch(e){mensaje("JSON inválido: revisa comas, comillas y llaves.");return false;}
+    if(!jpConsoleDatosValidos(datos)){mensaje("Los datos no pasan la validación: revisa versión 1, catálogo, textos y preguntas frecuentes/legales.");return false;}
+    borrador=datos;cambiosPendientes=true;normalizarLista();actualizarJSON();mensaje("JSON válido. Puedes guardarlo localmente o exportarlo.");return true;
+  }
+  function sincronizarPestanaActual(){
+    if(pestanaActual==="textos")return sincronizarEditoresTexto();
+    if(pestanaActual==="configuracion")return sincronizarConfiguracion();
+    if(pestanaActual==="preguntas")return sincronizarEditoresPreguntasSegura();
+    if(pestanaActual==="datos")return sincronizarJSON();
+    return true;
+  }
+  function obtenerBorrador(){
+    if(!sincronizarPestanaActual())return null;
+    if(!jpConsoleDatosValidos(borrador)){mensaje("Los datos están incompletos o no son válidos.");return null;}
+    return clonarDatos(borrador);
+  }
+  function abrirConsolaLocal(){
+    overlay.hidden=false;loginPane.hidden=false;workspace.hidden=true;mensaje("",true);
+    document.getElementById("jpConsoleUsuario").value="";document.getElementById("jpConsoleClave").value="";
+    setTimeout(()=>document.getElementById("jpConsoleUsuario").focus(),30);
+  }
+  function cerrarConsola(){
+    if(cambiosPendientes&&!confirm("Hay cambios en el borrador que aún no guardaste ni exportaste. ¿Cerrar y descartarlos?"))return;
+    autenticado=false;borrador=null;idEditando=null;productoNuevo=false;cambiosPendientes=false;
+    overlay.hidden=true;loginPane.hidden=false;workspace.hidden=true;
+  }
+  async function derivarHash(usuario,clave){
+    if(!window.crypto||!window.crypto.subtle||!window.TextEncoder)throw new Error("Abre la página publicada por HTTPS para iniciar sesión.");
+    const hex=JP_CONSOLE_SALT_HEX.match(/.{2}/g)||[],salt=new Uint8Array(hex.map(x=>parseInt(x,16)));
+    const material=new TextEncoder().encode(`${usuario.trim().toLowerCase()}\u0000${clave}`);
+    const llave=await window.crypto.subtle.importKey("raw",material,"PBKDF2",false,["deriveBits"]);
+    const bits=await window.crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:JP_CONSOLE_ITERATIONS,hash:"SHA-256"},llave,256);
+    return Array.from(new Uint8Array(bits),x=>x.toString(16).padStart(2,"0")).join("");
+  }
+  async function iniciarSesion(evento){
+    evento.preventDefault();if(loginBtn)loginBtn.disabled=true;mensaje("Verificando…",true);
+    try{
+      const usuario=document.getElementById("jpConsoleUsuario").value,clave=document.getElementById("jpConsoleClave").value;
+      const hash=await derivarHash(usuario,clave);
+      if(hash!==JP_CONSOLE_USER_HASH){mensaje("Usuario o contraseña incorrectos.",true);document.getElementById("jpConsoleClave").value="";document.getElementById("jpConsoleClave").focus();return;}
+      autenticado=true;loginPane.hidden=true;workspace.hidden=false;
+      borrador=clonarDatos(jpConsoleDatosValidos(JP_WEB_DATA)?JP_WEB_DATA:JP_WEB_DATA_PUBLICADO);cambiosPendientes=false;pestanaActual="catalogo";
+      document.querySelectorAll("[data-jp-console-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.jpConsoleTab==="catalogo"?"true":"false"));
+      const paneles={catalogo:"jpConsoleTabCatalogo",textos:"jpConsoleTabTextos",configuracion:"jpConsoleTabConfiguracion",preguntas:"jpConsoleTabPreguntas",datos:"jpConsoleTabDatos"};
+      Object.entries(paneles).forEach(([clave,id])=>{document.getElementById(id).hidden=clave!=="catalogo";});
+      if(buscar)buscar.value="";normalizarLista();renderizarEditoresTexto();renderizarConfiguracion();renderizarEditoresPreguntas();actualizarJSON();mensaje("Consola abierta. Aún no has guardado cambios.");
+    }catch(e){mensaje(e.message||"No se pudo verificar el acceso.",true);}
+    finally{if(loginBtn)loginBtn.disabled=false;}
+  }
+  function guardarProducto(evento){
+    evento.preventDefault();if(!autenticado||!borrador)return;
+    const p={num:obtenerCampo("jpConsoleNum"),n:obtenerCampo("jpConsoleNombre"),g:obtenerCampo("jpConsoleGenero"),insp:obtenerCampo("jpConsoleInspiracion"),fam:obtenerCampo("jpConsoleFamilia"),img:obtenerCampo("jpConsoleImagen"),notas:obtenerCampo("jpConsoleNotas")};
+    if(!p.num||!p.n||!["f","m","u"].includes(p.g)){mensaje("Completa código, nombre y género.");return;}
+    const repetido=borrador.catalogo.some(x=>String(x.num).trim().toLowerCase()===p.num.toLowerCase()&&(!productoNuevo&&x.id===idEditando?false:true));
+    if(repetido){mensaje("Ese código/número ya está asignado a otra fragancia.");return;}
+    if(productoNuevo){
+      p.id=borrador.catalogo.reduce((m,x)=>Math.max(m,Number(x.id)||0),-1)+1;
+      borrador.catalogo.push(p);idEditando=p.id;productoNuevo=false;
+    }else{
+      const i=borrador.catalogo.findIndex(x=>x.id===idEditando);
+      if(i<0){mensaje("No se encontró la fragancia que intentas editar.");return;}
+      p.id=idEditando;borrador.catalogo[i]=Object.assign({},borrador.catalogo[i],p);
+    }
+    cambiosPendientes=true;normalizarLista();actualizarJSON();mensaje("Cambios en borrador. Pulsa “Guardar y aplicar aquí” o descarga el archivo para publicarlos.");
+  }
+  function eliminarProducto(){
+    if(!autenticado||!borrador||productoNuevo)return;
+    const p=borrador.catalogo.find(x=>x.id===idEditando);if(!p)return;
+    if(borrador.catalogo.length<=1){mensaje("Debe quedar al menos una fragancia en el catálogo.");return;}
+    if(!confirm(`¿Eliminar ${p.n} (${p.num}) del borrador?`))return;
+    borrador.catalogo=borrador.catalogo.filter(x=>x.id!==idEditando);idEditando=null;cambiosPendientes=true;normalizarLista();actualizarJSON();mensaje("Fragancia eliminada del borrador; falta guardar o exportar.");
+  }
+  function cambiarPestana(pestana){
+    if(!sincronizarPestanaActual())return;
+    pestanaActual=pestana;
+    const paneles={catalogo:"jpConsoleTabCatalogo",textos:"jpConsoleTabTextos",configuracion:"jpConsoleTabConfiguracion",preguntas:"jpConsoleTabPreguntas",datos:"jpConsoleTabDatos"};
+    Object.entries(paneles).forEach(([clave,id])=>{document.getElementById(id).hidden=clave!==pestana;});
+    document.querySelectorAll("[data-jp-console-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.jpConsoleTab===pestana?"true":"false"));
+    if(pestana==="textos")renderizarEditoresTexto();
+    if(pestana==="configuracion")renderizarConfiguracion();
+    if(pestana==="preguntas")renderizarEditoresPreguntas();
+    if(pestana==="datos")actualizarJSON();
+  }
+  function descargar(nombre,contenido,tipo){
+    const blob=new Blob([contenido],{type:tipo}),url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  function exportarJS(){
+    const datos=obtenerBorrador();if(!datos)return;
+    descargar("datos-tienda.js","window.JP_WEB_DATA = "+JSON.stringify(datos,null,2)+";\n","text/javascript;charset=utf-8");
+    mensaje("Descargado datos-tienda.js. Para publicarlo, reemplaza el archivo del repositorio.");
+  }
+  function exportarJSON(){
+    const datos=obtenerBorrador();if(!datos)return;
+    descargar("datos-tienda-respaldo.json",JSON.stringify(datos,null,2)+"\n","application/json;charset=utf-8");
+    mensaje("Respaldo JSON descargado.");
+  }
+  function guardarLocal(){
+    const datos=obtenerBorrador();if(!datos)return;
+    try{localStorage.setItem(JP_CONSOLE_DATOS_KEY,JSON.stringify(datos));cambiosPendientes=false;mensaje("Guardado en este navegador. Aplicando los cambios…");setTimeout(()=>window.location.reload(),450);}
+    catch(e){mensaje("No se pudo guardar en este navegador. Exporta el JSON para no perder los cambios.");}
+  }
+  async function importarJSON(evento){
+    const archivo=evento.target.files&&evento.target.files[0];if(!archivo)return;
+    try{
+      const datos=JSON.parse(await archivo.text());if(!jpConsoleDatosValidos(datos))throw new Error("El JSON no cumple la estructura de datos-tienda.js.");
+      borrador=datos;cambiosPendientes=true;productoNuevo=false;idEditando=null;normalizarLista();
+      if(pestanaActual==="textos")renderizarEditoresTexto();if(pestanaActual==="configuracion")renderizarConfiguracion();if(pestanaActual==="preguntas")renderizarEditoresPreguntas();
+      actualizarJSON();mensaje("JSON importado al borrador. Revísalo y guarda o exporta.");
+    }catch(e){mensaje(e.message||"No se pudo importar el JSON.");}
+    finally{evento.target.value="";}
+  }
+  function restaurarPublicado(){
+    if(!confirm("Esto borrará los cambios guardados solo en este navegador. Los datos publicados en el sitio no cambian. ¿Continuar?"))return;
+    try{localStorage.removeItem(JP_CONSOLE_DATOS_KEY);cambiosPendientes=false;mensaje("Datos locales borrados; cargando la versión publicada…");setTimeout(()=>window.location.reload(),350);}
+    catch(e){mensaje("No se pudieron borrar los datos locales.");}
+  }
+  loginForm.addEventListener("submit",iniciarSesion);
+  document.getElementById("jpConsoleCerrar").addEventListener("click",cerrarConsola);
+  document.getElementById("jpConsoleGuardarLocal").addEventListener("click",guardarLocal);
+  document.getElementById("jpConsoleExportarJS").addEventListener("click",exportarJS);
+  document.getElementById("jpConsoleExportarJSON").addEventListener("click",exportarJSON);
+  document.getElementById("jpConsoleValidarJSON").addEventListener("click",sincronizarJSON);
+  document.getElementById("jpConsoleAplicarConfiguracion").addEventListener("click",sincronizarConfiguracion);
+  document.getElementById("jpConsoleAgregarFAQ").addEventListener("click",agregarPreguntaFAQ);
+  document.getElementById("jpConsoleTabConfiguracion").addEventListener("input",()=>{cambiosPendientes=true;});
+  document.getElementById("jpConsoleImportar").addEventListener("click",()=>document.getElementById("jpConsoleArchivo").click());
+  document.getElementById("jpConsoleArchivo").addEventListener("change",importarJSON);
+  document.getElementById("jpConsoleRestaurar").addEventListener("click",restaurarPublicado);
+  document.getElementById("jpConsoleNuevo").addEventListener("click",nuevoProducto);
+  document.getElementById("jpConsoleEliminar").addEventListener("click",eliminarProducto);
+  form.addEventListener("submit",guardarProducto);
+  lista.addEventListener("change",()=>cargarProducto(lista.value));
+  buscar.addEventListener("input",normalizarLista);
+  document.querySelectorAll("[data-jp-console-tab]").forEach(b=>b.addEventListener("click",()=>cambiarPestana(b.dataset.jpConsoleTab)));
+  overlay.addEventListener("click",evento=>{if(evento.target===overlay)cerrarConsola();});
+  document.addEventListener("keydown",evento=>{if(evento.key==="Escape"&&!overlay.hidden)cerrarConsola();});
+  window.abrirConsolaLocal=abrirConsolaLocal;
 })();
 </script>
 <script src="luxury-3d.js" defer></script>
