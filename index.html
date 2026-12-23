@@ -1453,11 +1453,14 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
     </div>
     <div class="videos-tk" id="videosTk" role="group" aria-label="Videos de Jesús Parfum">
       <div class="marco-tk" id="marcoTk">
-        <video class="video-propio" id="videoPropio" src="video-jesusparfum.mp4" playsinline loop preload="metadata" aria-label="Video original de Jesús Parfum"></video>
+        <video class="video-propio" id="videoPropio" src="video-jesusparfum.mp4" poster="video-jesusparfum-poster.jpg" playsinline loop preload="metadata" aria-label="Video original de Jesús Parfum"></video>
         <button type="button" class="sonido-btn off" id="sonidoBtn" aria-label="Reproducir el video original con sonido">▶ 🔊 Con sonido</button>
       </div>
       <div class="marco-tk" id="marcoTkNuevo">
-        <video class="video-propio" id="videoNuevo" src="jesusparfum.mp4" playsinline loop preload="metadata" aria-label="Video nuevo de Jesús Parfum"></video>
+        <video class="video-propio" id="videoNuevo" poster="jesusparfum-poster.jpg" playsinline loop preload="metadata" aria-label="Video nuevo de Jesús Parfum">
+          <source src="jesusparfum-h264.mp4" type="video/mp4">
+          <source src="jesusparfum.mp4" type="video/mp4">
+        </video>
         <button type="button" class="sonido-btn off" id="sonidoBtnNuevo" aria-label="Reproducir el video nuevo con sonido">▶ 🔊 Con sonido</button>
       </div>
     </div>
