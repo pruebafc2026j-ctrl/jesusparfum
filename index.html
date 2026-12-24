@@ -531,8 +531,13 @@ p.conoce-ej{color:var(--oro-claro);font-size:.82rem;line-height:1.6}
 .fila-codigo input:disabled{opacity:.6}
 .ref-gen{max-width:520px;margin:20px auto 0;padding:16px;border:1px solid var(--linea);border-radius:var(--radio);background:var(--panel)}
 .ref-gen p{font-size:.82rem;color:#d7d2c9}
-.link-ref{margin-top:10px;font-size:.78rem;word-break:break-all;min-height:1em}
-.link-ref a{color:var(--oro-claro)}
+.link-ref{margin-top:10px;font-size:.78rem;overflow-wrap:anywhere;min-height:1em}
+.link-ref>a{color:var(--oro-claro)}
+.link-ref-acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.link-ref-acciones .btn-mini,.link-ref-acciones .link-ref-whatsapp{min-height:38px;display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border-radius:9px;font-size:.74rem;font-weight:800;cursor:pointer;text-decoration:none}
+.link-ref-acciones .link-ref-whatsapp{background:#25d366;color:#07391d;border:1px solid rgba(37,211,102,.55)}
+.link-ref-acciones .link-ref-whatsapp:hover{filter:brightness(1.07)}
+@media(max-width:520px){.link-ref-acciones>*{flex:1 1 100%;width:100%}}
 .stepper{display:inline-flex;align-items:center;border:1px solid var(--linea);border-radius:99px;overflow:hidden}
 .stepper button{width:34px;height:34px;background:#1f1f1f;border:0;color:#fff;font-size:1rem;line-height:1}
 .stepper button:hover{background:var(--oro);color:#000}
@@ -1380,13 +1385,13 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
     </div>
     <div class="ref-gen">
       <p><b>Entrega manual:</b> verificamos la primera compra del cliente nuevo y te enviamos el código por WhatsApp. Compartir o abrir el enlace sin una compra no activa el premio.</p>
-      <p><b>Genera tu enlace personal.</b> Escribe tu nombre y agrega tu WhatsApp si quieres recibir allí el código; si no lo incluyes, escríbenos para reclamarlo.</p>
+      <p><b>Genera tu enlace personal.</b> Escribe tu nombre y, si quieres recibir allí el código, agrega un WhatsApp de Ecuador (09XXXXXXXX, 9XXXXXXXX o +593 9XXXXXXXX). Ese número quedará incluido en el enlace y en el resumen del pedido; si no quieres compartirlo, deja el campo vacío y escríbenos para reclamar el código. Puedes copiar el enlace o compartirlo por WhatsApp.</p>
       <div class="fila-codigo" style="max-width:460px;margin:8px auto 0">
-        <input type="text" id="inpRef" placeholder="Tu nombre" maxlength="40" autocomplete="off">
-        <input type="tel" id="inpRefTel" placeholder="WhatsApp para el código (opcional)" maxlength="20" autocomplete="off">
-        <button class="btn-mini" onclick="generarEnlaceRef()">Generar enlace</button>
+        <input type="text" id="inpRef" placeholder="Tu nombre" maxlength="40" autocomplete="name" aria-label="Nombre para tu enlace personalizado">
+        <input type="tel" id="inpRefTel" placeholder="WhatsApp Ecuador (opcional)" maxlength="24" autocomplete="tel" inputmode="tel" aria-label="Tu WhatsApp para recibir el código, opcional">
+        <button type="button" class="btn-mini" onclick="generarEnlaceRef()">Generar enlace</button>
       </div>
-      <p id="linkRef" class="link-ref"></p>
+      <div id="linkRef" class="link-ref" role="status" aria-live="polite"></div>
     </div>
   </section>
   <!-- TEST + ASISTENTE LOCAL DE PERFUMES -->
@@ -2128,10 +2133,10 @@ try {
   const q = new URLSearchParams(location.search);
   if(q.has("ref")){
     const v = (q.get("ref") || "").trim();
-    const tel = (q.get("tel") || "").trim();
+    const tel = normalizarTelefonoReferido(q.get("tel") || "");
     if(v){
       localStorage.setItem(LS_REF, v.slice(0, 40));
-      if(tel) localStorage.setItem("jp_ref_tel", tel.slice(0, 20));
+      if(tel) localStorage.setItem("jp_ref_tel", tel);
       else localStorage.removeItem("jp_ref_tel");
     }else{
       localStorage.removeItem(LS_REF);
@@ -2149,9 +2154,12 @@ try {
 } catch(e){}
 function normalizarTelefonoReferido(telefono){
   let numero = String(telefono || "").replace(/\D/g, "");
-  if(numero.startsWith("593")) numero = numero.slice(3);
-  if(numero.startsWith("0")) numero = numero.slice(1);
-  return numero;
+  if(numero.startsWith("00")) numero = numero.slice(2);
+  if(numero.startsWith("5930")) numero = "593" + numero.slice(4);
+  else if(numero.startsWith("593")) numero = "593" + numero.slice(3);
+  else if(numero.startsWith("0")) numero = "593" + numero.slice(1);
+  else if(numero.length === 9) numero = "593" + numero;
+  return numero.length >= 8 && numero.length <= 15 ? numero : "";
 }
 /* Evita marcar al propio negocio como recomendador si se abrió su enlace personal. */
 function limpiarAutorreferido(){
@@ -2170,21 +2178,80 @@ function referido(){
   try { return localStorage.getItem(LS_REF) || ""; } catch(e){ return ""; }
 }
 function referidoTel(){
-  try { return localStorage.getItem("jp_ref_tel") || ""; } catch(e){ return ""; }
+  try { return normalizarTelefonoReferido(localStorage.getItem("jp_ref_tel") || ""); } catch(e){ return ""; }
 }
-/* genera el enlace personal de referido para compartir */
+function copiarEnlacePersonalizado(url){
+  function copiarFallback(){
+    const campo = document.createElement("textarea");
+    campo.value = url;
+    campo.setAttribute("readonly", "");
+    campo.style.position = "fixed";
+    campo.style.left = "-9999px";
+    document.body.appendChild(campo);
+    campo.focus();
+    campo.select();
+    let copiado = false;
+    try{ copiado = document.execCommand("copy"); }catch(e){}
+    campo.remove();
+    toast(copiado ? "✅ Enlace copiado. Ya puedes compartirlo." : "Enlace listo: usa “Compartir por WhatsApp” o mantén presionado el enlace para copiarlo.");
+  }
+  if(window.isSecureContext && navigator.clipboard && typeof navigator.clipboard.writeText === "function"){
+    try{
+      Promise.resolve(navigator.clipboard.writeText(url))
+        .then(()=>toast("✅ Enlace copiado. Ya puedes compartirlo."))
+        .catch(copiarFallback);
+      return;
+    }catch(e){}
+  }
+  copiarFallback();
+}
+/* genera el enlace personal de referido para copiar o compartir por WhatsApp */
 function generarEnlaceRef(){
-  const n = (document.getElementById("inpRef").value || "").trim().slice(0, 40);
-  const t = (document.getElementById("inpRefTel").value || "").trim().slice(0, 20);
+  const nombre = (document.getElementById("inpRef").value || "").trim().slice(0, 40);
+  const telefonoEscrito = (document.getElementById("inpRefTel").value || "").trim();
   const out = document.getElementById("linkRef");
-  if(!n){ out.textContent = "Escribe tu nombre primero."; return; }
-  const url = "https://pruebafc2026j-ctrl.github.io/jesusparfum/?ref=" + encodeURIComponent(n) + (t ? "&tel=" + encodeURIComponent(t) : "");
-  out.innerHTML = "";
-  const a = document.createElement("a");
-  a.href = url; a.textContent = url; a.target = "_blank"; a.rel = "noopener";
-  out.appendChild(a);
-  if(navigator.clipboard) navigator.clipboard.writeText(url).catch(function(){});
-  toast("✅ Enlace listo y copiado. Compártelo por WhatsApp.");
+  if(!nombre){
+    out.textContent = "Escribe tu nombre primero.";
+    document.getElementById("inpRef").focus();
+    return;
+  }
+  const telefono = telefonoEscrito ? normalizarTelefonoReferido(telefonoEscrito) : "";
+  if(telefonoEscrito && !telefono){
+    out.textContent = "Revisa el WhatsApp: escribe un número con código de país (por ejemplo, 09XXXXXXXX o +593 9XXXXXXXX). Si no deseas incluirlo, deja el campo vacío.";
+    document.getElementById("inpRefTel").focus();
+    return;
+  }
+
+  const destino = new URL("https://pruebafc2026j-ctrl.github.io/jesusparfum/");
+  destino.searchParams.set("ref", nombre);
+  if(telefono) destino.searchParams.set("tel", telefono);
+  const url = destino.toString();
+  out.replaceChildren();
+
+  const enlace = document.createElement("a");
+  enlace.href = url;
+  enlace.textContent = url;
+  enlace.target = "_blank";
+  enlace.rel = "noopener noreferrer";
+  out.appendChild(enlace);
+
+  const acciones = document.createElement("div");
+  acciones.className = "link-ref-acciones";
+  const copiar = document.createElement("button");
+  copiar.type = "button";
+  copiar.className = "btn-mini";
+  copiar.textContent = "📋 Copiar enlace";
+  copiar.addEventListener("click", ()=>copiarEnlacePersonalizado(url));
+  const compartir = document.createElement("a");
+  compartir.className = "link-ref-whatsapp";
+  compartir.href = "https://wa.me/?text=" + encodeURIComponent(`¡Te recomiendo JESÚS PARFUM! Descubre la tienda aquí: ${url}`);
+  compartir.target = "_blank";
+  compartir.rel = "noopener noreferrer";
+  compartir.setAttribute("aria-label", "Compartir tu enlace personalizado por WhatsApp");
+  compartir.textContent = "📲 Compartir por WhatsApp";
+  acciones.append(copiar, compartir);
+  out.appendChild(acciones);
+  copiarEnlacePersonalizado(url);
 }
 
 /* Códigos especiales del dueño (reutilizables):
@@ -5521,7 +5588,7 @@ function jpGuiaResponder(entrada){
   const JP_CONSOLE_TEXTOS_EXTRA={
     "cupon.etiqueta":"🎄 SORPRESA NAVIDEÑA","cupon.titulo":"Un regalo de 5% de descuento","cupon.descripcion":"Este navegador recibe un código aleatorio propio. Si lo copias a otro navegador, no será válido allí. Canjeable una vez en este navegador y únicamente el 25 de diciembre de 2026. La clave secreta lo revela antes; no adelanta el día de canje.",
     "cupon.reloj_titulo":"Faltan para que se active el cupón","cupon.zona":"Hora de Ecuador (Guayaquil)","cupon.codigo_info":"Código de este navegador · válido solo el 25/12/2026","cupon.boton_copiar":"📋 Copiar código","cupon.boton_aplicar":"Aplicar 5% a mi pedido","cupon.etiqueta_clave":"¿Tienes la clave secreta? Introdúcela para ver el código antes del 25.","cupon.boton_revelar":"Revelar código","cupon.placeholder_clave":"Escribe la clave secreta","cupon.nota":"El 5% se calcula sobre el total de productos después del descuento automático por combos; no aplica al envío.",
-    "recomienda.sello":"🎁 CLIENTE NUEVO + COMPRA = 5% PARA TI","recomienda.titulo":"Recomienda JESÚS PARFUM y gana 5%","recomienda.descripcion":"Por cada cliente nuevo que llegue por tu enlace y realice su primera compra, ganas un código del 5% de descuento para tu siguiente pedido.","recomienda.entrega":"Entrega manual: verificamos la primera compra del cliente nuevo y te enviamos el código por WhatsApp. Compartir o abrir el enlace sin una compra no activa el premio.","recomienda.instrucciones":"Genera tu enlace personal. Escribe tu nombre y agrega tu WhatsApp si quieres recibir allí el código; si no lo incluyes, escríbenos para reclamarlo.","recomienda.nombre_placeholder":"Tu nombre","recomienda.whatsapp_placeholder":"WhatsApp para el código (opcional)","recomienda.boton_enlace":"Generar enlace",
+    "recomienda.sello":"🎁 CLIENTE NUEVO + COMPRA = 5% PARA TI","recomienda.titulo":"Recomienda JESÚS PARFUM y gana 5%","recomienda.descripcion":"Por cada cliente nuevo que llegue por tu enlace y realice su primera compra, ganas un código del 5% de descuento para tu siguiente pedido.","recomienda.entrega":"Entrega manual: verificamos la primera compra del cliente nuevo y te enviamos el código por WhatsApp. Compartir o abrir el enlace sin una compra no activa el premio.","recomienda.instrucciones":"Genera tu enlace personal. Escribe tu nombre y, si quieres recibir allí el código, agrega un WhatsApp de Ecuador (09XXXXXXXX, 9XXXXXXXX o +593 9XXXXXXXX). Ese número quedará incluido en el enlace y en el resumen del pedido. Si no quieres compartirlo, deja el campo vacío y escríbenos para reclamar el código. Luego copia el enlace o compártelo por WhatsApp.","recomienda.nombre_placeholder":"Tu nombre","recomienda.whatsapp_placeholder":"WhatsApp Ecuador (opcional)","recomienda.boton_enlace":"Generar enlace",
     "top.sello":"🔥 SELECCIÓN ESTRELLA","top.titulo":"Los más pedidos en Ecuador","top.descripcion":"¿No sabes cuál elegir? Estos 6 nunca fallan.",
     "como.titulo":"Cómo comprar","como.descripcion":"Tres pasos y listo. No necesitas crear cuenta ni tarjeta.","como.paso_1.titulo":"Arma tu pedido","como.paso_1.texto":"Busca tu fragancia, elige el tamaño (30, 50 o 100 ml) y agrégalo. Tu pedido se guarda solo, aunque cierres la página.","como.paso_2.titulo":"Elige cómo confirmar","como.paso_2.texto":"Elige WhatsApp para abrir el resumen listo o TikTok para copiarlo y pegarlo en el chat. Incluye productos, descuentos, envío y total.","como.paso_3.titulo":"Envía tus datos","como.paso_3.texto":"Completa el mensaje con nombre, dirección, ciudad y teléfono. Coordinamos el pago y la entrega por el canal que elegiste.",
     "pagos.titulo":"Pagos y zonas de entrega","pagos.descripcion":"Confirmas tu pedido por WhatsApp o TikTok; coordinamos contigo el pago y el punto o courier.","pagos.metodos.titulo":"Métodos de pago aceptados","pagos.metodos.texto":"No pedimos datos de tarjeta en esta web. Pagas directamente al confirmar tu pedido por WhatsApp o TikTok:","pagos.guayaquil.titulo":"Puntos de entrega en Guayaquil","pagos.guayaquil.texto":"$5.00 o gratis desde $60.00 después de descuentos, solo para entregas en Guayaquil. Coordinamos día, hora y punto:","pagos.provincias.titulo":"Envíos a provincias","pagos.provincias.texto":"$7.00 por Servientrega, a domicilio o para retirar en agencia, con número de guía. La tarifa provincial es fija; el envío gratis desde $60 aplica solo en Guayaquil.","pagos.provincias.demora":"Tiempo estimado: 24 a 48 horas laborables, según la ciudad y la ruta del courier.",
