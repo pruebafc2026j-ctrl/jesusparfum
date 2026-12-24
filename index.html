@@ -206,6 +206,10 @@ nav.menu a:hover{color:var(--oro)}
 .btn-wa:hover{filter:brightness(1.08)}
 .btn-tk{display:inline-flex;align-items:center;gap:7px;background:#000;color:#fff;padding:9px 15px;border-radius:99px;text-decoration:none;font-weight:800;font-size:.8rem;border:1.5px solid #3a3a3a}
 .btn-tk:hover{border-color:var(--oro);color:var(--oro-claro)}
+.btn-cuenta{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#171612;color:#f2dda0;border:1px solid #615027;padding:8px 11px;border-radius:99px;font-weight:800;font-size:.78rem;white-space:nowrap}
+.btn-cuenta:hover{background:#292313;border-color:var(--oro)}
+.btn-cuenta-movil{display:none;width:calc(100% - 40px);margin:10px 20px 16px;padding:13px 14px;border-radius:10px;background:#171612;color:#f2dda0;border:1px solid #615027;font:inherit;font-size:.9rem;font-weight:800;text-align:left}
+.btn-cuenta-movil:hover{background:#292313;border-color:var(--oro)}
 .btn-carrito{
   display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--oro);
   border:1.5px solid var(--oro);padding:8px 14px;border-radius:99px;font-weight:800;font-size:.8rem;
@@ -228,6 +232,8 @@ nav.menu a:hover{color:var(--oro)}
 @media(max-width:1120px){
   nav.menu{display:none}
   .btn-menu{display:inline-flex}
+  .btn-cuenta-escritorio{display:none}
+  .btn-cuenta-movil{display:block}
   .barra{gap:8px}
   .logo{margin-right:auto}
 }
@@ -866,6 +872,41 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
 .jp-console-editor-card .jp-console-product-actions{margin-top:9px}
 @media(max-width:680px){.jp-console-content{padding:12px}.jp-console-toolbar{grid-template-columns:1fr}.jp-console-form-grid,.jp-console-editor-fields{grid-template-columns:1fr}.jp-console-field.full{grid-column:auto}.jp-console-global-actions{display:grid;grid-template-columns:1fr}.jp-console-global-actions .jp-console-btn{width:100%}.jp-console-settings-grid{grid-template-columns:1fr}.jp-console-json{min-height:260px}}
 
+/* ---------- ACCESO DE PRUEBA PARA CLIENTAS (SOLO NAVEGADOR) ---------- */
+.jp-account-overlay{position:fixed;inset:0;z-index:19999;display:grid;place-items:center;padding:14px;background:rgba(0,0,0,.84);backdrop-filter:blur(7px)}
+.jp-account-overlay[hidden],.jp-account-card [hidden]{display:none!important}
+.jp-account-card{width:min(510px,100%);max-height:94vh;max-height:94dvh;overflow:auto;border:1px solid rgba(201,162,39,.72);border-radius:16px;background:#111;color:#f3efe6;box-shadow:0 22px 70px rgba(0,0,0,.78)}
+.jp-account-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;border-bottom:1px solid #3b311b;background:#14130f}
+.jp-account-head h2{margin:0;color:#f1d36b;font-size:1.08rem}
+.jp-account-kicker{margin:0 0 3px;color:#a69d89;font-size:.62rem;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.jp-account-close{width:38px;height:38px;flex:0 0 38px;border:1px solid #524627;border-radius:50%;background:#1b1a16;color:#fff;font-size:1.1rem;cursor:pointer}
+.jp-account-close:hover{border-color:var(--oro);color:var(--oro)}
+.jp-account-content{padding:16px}
+.jp-account-warning{margin:0 0 14px;padding:11px 12px;border:1px solid #66531e;border-radius:9px;background:#211d11;color:#eddda6;font-size:.75rem;line-height:1.55}
+.jp-account-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.jp-account-tabs button,.jp-account-action{min-height:40px;padding:9px 11px;border:1px solid #51472f;border-radius:8px;background:#191814;color:#d8d2c4;font:inherit;font-size:.75rem;font-weight:800;cursor:pointer}
+.jp-account-tabs button[aria-selected="true"]{border-color:#d5b74b;background:#493b18;color:#fff0ae}
+.jp-account-form{display:grid;gap:11px;padding:14px;border:1px solid #373124;border-radius:12px;background:#171613}
+.jp-account-field{display:grid;gap:5px;color:#d8d2c4;font-size:.74rem;font-weight:700}
+.jp-account-field input{width:100%;min-width:0;padding:10px 11px;border:1px solid #484234;border-radius:8px;background:#090909;color:#fff;font:inherit;font-size:.84rem}
+.jp-account-field input:focus{outline:2px solid rgba(201,162,39,.5);outline-offset:1px}
+.jp-account-hint,.jp-account-footnote{margin:0;color:#aaa18d;font-size:.7rem;line-height:1.5}
+.jp-account-primary{min-height:42px;padding:10px 13px;border:1px solid #e5ca6b;border-radius:8px;background:linear-gradient(130deg,#c9a227,#e8ca62);color:#171200;font:inherit;font-size:.78rem;font-weight:900;cursor:pointer}
+.jp-account-primary:hover{filter:brightness(1.06)}
+.jp-account-primary:disabled,.jp-account-action:disabled{opacity:.58;cursor:wait}
+.jp-account-status{min-height:1.25em;margin:0;color:#d3c9ac;font-size:.74rem;line-height:1.45}
+.jp-account-status[data-state="error"]{color:#ffb3aa}
+.jp-account-status[data-state="success"]{color:#a9e9bb}
+.jp-account-active{padding:15px;border:1px solid #373124;border-radius:12px;background:#171613}
+.jp-account-active h3{margin:0 0 6px;color:#f1d36b;font-size:1.05rem}
+.jp-account-active p{margin:7px 0;color:#d2ccbf;font-size:.76rem;line-height:1.5}
+.jp-account-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.jp-account-actions .jp-account-primary,.jp-account-actions .jp-account-action{flex:1 1 150px}
+.jp-account-guest{display:block;width:100%;margin-top:10px}
+.jp-account-action.danger{border-color:#7e3434;background:#281515;color:#ffb3aa}
+.jp-account-continue{display:block;width:100%;margin-top:12px}
+@media(max-width:520px){.jp-account-content{padding:12px}.jp-account-tabs{gap:6px}.jp-account-tabs button{padding:8px 5px;font-size:.7rem}.jp-account-actions{display:grid;grid-template-columns:1fr}.jp-account-actions .jp-account-primary,.jp-account-actions .jp-account-action{width:100%}}
+
 /* ---------- ASISTENTE GUÍA DE LA TIENDA ---------- */
 .jp-guia-launcher{position:fixed;left:16px;bottom:16px;z-index:90;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 16px;border:1px solid #e6c757;border-radius:999px;background:linear-gradient(135deg,#e8ca62,#c9a227);color:#1a1400;font:inherit;font-size:.82rem;font-weight:900;box-shadow:0 10px 28px rgba(0,0,0,.48);cursor:pointer}
 .jp-guia-launcher:hover{filter:brightness(1.06)}
@@ -924,10 +965,11 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
 }
 
 /* VIDEOS PROPIOS */
-.videos-tk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:min(736px,100%);margin:0 auto}
+.videos-tk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:min(1120px,100%);margin:0 auto}
 .marco-tk{position:relative;width:100%;max-width:360px;margin:0 auto;aspect-ratio:9/16;background:#000;border:1px solid var(--linea);border-radius:18px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.55)}
 .marco-tk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:block}
-@media(max-width:760px){.videos-tk{grid-template-columns:minmax(0,1fr);max-width:360px}}
+@media(max-width:1120px){.videos-tk{grid-template-columns:repeat(2,minmax(0,1fr));width:min(736px,100%)}.videos-tk .marco-tk:nth-child(3){grid-column:1/-1;justify-self:center;width:min(360px,100%)}}
+@media(max-width:760px){.videos-tk{grid-template-columns:minmax(0,1fr);max-width:360px}.videos-tk .marco-tk:nth-child(3){grid-column:auto;width:100%}}
 .sonido-btn{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.72);color:var(--oro-claro);border:1px solid rgba(201,162,39,.5);border-radius:99px;padding:7px 13px;font-weight:700;font-size:.78rem;cursor:pointer;transition:opacity .3s;white-space:nowrap;z-index:2}
 .sonido-btn.off{opacity:0;pointer-events:none}
 .nota-tk{text-align:center;color:var(--tenue);font-size:.82rem;margin-top:12px}
@@ -1197,6 +1239,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       </details>
     </nav>
     <button class="btn-menu" id="btnMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menuMovil">☰</button>
+    <button class="btn-cuenta btn-cuenta-escritorio" id="btnCuentaDemo" type="button" aria-haspopup="dialog">👤 <span id="btnCuentaDemoTexto">Cuenta demo</span></button>
     <a class="btn-wa" id="waHeader" href="#" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">💬 <span class="txt">WhatsApp</span></a>
     <a class="btn-tk" href="https://www.tiktok.com/@jesusparfumec" target="_blank" rel="noopener" aria-label="Visitar TikTok de Jesús Parfum">🎵 <span class="txt">TikTok</span></a>
     <button class="btn-carrito" onclick="abrirCarrito()" aria-label="Ver mi pedido">
@@ -1204,6 +1247,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
     </button>
   </div>
   <div class="menu-movil" id="menuMovil">
+    <button class="btn-cuenta-movil" id="btnCuentaDemoMovil" type="button" aria-haspopup="dialog">👤 <span id="btnCuentaDemoMovilTexto">Mi cuenta demo</span></button>
     <a href="#inicio">🏠 Inicio</a>
     <a href="#elige-perfume">🧪 Encuentra el perfume que va contigo</a>
     <a href="#top-ecuador">🔥 Los más pedidos en Ecuador</a>
@@ -1509,6 +1553,12 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
           <source src="jesusparfum.mp4" type="video/mp4">
         </video>
         <button type="button" class="sonido-btn off" id="sonidoBtnNuevo" aria-label="Reproducir el video nuevo con sonido">▶ 🔊 Con sonido</button>
+      </div>
+      <div class="marco-tk" id="marcoTkEncargos">
+        <video class="video-propio" id="videoEncargos" poster="jesus-parfum-encargos-poster.jpg" playsinline loop preload="metadata" aria-label="Video sobre perfumes especiales que no están en el catálogo">
+          <source src="jesus-parfum-encargos.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="sonido-btn off" id="sonidoBtnEncargos" aria-label="Reproducir el video de encargos con sonido">▶ 🔊 Con sonido</button>
       </div>
     </div>
     <p class="nota-tk">Cada video intenta reproducirse con sonido al aparecer y se detiene al salir de vista. Toca el video para pausar o reanudar; solo uno reproduce audio a la vez · <a class="tk-link" href="https://www.tiktok.com/@jesusparfumec" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">▶ Ver perfil en TikTok</a></p>
@@ -1818,7 +1868,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
       <p>Todos los precios están en <b>dólares (USD)</b> e incluyen impuestos. Al confirmar por WhatsApp o TikTok puedes pagar por transferencia a Banco Pichincha, Banco Guayaquil o Banco del Pacífico, con Deuna! o en efectivo contra entrega únicamente en entregas presenciales coordinadas en centros comerciales de Guayaquil. <b>No pedimos datos de tarjeta</b> en esta web. Los combos (15% en 2–3 frascos del mismo tamaño y 20% en 4 o más frascos del mismo tamaño) se aplican automáticamente en el pedido.</p>
       <h3>4. Datos personales (privacidad)</h3>
       <p>Los datos que nos envías por WhatsApp o TikTok (nombre, dirección, ciudad y teléfono) se usan <b>solo para entregar tu pedido</b> y no se comparten con terceros, salvo la empresa de courier para el envío.
-      Esta página <b>no crea cuentas ni pide contraseñas</b>. Tus "me gusta", reseñas, carrito y, si lo marcas, la preferencia o dedicatoria de regalo se guardan <b>en tu propio navegador</b> y puedes borrarlos limpiando los datos del sitio. Los contadores de "me gusta" son públicos y anónimos: no guardan tu nombre ni tu número.</p>
+      Hay un acceso opcional de demostración, sin backend y sin seguridad real: el alias y un verificador derivado de una clave ficticia se guardan en este navegador, donde alguien con acceso al dispositivo puede ver o cambiar los datos. No uses contraseñas reales ni información sensible. No se sincroniza, no permite recuperar el acceso ni guarda pedidos confirmados. Puedes borrar el perfil demo desde “Mi cuenta demo” o limpiar los datos del sitio. Tus “me gusta”, reseñas, carrito y, si lo marcas, la preferencia o dedicatoria de regalo también se guardan en tu navegador. Los contadores de “me gusta” son públicos y anónimos: no guardan tu nombre ni tu número.</p>
       <h3>5. Sobre las fragancias</h3>
       <p>JESÚS PARFUM comercializa <b>fragancias inspiradas</b> de alta concentración, <b>no productos originales</b> de las casas de moda. Los nombres y marcas citados pertenecen a sus titulares y se usan únicamente como referencia olfativa.</p>
       <p style="margin-top:14px">¿Dudas con tu pedido? <a href="#" id="waLegal" target="_blank" rel="noopener">Escríbenos por WhatsApp</a> y te respondemos personalmente.</p>
@@ -1860,6 +1910,50 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
 <button type="button" id="barraProgresoEnvio" class="barra-envio-live" onclick="abrirCarrito()" aria-live="polite"><span class="prog-track" aria-hidden="true"><span class="prog-fill" id="progFillLive" style="width:0%"></span></span><span id="progTxtLive"></span></button>
 <button class="float-carrito" onclick="abrirCarrito()">🛒 Mi pedido · <span id="floatTotal">$0.00</span><span id="floatMeta" class="float-meta"></span></button>
 <div id="toast" role="status" aria-live="polite"></div>
+
+<!-- CUENTA DE PRUEBA LOCAL: NO ES AUTENTICACIÓN NI CUENTA REAL -->
+<div class="jp-account-overlay" id="jpCuentaDemoOverlay" hidden>
+  <section class="jp-account-card" role="dialog" aria-modal="true" aria-labelledby="jpCuentaDemoTitulo" tabindex="-1">
+    <header class="jp-account-head">
+      <div><p class="jp-account-kicker">Acceso opcional · demostración</p><h2 id="jpCuentaDemoTitulo">Mi cuenta demo</h2></div>
+      <button class="jp-account-close" id="jpCuentaDemoCerrar" type="button" aria-label="Cerrar cuenta demo">✕</button>
+    </header>
+    <div class="jp-account-content">
+      <p class="jp-account-warning"><b>Importante:</b> este acceso no usa servidor y no es una cuenta segura. El alias y un verificador de la clave se guardan en este navegador; alguien con acceso al dispositivo puede ver o cambiar esos datos. Usa solo una clave ficticia, nunca tu contraseña habitual ni datos sensibles. No se sincroniza ni guarda pedidos confirmados. Puedes comprar como invitada.</p>
+      <section class="jp-account-active" id="jpCuentaDemoActiva" hidden>
+        <h3>¡Hola, <span id="jpCuentaDemoAliasActivo"></span>!</h3>
+        <p>Tu sesión de prueba está abierta en este navegador. No hay historial de pedidos ni sincronización entre dispositivos.</p>
+        <div class="jp-account-actions">
+          <button class="jp-account-action" id="jpCuentaDemoSalir" type="button">Cerrar sesión</button>
+          <button class="jp-account-action danger" id="jpCuentaDemoEliminar" type="button">Borrar perfil demo</button>
+        </div>
+        <button class="jp-account-primary jp-account-continue" type="button" data-jp-cuenta-cerrar>Seguir comprando</button>
+      </section>
+      <div id="jpCuentaDemoAcceso">
+        <div class="jp-account-tabs" role="tablist" aria-label="Acceso de prueba">
+          <button type="button" role="tab" id="jpCuentaDemoTabEntrar" data-jp-cuenta-modo="entrar" aria-controls="jpCuentaDemoForm" aria-selected="true">Iniciar sesión</button>
+          <button type="button" role="tab" id="jpCuentaDemoTabCrear" data-jp-cuenta-modo="crear" aria-controls="jpCuentaDemoForm" aria-selected="false">Crear perfil demo</button>
+        </div>
+        <form class="jp-account-form" id="jpCuentaDemoForm" role="tabpanel" aria-labelledby="jpCuentaDemoTabEntrar" novalidate>
+          <label class="jp-account-field" for="jpCuentaDemoAlias">Alias de prueba
+            <input id="jpCuentaDemoAlias" name="username" type="text" minlength="3" maxlength="32" autocomplete="username" required placeholder="Por ejemplo: aroma_favorito">
+          </label>
+          <label class="jp-account-field" for="jpCuentaDemoClave">Clave ficticia (mínimo 6 caracteres)
+            <input id="jpCuentaDemoClave" name="password" type="password" minlength="6" maxlength="64" autocomplete="current-password" required placeholder="No uses una clave real">
+          </label>
+          <label class="jp-account-field" id="jpCuentaDemoConfirmarWrap" for="jpCuentaDemoConfirmar" hidden>Repite la clave ficticia
+            <input id="jpCuentaDemoConfirmar" name="passwordConfirm" type="password" minlength="6" maxlength="64" autocomplete="new-password" placeholder="Escribe la misma clave">
+          </label>
+          <p class="jp-account-hint" id="jpCuentaDemoAyuda">Escribe el alias y la clave ficticia que guardaste en este navegador.</p>
+          <button class="jp-account-primary" id="jpCuentaDemoEnviar" type="submit">Iniciar sesión</button>
+          <p class="jp-account-status" id="jpCuentaDemoEstado" role="status" aria-live="polite"></p>
+        </form>
+        <p class="jp-account-footnote" style="margin-top:10px">No necesitas registrarte para elegir fragancias, armar el pedido ni confirmarlo por WhatsApp o TikTok.</p>
+        <button class="jp-account-action jp-account-guest" type="button" data-jp-cuenta-cerrar>Seguir como invitada</button>
+      </div>
+    </div>
+  </section>
+</div>
 
 <!-- MODAL PRODUCTO -->
 <div class="overlay" id="overlayProducto" onclick="if(event.target===this)cerrarProducto()">
@@ -4485,7 +4579,7 @@ function mostrarReporteDiagnostico(id,pruebas){
 async function ejecutarDiagnostico(){
   const pruebas=[];
   const agregar=(estado,titulo,detalle)=>pruebas.push({estado,titulo,detalle});
-  const requeridos=["productos","buscador","modalCuerpo","overlayProducto","panelCarrito","itemsCarrito","pieCarrito","recoPanelTest","recoPanelChat","recoPanelQuiz","formQuizRapido","recoResultadoTest","recoChatMensajes","topEcuador","filtrosUso","pagos-entregas","videoPropio","videoNuevo","waHeader","waFooter"];
+  const requeridos=["productos","buscador","modalCuerpo","overlayProducto","panelCarrito","itemsCarrito","pieCarrito","recoPanelTest","recoPanelChat","recoPanelQuiz","formQuizRapido","recoResultadoTest","recoChatMensajes","topEcuador","filtrosUso","pagos-entregas","videoPropio","videoNuevo","videoEncargos","waHeader","waFooter"];
   const faltan=requeridos.filter(id=>!document.getElementById(id));
   agregar(faltan.length?"error":"ok","Estructura principal",faltan.length?`Faltan elementos: ${faltan.join(", ")}`:`Están presentes los ${requeridos.length} elementos principales.`);
 
@@ -5100,13 +5194,13 @@ function jpGuiaResponder(entrada){
   if(/bajo pedido|preparan.*pedido|preparado.*pedido/.test(q)&&!/tiempo|tarda|cuanto.*prepar/.test(q))return jpGuiaRespuesta("Son fragancias inspiradas que se preparan bajo pedido. La disponibilidad de una esencia concreta se confirma por WhatsApp.",accion("whatsapp","Consultar disponibilidad"));
   if(/tienda fisica|local fisico|direccion fisica|visita presencial|ir a oler|probar.*(?:perfume|fragancia)|oler.*(?:perfume|fragancia)|donde esta la tienda|donde queda la tienda|ubicacion del local/.test(q))return jpGuiaRespuesta("Jesús Parfum es una tienda online en Guayaquil. Las entregas presenciales se coordinan en centros comerciales autorizados; no tengo confirmada una dirección para visitar o probar aromas. Consulta por WhatsApp.",accion("whatsapp","Consultar por WhatsApp"));
   if(/celular|movil|telefono|desde el celular|desde mi telefono/.test(q)&&/pagina|web|usar|comprar|pedido|celular|movil/.test(q)&&!/pago|pagar|transferencia|deuna/.test(q))return jpGuiaRespuesta("Sí. Puedes usar la página desde tu celular para revisar el catálogo, elegir tamaños, ver el total y enviar el pedido por WhatsApp.",accion("catalogo","Abrir el catálogo"));
-  if(/crear (?:una )?cuenta|registrar|registro|necesito.*cuenta|obligatorio.*cuenta/.test(q))return jpGuiaRespuesta("No necesitas crear una cuenta ni contraseña. Elige fragancias y tamaños, revisa Mi pedido y envíalo por WhatsApp para coordinar la compra.",[{id:"catalogo",label:"Ir al catálogo"},{id:"pedido",label:"Abrir Mi pedido"}]);
+  if(/crear (?:una )?cuenta|registrar|registro|necesito.*cuenta|obligatorio.*cuenta/.test(q))return jpGuiaRespuesta("No necesitas una cuenta para comprar. Si quieres probar el acceso opcional, abre “Mi cuenta demo”: funciona solo en este navegador, no es seguro y no guarda pedidos confirmados. Usa únicamente un alias y una clave ficticia; también puedes seguir como invitada.",[{id:"catalogo",label:"Ir al catálogo"},{id:"pedido",label:"Abrir Mi pedido"}]);
   if(/asistente.*(?:tomar|hacer|confirmar).*pedido|(?:tomar|hacer|confirmar).*pedido.*asistente/.test(q))return jpGuiaRespuesta("No. Este asistente orienta sobre la tienda con respuestas programadas; no confirma pedidos ni procesa pagos. Para completar la compra, envía tu pedido por WhatsApp.",accion("whatsapp","Enviar el pedido por WhatsApp"));
   if(/no encuentro|no aparece|no esta en la lista|no esta el perfume|no lo encuentro/.test(q))return jpGuiaRespuesta("Si el aroma no aparece entre las 182 opciones, la tienda tiene acceso a más fragancias. Envía el nombre por WhatsApp para confirmar si pueden conseguirlo.",[{id:"catalogo",label:"Buscar otra vez"},{id:"whatsapp",label:"Consultar por WhatsApp"}]);
   if(/para regalo|un regalo|hacer.*regalo|pedido.*regalo|regalo/.test(q))return jpGuiaRespuesta("Sí. Marca la opción para regalo al armar tu pedido y, si quieres, añade una dedicatoria corta. La presentación se coordina por WhatsApp o TikTok.",[{id:"pedido",label:"Abrir Mi pedido"},{id:"whatsapp",label:"Coordinar el regalo"}]);
   if(/da[nñ]ad|derram|equivocad|no era el que pedi|no es el que pedi/.test(q))return jpGuiaRespuesta("Revisa el frasco al recibirlo. Si llega dañado, derramado o no es el que pediste, escríbenos por WhatsApp el mismo día con una foto; lo cambiamos sin costo.",accion("whatsapp","Reportar por WhatsApp"));
   if(/cambio de opinion|devolucion|devolver|cambio.*abierto|abierto.*cambio/.test(q))return jpGuiaRespuesta("Si el frasco llega dañado, derramado o equivocado, repórtalo por WhatsApp el mismo día con una foto para coordinar el cambio sin costo. No se aceptan cambios por cambio de opinión una vez abierto el frasco.",accion("whatsapp","Consultar cambios"));
-  if(/privacidad|datos personales|guardan mis datos|que datos|mis datos|contrase[nñ]a|contrasena/.test(q))return jpGuiaRespuesta("La página no crea cuentas ni pide contraseñas. El carrito, los favoritos y las reseñas se guardan en tu navegador; los datos que compartes por WhatsApp o TikTok se usan para gestionar la entrega y solo se comparten con el courier cuando hace falta.");
+  if(/privacidad|datos personales|guardan mis datos|que datos|mis datos|contrase[nñ]a|contrasena/.test(q))return jpGuiaRespuesta("El acceso opcional “Mi cuenta demo” no usa backend ni ofrece seguridad real: guarda en este navegador un alias y un verificador de una clave ficticia. No uses contraseñas reales ni datos sensibles; no se sincroniza ni guarda pedidos confirmados. El carrito, los favoritos y las reseñas también quedan en tu navegador. Los datos que compartes por WhatsApp o TikTok se usan para gestionar la entrega y solo se comparten con el courier cuando hace falta.");
   if(/iva|impuestos?|incluye.*impuesto/.test(q)){
     if(/cuanto|porcentaje|tasa/.test(q))return jpGuiaRespuesta("Los precios publicados están en dólares e incluyen impuestos. No tengo confirmado aquí el desglose o la tasa exacta; consúltalo por WhatsApp.",accion("whatsapp","Consultar desglose"));
     return jpGuiaRespuesta("Sí. Los precios están en dólares e incluyen impuestos.",accion("precios","Ver precios"));
@@ -5751,6 +5845,7 @@ function jpGuiaResponder(entrada){
   window.abrirConsolaLocal=abrirConsolaLocal;
 })();
 </script>
+<script src="cuenta-demo.js" defer></script>
 <script src="luxury-3d.js" defer></script>
 </body>
 </html>
