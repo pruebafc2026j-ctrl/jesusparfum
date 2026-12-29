@@ -975,8 +975,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
 .marco-tk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:block}
 @media(max-width:1120px){.videos-tk{grid-template-columns:repeat(2,minmax(0,1fr));width:min(736px,100%)}.videos-tk .marco-tk:nth-child(3){grid-column:1/-1;justify-self:center;width:min(360px,100%)}}
 @media(max-width:760px){.videos-tk{grid-template-columns:minmax(0,1fr);max-width:360px}.videos-tk .marco-tk:nth-child(3){grid-column:auto;width:100%}}
-.sonido-btn{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.72);color:var(--oro-claro);border:1px solid rgba(201,162,39,.5);border-radius:99px;padding:7px 13px;font-weight:700;font-size:.78rem;cursor:pointer;transition:opacity .3s;white-space:nowrap;z-index:2}
-.sonido-btn.off{opacity:0;pointer-events:none}
+.marco-tk video:focus-visible{outline:2px solid var(--oro);outline-offset:-3px}
 .nota-tk{text-align:center;color:var(--tenue);font-size:.82rem;margin-top:12px}
 .tk-link{color:var(--oro-claro);font-weight:700;text-decoration:none;white-space:nowrap}
 .tk-link:hover{text-decoration:underline}
@@ -1545,28 +1544,27 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
   <section class="bloque contenedor" id="video-tk">
     <div class="titulo-sec">
       <h2>Videos de Jesús Parfum</h2>
-      <p>@jesusparfumec — mira nuestros videos; toca uno para pausar o reanudarlo</p>
+      <p>@jesusparfumec — pulsa ▶ en los controles para reproducir y activa el sonido desde el reproductor</p>
     </div>
     <div class="videos-tk" id="videosTk" role="group" aria-label="Videos de Jesús Parfum">
       <div class="marco-tk" id="marcoTk">
-        <video class="video-propio" id="videoPropio" src="video-jesusparfum.mp4" poster="video-jesusparfum-poster.jpg" playsinline loop preload="metadata" aria-label="Video original de Jesús Parfum"></video>
-        <button type="button" class="sonido-btn off" id="sonidoBtn" aria-label="Reproducir el video original con sonido">▶ 🔊 Con sonido</button>
+        <video class="video-propio" id="videoPropio" src="video-jesusparfum.mp4" poster="video-jesusparfum-poster.jpg" controls playsinline loop preload="metadata" aria-label="Video original de Jesús Parfum"></video>
       </div>
       <div class="marco-tk" id="marcoTkNuevo">
-        <video class="video-propio" id="videoNuevo" poster="jesusparfum-poster.jpg" playsinline loop preload="metadata" aria-label="Video nuevo de Jesús Parfum">
+        <video class="video-propio" id="videoNuevo" poster="jesusparfum-poster.jpg" controls playsinline loop preload="metadata" aria-label="Video nuevo de Jesús Parfum">
           <source src="jesusparfum-h264.mp4" type="video/mp4">
           <source src="jesusparfum.mp4" type="video/mp4">
+          Tu navegador no pudo cargar este video. Prueba otro navegador o revisa tu conexión.
         </video>
-        <button type="button" class="sonido-btn off" id="sonidoBtnNuevo" aria-label="Reproducir el video nuevo con sonido">▶ 🔊 Con sonido</button>
       </div>
       <div class="marco-tk" id="marcoTkEncargos">
-        <video class="video-propio" id="videoEncargos" poster="jesus-parfum-encargos-poster.jpg" playsinline loop preload="metadata" aria-label="Video sobre perfumes especiales que no están en el catálogo">
+        <video class="video-propio" id="videoEncargos" poster="jesus-parfum-encargos-poster.jpg" controls playsinline loop preload="metadata" aria-label="Video sobre perfumes especiales que no están en el catálogo">
           <source src="jesus-parfum-encargos.mp4" type="video/mp4">
+          Tu navegador no pudo cargar este video. Prueba otro navegador o revisa tu conexión.
         </video>
-        <button type="button" class="sonido-btn off" id="sonidoBtnEncargos" aria-label="Reproducir el video de encargos con sonido">▶ 🔊 Con sonido</button>
       </div>
     </div>
-    <p class="nota-tk">Cada video intenta reproducirse con sonido al aparecer y se detiene al salir de vista. Toca el video para pausar o reanudar; solo uno reproduce audio a la vez · <a class="tk-link" href="https://www.tiktok.com/@jesusparfumec" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">▶ Ver perfil en TikTok</a></p>
+    <p class="nota-tk">Usa los controles de cada reproductor para iniciar, pausar y activar el sonido. · <a class="tk-link" href="https://www.tiktok.com/@jesusparfumec" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">▶ Ver perfil en TikTok</a></p>
   </section>
 
   <!-- CONOCE JESÚS PARFUM -->
@@ -5128,60 +5126,6 @@ function irArriba(){ window.scrollTo({ top:0, behavior:"smooth" }); }
 </script>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5b2582c9a6eda4d',t:'MTc5NDc4ODU3OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5b2582c9a6eda4d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>
 if('serviceWorker' in navigator){ window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
-</script>
-<script>
-/* Videos propios: sonido al reproducir, pausa al salir de vista y un solo audio a la vez. */
-(function(){
-  var videos=Array.prototype.slice.call(document.querySelectorAll('.video-propio'));
-  if(!videos.length) return;
-  var reproduccionSolicitada=null;
-  function pausar(v){
-    v.pause();
-    if(reproduccionSolicitada===v) reproduccionSolicitada=null;
-  }
-  function pausarOtros(actual){
-    videos.forEach(function(otro){ if(otro!==actual) pausar(otro); });
-  }
-  videos.forEach(function(v){
-    var marco=v.closest('.marco-tk');
-    var btn=marco&&marco.querySelector('.sonido-btn');
-    function ocultarBtn(){ if(btn) btn.classList.add('off'); }
-    function mostrarBtn(){ if(btn) btn.classList.remove('off'); }
-    function conSonido(){
-      v.muted=false;
-      reproduccionSolicitada=v;
-      pausarOtros(v);
-      var intento;
-      try{ intento=v.play(); }
-      catch(e){ if(reproduccionSolicitada===v) reproduccionSolicitada=null; return Promise.reject(e); }
-      function confirmarReproduccion(){
-        if(reproduccionSolicitada===v) return true;
-        pausar(v);
-        return false;
-      }
-      if(intento&&typeof intento.then==='function'){
-        return intento.then(function(){
-          if(!confirmarReproduccion()) throw new Error('La reproducción fue reemplazada.');
-        });
-      }
-      return confirmarReproduccion()?Promise.resolve():Promise.reject(new Error('La reproducción fue reemplazada.'));
-    }
-    function arrancar(){ conSonido().then(ocultarBtn).catch(function(){ mostrarBtn(); }); }
-    if(btn) btn.addEventListener('click',arrancar);
-    v.addEventListener('click',function(){
-      if(v.paused){ conSonido().then(ocultarBtn).catch(function(){}); }
-      else pausar(v);
-    });
-    if('IntersectionObserver' in window){
-      new IntersectionObserver(function(es){
-        if(es[0]&&es[0].isIntersecting){ arrancar(); }
-        else { pausar(v); }
-      },{rootMargin:'100px 0px',threshold:.25}).observe(v);
-    }else{
-      arrancar();
-    }
-  });
-})();
 </script>
 <!-- ASISTENTE GUÍA: respuestas locales basadas en información confirmada de la tienda -->
 <button type="button" id="jpGuiaLauncher" class="jp-guia-launcher" aria-expanded="false" aria-controls="jpGuiaPanel" aria-label="Abrir el asistente guía de Jesús Parfum">
