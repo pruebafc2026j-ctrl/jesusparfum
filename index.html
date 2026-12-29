@@ -488,63 +488,18 @@ p.conoce-ej{color:var(--oro-claro);font-size:.82rem;line-height:1.6}
 
 /* ---------- MODAL PRODUCTO ---------- */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:100;display:none;align-items:center;justify-content:center;padding:18px}
-#overlayProducto{background:rgba(4,5,7,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .overlay.abierto{display:flex}
 .modal{
-  background:linear-gradient(145deg,rgba(32,30,25,.92),rgba(12,12,12,.88));
-  border:1px solid rgba(255,255,255,.2);border-radius:20px;
-  width:min(760px,100%);max-height:90vh;max-height:90dvh;overflow:auto;position:relative;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 1px rgba(201,162,39,.08),0 30px 80px -20px #000,0 0 28px rgba(201,162,39,.1);
-  backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);
+  background:var(--panel);border:1px solid var(--linea);border-radius:18px;
+  width:min(760px,100%);max-height:90vh;overflow:auto;position:relative;
+  box-shadow:0 30px 80px -20px #000;
 }
-.cerrar{position:absolute;top:12px;right:12px;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#f3efe6;border:1px solid rgba(255,255,255,.2);border-radius:50%;width:44px;height:44px;font-size:1rem;z-index:8;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.cerrar:hover{background:var(--oro);border-color:var(--oro);color:#000}
-.cerrar:focus-visible{outline:2px solid var(--oro-claro);outline-offset:3px}
+.cerrar{position:absolute;top:12px;right:12px;background:#262626;color:#ddd;border:0;border-radius:50%;width:34px;height:34px;font-size:1rem;z-index:2}
+.cerrar:hover{background:var(--oro);color:#000}
 .modal-cuerpo{display:grid;grid-template-columns:250px 1fr;gap:0}
 @media(max-width:640px){.modal-cuerpo{grid-template-columns:1fr}}
-.modal-frasco{position:relative;z-index:0;isolation:isolate;min-height:320px;background:radial-gradient(circle at 50% 44%,rgba(201,162,39,.16),transparent 54%),linear-gradient(160deg,rgba(30,29,25,.86),rgba(12,12,12,.78));display:flex;align-items:center;justify-content:center;padding:22px 14px;border-right:1px solid rgba(255,255,255,.12)}
-.jp-modal3d{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:280px;color:#eee9dd;text-align:center}
-.jp-modal3d-head{display:grid;gap:3px;margin-bottom:2px}
-.jp-modal3d-kicker{color:var(--oro-claro);font-size:.6rem;font-weight:800;letter-spacing:1.25px;text-transform:uppercase}
-.jp-modal3d-head strong{font-size:.9rem;color:#fff;letter-spacing:.2px}
-.jp-modal3d-stage{position:relative;width:min(100%,270px);height:250px;overflow:hidden;border:1px solid rgba(255,255,255,.14);border-radius:22px;background:radial-gradient(circle at 50% 42%,rgba(232,202,98,.14),transparent 49%),linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.015));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -28px 45px rgba(0,0,0,.28),0 12px 30px rgba(0,0,0,.22);perspective:850px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
-.jp-modal3d-stage:focus-visible{outline:2px solid var(--oro-claro);outline-offset:3px}
-.jp-modal3d-stage.jp-arrastrando{cursor:grabbing}
-.jp-modal3d-vapor{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none}
-.jp-modal3d-shadow{position:absolute;left:50%;bottom:22px;width:132px;height:21px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.64),rgba(0,0,0,0) 72%);filter:blur(3px)}
-.jp-modal3d-position{position:absolute;left:50%;top:50%;width:150px;height:220px;transform:translate(-50%,-50%);transform-style:preserve-3d;display:grid;place-items:center}
-.jp-modal3d-model{position:relative;width:150px;height:220px;transform-style:preserve-3d;will-change:transform;transition:transform .13s ease-out}
-.jp-arrastrando .jp-modal3d-model{transition:none}
-.jp-modal3d-back{position:absolute;left:22px;top:62px;width:106px;height:138px;border:1px solid rgba(255,245,210,.32);border-radius:25px 25px 30px 30px;background:linear-gradient(110deg,rgba(255,255,255,.14),rgba(201,162,39,.13) 52%,rgba(255,255,255,.05));transform:translateZ(-12px);box-shadow:inset 0 0 18px rgba(255,255,255,.07)}
-.jp-modal3d-neck{position:absolute;left:53px;top:34px;width:44px;height:37px;border:1px solid rgba(255,255,255,.36);border-radius:8px 8px 5px 5px;background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(238,226,190,.38) 35%,rgba(255,255,255,.1) 68%,rgba(0,0,0,.28));transform:translateZ(7px);z-index:2}
-.jp-modal3d-nozzle{position:absolute;left:64px;top:34px;width:22px;height:10px;border:1px solid rgba(255,255,255,.38);border-radius:5px;background:linear-gradient(90deg,#b8b8ae,#fff4ca,#9d916e);transform:translateZ(19px);z-index:4}
-.jp-modal3d-nozzle::after{content:"";position:absolute;right:-6px;top:2px;width:7px;height:4px;border-radius:0 4px 4px 0;background:#d8cfb6}
-.jp-modal3d-cap{position:absolute;left:46px;top:1px;width:58px;height:43px;border:1px solid rgba(255,255,255,.32);border-radius:11px 11px 6px 6px;background:linear-gradient(90deg,#76633a,#edcf69 22%,#fff2b2 43%,#b28b2a 70%,#554622);box-shadow:inset 0 2px 5px rgba(255,255,255,.42),0 8px 16px rgba(0,0,0,.3);transform:translateZ(25px);transform-origin:50% 12%;z-index:6}
-.jp-modal3d-cap::after{content:"";position:absolute;left:8px;top:5px;width:7px;height:27px;border-radius:8px;background:rgba(255,255,255,.44);filter:blur(1px)}
-.jp-modal3d-body{position:absolute;left:18px;top:59px;width:114px;height:145px;overflow:hidden;border:1px solid rgba(255,255,255,.55);border-radius:25px 25px 30px 30px;background:linear-gradient(105deg,rgba(255,255,255,.28),rgba(241,227,190,.12) 18%,rgba(255,255,255,.07) 43%,rgba(40,30,12,.3) 73%,rgba(255,255,255,.17));box-shadow:inset 8px 0 13px rgba(255,255,255,.18),inset -10px 0 15px rgba(0,0,0,.38),0 12px 23px rgba(0,0,0,.3);transform:translateZ(13px);z-index:3}
-.jp-modal3d-body::before{content:"";position:absolute;left:11px;top:13px;width:8px;height:78%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.08));filter:blur(.5px);z-index:2}
-.jp-modal3d-body::after{content:"";position:absolute;right:9px;top:10px;width:3px;height:67%;border-radius:99px;background:rgba(255,255,255,.32);filter:blur(1px);z-index:2}
-.jp-modal3d-liquid{position:absolute;left:0;right:0;bottom:0;height:37%;background:linear-gradient(100deg,rgba(163,112,9,.87),rgba(255,222,91,.88) 35%,rgba(201,139,16,.92) 76%,rgba(255,236,151,.76));box-shadow:inset 0 5px 12px rgba(255,245,191,.28),0 -4px 18px rgba(255,204,51,.18)}
-.jp-modal3d-liquid::before{content:"";position:absolute;left:-8%;top:-7px;width:116%;height:13px;border-radius:50%;background:linear-gradient(90deg,rgba(234,191,55,.88),rgba(255,247,188,.72),rgba(180,123,10,.8));filter:blur(.4px)}
-.jp-modal3d-label{position:absolute;left:8%;right:8%;top:42%;z-index:3;display:grid;gap:4px;padding:8px 5px;border:1px solid rgba(255,238,177,.44);border-radius:7px;background:linear-gradient(145deg,rgba(16,15,12,.88),rgba(34,29,15,.74));box-shadow:0 3px 12px rgba(0,0,0,.24)}
-.jp-modal3d-label small{color:#e4cd82;font-size:.45rem;font-weight:800;letter-spacing:1.1px}
-.jp-modal3d-label strong{display:block;overflow:hidden;color:#fff8e5;font-family:var(--serif);font-size:.61rem;line-height:1.2;text-overflow:ellipsis;white-space:nowrap}
-.jp-modal3d-instruction{margin:0;color:#bdb6a5;font-size:.66rem;line-height:1.35}
-.jp-modal3d-spray{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 20px;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(201,162,39,.13));color:#f5e5ae;font:inherit;font-size:.78rem;font-weight:800;letter-spacing:.2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 18px rgba(0,0,0,.24);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer;touch-action:manipulation;transition:transform .18s,border-color .18s,background .18s}
-.jp-modal3d-spray:hover{transform:translateY(-1px);border-color:rgba(232,202,98,.75);background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(201,162,39,.2))}
-.jp-modal3d-spray:active{transform:scale(.97)}
-.jp-modal3d-spray:focus-visible{outline:2px solid var(--oro-claro);outline-offset:3px}
-.jp-modal3d-spray:disabled{opacity:.72;cursor:progress}
-.jp-modal3d-status{min-height:1em;margin:0;color:#c9bf9d;font-size:.62rem}
-.jp-modal3d-reference{display:inline-flex;align-items:center;gap:8px;margin-top:1px;padding:4px 10px 4px 4px;border:1px solid rgba(255,255,255,.13);border-radius:999px;background:rgba(255,255,255,.045);color:#c9c0aa;font-size:.6rem}
-.jp-modal3d-reference img.foto{position:relative;inset:auto;margin:0;width:36px;height:36px;max-width:36px;max-height:36px;padding:2px;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:rgba(8,8,8,.78);object-fit:cover;opacity:.28;pointer-events:none}
-.jp-modal3d-reference img.foto.ok{opacity:1;padding:2px}
-.jp-modal3d-stage.jp-atomizando .jp-modal3d-cap{animation:jp-modal-cap-spray .62s cubic-bezier(.2,.75,.32,1)}
-@keyframes jp-modal-cap-spray{0%,100%{transform:translateZ(25px) translateY(0)}24%{transform:translateZ(31px) translateY(15px)}48%{transform:translateZ(31px) translateY(15px)}70%{transform:translateZ(25px) translateY(1px)}}
-@media(max-width:640px){.modal-frasco{min-height:295px;padding:17px 14px;border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}.jp-modal3d-stage{height:230px}.jp-modal3d-position{transform:translate(-50%,-50%) scale(.91)}.modal-info{padding:26px 16px 22px}}
-@media(prefers-reduced-motion:reduce){.jp-modal3d-model,.jp-modal3d-spray{transition-duration:.01ms}.jp-modal3d-stage.jp-atomizando .jp-modal3d-cap{animation-duration:.24s}}
-.modal-info{position:relative;z-index:1;padding:34px 24px 24px}
-@media(max-width:640px){.modal-info{padding:26px 16px 22px}}
+.modal-frasco{position:relative;z-index:0;isolation:isolate;background:linear-gradient(160deg,#1c1c1c,#101010);display:flex;align-items:center;justify-content:center;padding:32px 20px;border-right:1px solid #232323}
+.modal-info{position:relative;z-index:1;padding:26px 24px 24px}
 .modal-info .tag{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.7px;text-transform:uppercase;padding:4px 8px;border-radius:5px;margin-bottom:12px}
 .modal-info h2{font-family:var(--serif);font-size:1.45rem;font-weight:400;color:var(--oro);line-height:1.2;margin-bottom:8px}
 .familia{font-size:.72rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--tenue);margin-bottom:14px}
@@ -3643,187 +3598,9 @@ if(cajaVistosRecientes) cajaVistosRecientes.addEventListener("click",evento=>{
   if(Number.isSafeInteger(id)) abrirProducto(id);
 });
 
-let jpModalSprayFrame = 0;
-let jpModalSprayTimer = 0;
-let jpModalAudioContext = null;
-
-function limpiarAnimacionAtomizadorModal(){
-  if(jpModalSprayFrame && typeof window.cancelAnimationFrame === "function") window.cancelAnimationFrame(jpModalSprayFrame);
-  if(jpModalSprayTimer) window.clearTimeout(jpModalSprayTimer);
-  jpModalSprayFrame = 0;
-  jpModalSprayTimer = 0;
-  const stage = document.getElementById("jpModalBottleStage");
-  if(stage) stage.classList.remove("jp-atomizando");
-}
-
-function inicializarFrascoModal3D(){
-  const stage = document.getElementById("jpModalBottleStage");
-  const model = document.getElementById("jpModalBottleModel");
-  if(!stage || !model) return;
-
-  let rotX = -7;
-  let rotY = -22;
-  let dragging = false;
-  let lastX = 0;
-  let lastY = 0;
-  const applyRotation = () => {
-    model.style.transform = `rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg)`;
-  };
-  const finishDrag = () => {
-    dragging = false;
-    stage.classList.remove("jp-arrastrando");
-  };
-
-  stage.addEventListener("pointerdown", event => {
-    if(event.button != null && event.button !== 0) return;
-    dragging = true;
-    lastX = event.clientX;
-    lastY = event.clientY;
-    stage.classList.add("jp-arrastrando");
-    if(typeof stage.setPointerCapture === "function" && event.pointerId != null){
-      try{ stage.setPointerCapture(event.pointerId); }catch(error){}
-    }
-    if(event.cancelable) event.preventDefault();
-  });
-  stage.addEventListener("pointermove", event => {
-    if(!dragging) return;
-    const deltaX = event.clientX - lastX;
-    const deltaY = event.clientY - lastY;
-    lastX = event.clientX;
-    lastY = event.clientY;
-    rotY = ((rotY + deltaX * .85) % 360 + 360) % 360;
-    rotX = Math.max(-42, Math.min(42, rotX - deltaY * .55));
-    applyRotation();
-  });
-  stage.addEventListener("pointerup", finishDrag);
-  stage.addEventListener("pointercancel", finishDrag);
-  stage.addEventListener("lostpointercapture", finishDrag);
-  stage.addEventListener("keydown", event => {
-    const giro = event.shiftKey ? 36 : 18;
-    if(event.key === "ArrowLeft"){ rotY = (rotY - giro + 360) % 360; }
-    else if(event.key === "ArrowRight"){ rotY = (rotY + giro) % 360; }
-    else if(event.key === "ArrowUp"){ rotX = Math.max(-42, rotX - giro); }
-    else if(event.key === "ArrowDown"){ rotX = Math.min(42, rotX + giro); }
-    else return;
-    event.preventDefault();
-    applyRotation();
-  });
-  applyRotation();
-}
-
-function reproducirSonidoAtomizadorModal(){
-  const AudioContextModal = window.AudioContext || window.webkitAudioContext;
-  if(!AudioContextModal) return;
-  try{
-    if(!jpModalAudioContext || jpModalAudioContext.state === "closed") jpModalAudioContext = new AudioContextModal();
-    const contexto = jpModalAudioContext;
-    const duracion = .2;
-    const ahora = contexto.currentTime;
-    const muestras = Math.max(1, Math.floor(contexto.sampleRate * duracion));
-    const buffer = contexto.createBuffer(1, muestras, contexto.sampleRate);
-    const canal = buffer.getChannelData(0);
-    for(let i = 0; i < canal.length; i++) canal[i] = (Math.random() * 2 - 1) * (1 - i / canal.length);
-    const fuente = contexto.createBufferSource();
-    const filtro = contexto.createBiquadFilter();
-    const volumen = contexto.createGain();
-    fuente.buffer = buffer;
-    filtro.type = "highpass";
-    filtro.frequency.setValueAtTime(1900, ahora);
-    filtro.Q.value = .55;
-    volumen.gain.setValueAtTime(.001, ahora);
-    volumen.gain.linearRampToValueAtTime(.13, ahora + .025);
-    volumen.gain.exponentialRampToValueAtTime(.001, ahora + duracion);
-    fuente.connect(filtro);
-    filtro.connect(volumen);
-    volumen.connect(contexto.destination);
-    if(contexto.state === "suspended" && typeof contexto.resume === "function"){
-      const reanudar = contexto.resume();
-      if(reanudar && typeof reanudar.catch === "function") reanudar.catch(()=>{});
-    }
-    fuente.start(ahora);
-    fuente.stop(ahora + duracion);
-    fuente.onended = () => { fuente.disconnect(); filtro.disconnect(); volumen.disconnect(); };
-  }catch(error){}
-}
-
-function emitirVaporAtomizadorModal(){
-  const canvas = document.getElementById("jpModalBottleVapor");
-  if(!canvas || typeof window.requestAnimationFrame !== "function") return;
-  let contexto;
-  try{ contexto = canvas.getContext("2d"); }catch(error){ return; }
-  if(!contexto) return;
-
-  const rect = canvas.getBoundingClientRect();
-  const ancho = Math.max(1, rect.width || canvas.clientWidth || 250);
-  const alto = Math.max(1, rect.height || canvas.clientHeight || 250);
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.round(ancho * dpr);
-  canvas.height = Math.round(alto * dpr);
-  contexto.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-  const reduceMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const duracionMaxima = reduceMotion ? 560 : 900;
-  const particulas = Array.from({length: reduceMotion ? 26 : 52}, () => ({
-    espera: Math.random() * (reduceMotion ? 80 : 150),
-    vx: (Math.random() - .5) * (reduceMotion ? 95 : 150),
-    vy: -(75 + Math.random() * (reduceMotion ? 105 : 150)),
-    vida: .42 + Math.random() * (reduceMotion ? .24 : .42),
-    radio: .65 + Math.random() * 1.75,
-    dorada: Math.random() > .38
-  }));
-  let inicio = null;
-  const pintar = tiempo => {
-    if(!canvas.isConnected){ jpModalSprayFrame = 0; return; }
-    if(inicio === null) inicio = tiempo;
-    const transcurrido = tiempo - inicio;
-    contexto.clearRect(0, 0, ancho, alto);
-    for(const particula of particulas){
-      const edad = (transcurrido - particula.espera) / 1000;
-      if(edad < 0 || edad > particula.vida) continue;
-      const avance = edad / particula.vida;
-      const x = ancho * .5 + particula.vx * edad;
-      const y = alto * .22 + particula.vy * edad + 24 * edad * edad;
-      const opacidad = Math.max(0, (1 - avance) * (particula.dorada ? .72 : .58));
-      const tono = particula.dorada ? `232,202,98` : `255,255,245`;
-      contexto.beginPath();
-      contexto.arc(x, y, Math.max(.25, particula.radio * (1 + avance * .6)), 0, Math.PI * 2);
-      contexto.fillStyle = `rgba(${tono},${opacidad.toFixed(3)})`;
-      contexto.shadowColor = particula.dorada ? "rgba(232,202,98,.7)" : "rgba(255,255,255,.55)";
-      contexto.shadowBlur = 7;
-      contexto.fill();
-    }
-    contexto.shadowBlur = 0;
-    if(transcurrido < duracionMaxima) jpModalSprayFrame = window.requestAnimationFrame(pintar);
-    else{ contexto.clearRect(0, 0, ancho, alto); jpModalSprayFrame = 0; }
-  };
-  jpModalSprayFrame = window.requestAnimationFrame(pintar);
-}
-
-function atomizarFrascoModal(){
-  const stage = document.getElementById("jpModalBottleStage");
-  const boton = document.getElementById("jpModalSprayButton");
-  const estado = document.getElementById("jpModalSprayStatus");
-  if(!stage || !boton || boton.disabled) return;
-  limpiarAnimacionAtomizadorModal();
-  stage.classList.add("jp-atomizando");
-  boton.disabled = true;
-  boton.innerHTML = '<span aria-hidden="true">✧</span> Atomizando…';
-  if(estado) estado.textContent = "Una nube ligera de perfume sale del frasco.";
-  emitirVaporAtomizadorModal();
-  reproducirSonidoAtomizadorModal();
-  jpModalSprayTimer = window.setTimeout(() => {
-    stage.classList.remove("jp-atomizando");
-    boton.disabled = false;
-    boton.innerHTML = '<span aria-hidden="true">✧</span> Atomizar';
-    if(estado) estado.textContent = "Estela liberada.";
-    jpModalSprayTimer = 0;
-  }, 900);
-}
-
 function abrirProducto(id){
   const p = CATALOGO.find(x => x.id === id);
   if(!p) return;
-  limpiarAnimacionAtomizadorModal();
   productoActual = p.id;
   registrarVisto(p.id);
   const f = fichaDe(p);
@@ -3875,31 +3652,7 @@ function abrirProducto(id){
        </div>`;
 
   document.getElementById("modalCuerpo").innerHTML = `
-    <div class="modal-frasco">
-      <div class="jp-modal3d">
-        <div class="jp-modal3d-head"><span class="jp-modal3d-kicker">Frasco de vidrio</span><strong>Gíralo y descubre su brillo</strong></div>
-        <div class="jp-modal3d-stage" id="jpModalBottleStage" tabindex="0" role="group" aria-label="Frasco 3D interactivo de ${esc(p.n)}. Arrastra para girarlo 360 grados o usa las flechas del teclado." aria-describedby="jpModalBottleInstructions">
-          <canvas class="jp-modal3d-vapor" id="jpModalBottleVapor" aria-hidden="true"></canvas>
-          <div class="jp-modal3d-shadow" aria-hidden="true"></div>
-          <div class="jp-modal3d-position" aria-hidden="true">
-            <div class="jp-modal3d-model" id="jpModalBottleModel">
-              <div class="jp-modal3d-back"></div>
-              <div class="jp-modal3d-neck"></div>
-              <div class="jp-modal3d-nozzle"></div>
-              <div class="jp-modal3d-cap"></div>
-              <div class="jp-modal3d-body">
-                <div class="jp-modal3d-liquid"></div>
-                <div class="jp-modal3d-label"><small>JESÚS PARFUM</small><strong id="jpModalBottleName">${esc(p.n)}</strong></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p class="jp-modal3d-instruction" id="jpModalBottleInstructions">↔ Arrastra con mouse o dedo para girar · ↑ ↓ inclina</p>
-        <button type="button" class="jp-modal3d-spray" id="jpModalSprayButton" onclick="atomizarFrascoModal()"><span aria-hidden="true">✧</span> Atomizar</button>
-        <p class="jp-modal3d-status" id="jpModalSprayStatus" role="status" aria-live="polite"></p>
-        ${p.img ? `<div class="jp-modal3d-reference">${fotoHTML(p, 36, 36)}<span>Imagen de referencia</span></div>` : ""}
-      </div>
-    </div>
+    <div class="modal-frasco">${frascoSVG(p, p.id, 190)}${fotoHTML(p, 300, 300)}</div>
     <div class="modal-info">
       <span class="tag t-${p.g}">${TAG[p.g]}</span>
       <h2 id="mpTitulo">${esc(p.n)}</h2>
@@ -3927,18 +3680,17 @@ function abrirProducto(id){
         </div>
       </div>
       <p class="modal-subtotal-info" id="modalSubtotalInfo" aria-live="polite"></p>
-      <button class="btn-agregar" id="btnAgregarModal" aria-describedby="modalSubtotalInfo" onclick="agregarDesdeModal()">🛒 Agregar al carrito</button>
+      <button class="btn-agregar" id="btnAgregarModal" aria-describedby="modalSubtotalInfo" onclick="agregarDesdeModal()">🛒 Agregar a mi pedido</button>
       <p class="modal-garantia">🛡️ Cambio gratis el mismo día si llega dañado · Pagas al confirmar (transferencia, Deuna! o efectivo)</p>
       <a class="btn-duda-wa" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Hola, me interesa ' + p.n + '. ¿Me recomiendan qué tamaño llevar o con qué aroma combinarlo?')}" target="_blank" rel="noopener noreferrer">💬 ¿Dudas con este aroma? Preguntar por WhatsApp</a>
       ${aromasParecidosHTML(p,f)}
       <div class="modal-buy-bar" id="modalBuyBar" role="group" aria-label="Resumen rápido para agregar">
         <div class="modal-buy-meta" aria-live="polite" aria-atomic="true"><b id="buyBarPrecio">$12.50</b><span id="buyBarMeta">30 ml · x1</span></div>
-        <button type="button" class="modal-buy-cta" aria-label="Agregar al carrito" onclick="agregarDesdeModal()">🛒 Agregar</button>
+        <button type="button" class="modal-buy-cta" aria-label="Agregar la selección actual al pedido" onclick="agregarDesdeModal()">🛒 Agregar</button>
       </div>
     </div>`;
   actualizarResumenModal();
   document.getElementById("overlayProducto").classList.add("abierto");
-  inicializarFrascoModal3D();
   actualizarBloqueo();
   setTimeout(() => {
     const b = document.querySelector("#overlayProducto .btn-agregar");
@@ -3957,7 +3709,7 @@ function actualizarResumenModal(){
   const precio = Number(CONFIG.precios[tam]);
   if(!Number.isFinite(precio) || precio <= 0){
     info.textContent = "Elige un tamaño válido para ver el subtotal.";
-    boton.textContent = "🛒 Agregar al carrito";
+    boton.textContent = "🛒 Agregar a mi pedido";
     return;
   }
   const subtotalSeleccion = precio * q;
@@ -3983,17 +3735,17 @@ function actualizarResumenModal(){
   if(porcentajeTotal > 0){
     if(cantidadExistente){
       info.innerHTML = `Con esta selección habrá ${cantidadTotal} frascos de ${tam} ml en tu pedido: <b>${porcentajeTotal}% OFF</b> en ese tamaño. Ahorro adicional: ${dinero(ahorroAdicional)}.`;
-      boton.textContent = `🛒 Agregar al carrito · ${q} × ${tam} ml · base ${dinero(subtotalSeleccion)}`;
+      boton.textContent = `🛒 Agregar ${q} × ${tam} ml · base ${dinero(subtotalSeleccion)}`;
     }else{
       info.innerHTML = `Combo ${q} × ${tam} ml · <b>${porcentajeTotal}% OFF</b> (ahorras ${dinero(ahorroGrupo)} en estos frascos).`;
-      boton.textContent = `🛒 Agregar al carrito · combo (${porcentajeTotal}% OFF) · ${dinero(subtotalSeleccion - ahorroGrupo)}`;
+      boton.textContent = `🛒 Agregar combo (${porcentajeTotal}% OFF) · ${dinero(subtotalSeleccion - ahorroGrupo)}`;
     }
   }else{
     const faltan = Math.max(1, CONFIG.minimoDesc15 - cantidadTotal);
     info.textContent = cantidadExistente
       ? `Ya tienes ${cantidadExistente} frascos de ${tam} ml en tu pedido. Con esta selección tendrás ${cantidadTotal}; agrega ${faltan} más del mismo tamaño para activar ${CONFIG.descuentoCombo15}% OFF.`
       : `${q} ${q === 1 ? "frasco" : "frascos"} de ${tam} ml · Suma ${faltan} más del mismo tamaño para activar ${CONFIG.descuentoCombo15}% OFF.`;
-    boton.textContent = `🛒 Agregar al carrito · ${dinero(subtotalSeleccion)}`;
+    boton.textContent = `🛒 Agregar a mi pedido · ${dinero(subtotalSeleccion)}`;
   }
 }
 function cantidad(d){
@@ -4017,7 +3769,6 @@ function agregarDesdeModal(){
   abrirCarrito();
 }
 function cerrarProducto(){
-  limpiarAnimacionAtomizadorModal();
   document.getElementById("overlayProducto").classList.remove("abierto");
   actualizarBloqueo();
 }
