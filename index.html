@@ -1568,6 +1568,12 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
           Tu navegador no pudo cargar este video. Prueba otro navegador o revisa tu conexión.
         </video>
       </div>
+      <div class="marco-tk" id="marcoTkGuia">
+        <video class="video-propio" id="videoGuia" poster="jesus-parfum-guia-poster.jpg" controls playsinline loop preload="metadata" aria-label="Guía de métodos de pago y zonas de entrega de Jesús Parfum">
+          <source src="jesus-parfum-guia.mp4" type="video/mp4">
+          Tu navegador no pudo cargar este video. Prueba otro navegador o revisa tu conexión.
+        </video>
+      </div>
     </div>
     <p class="nota-tk">Usa los controles de cada reproductor para iniciar, pausar y activar el sonido. · <a class="tk-link" href="https://www.tiktok.com/@jesusparfumec" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">▶ Ver perfil en TikTok</a></p>
   </section>
@@ -4649,7 +4655,7 @@ function mostrarReporteDiagnostico(id,pruebas){
 async function ejecutarDiagnostico(){
   const pruebas=[];
   const agregar=(estado,titulo,detalle)=>pruebas.push({estado,titulo,detalle});
-  const requeridos=["productos","buscador","modalCuerpo","overlayProducto","panelCarrito","itemsCarrito","pieCarrito","recoPanelTest","recoPanelChat","recoPanelQuiz","formQuizRapido","recoResultadoTest","recoChatMensajes","topEcuador","filtrosUso","pagos-entregas","videoPropio","videoNuevo","videoEncargos","videoRecomienda","waHeader","waFooter"];
+  const requeridos=["productos","buscador","modalCuerpo","overlayProducto","panelCarrito","itemsCarrito","pieCarrito","recoPanelTest","recoPanelChat","recoPanelQuiz","formQuizRapido","recoResultadoTest","recoChatMensajes","topEcuador","filtrosUso","pagos-entregas","videoPropio","videoNuevo","videoEncargos","videoRecomienda","videoGuia","waHeader","waFooter"];
   const faltan=requeridos.filter(id=>!document.getElementById(id));
   agregar(faltan.length?"error":"ok","Estructura principal",faltan.length?`Faltan elementos: ${faltan.join(", ")}`:`Están presentes los ${requeridos.length} elementos principales.`);
 
