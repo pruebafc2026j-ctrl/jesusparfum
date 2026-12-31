@@ -606,6 +606,15 @@ select#ciudad:focus,select#puntoEntrega:focus{border-color:var(--oro);outline:no
 .campo-error{border-color:#ff6b6b!important;box-shadow:0 0 0 2px rgba(255,107,107,.25)}
 .err-inline{display:block;margin-top:5px;font-size:.73rem;font-weight:700;color:#ff8a8a}
 .err-inline[hidden]{display:none!important}
+.datos-cliente-pedido{display:grid;gap:6px;margin:12px 0;padding:11px 12px;border:1px solid #302a1b;border-radius:10px;background:#121212}
+.datos-cliente-pedido-titulo{margin:0 0 3px;color:var(--oro-claro);font-size:.78rem;font-weight:850}
+.datos-cliente-pedido>label{margin-top:4px;color:#e5dfd2;font-size:.7rem;font-weight:700}
+.datos-cliente-pedido input{width:100%;min-width:0;padding:10px;border:1px solid #343434;border-radius:8px;background:#191919;color:#fff;font:inherit;font-size:.8rem}
+.datos-cliente-pedido input::placeholder{color:#858078}
+.datos-cliente-pedido input:focus{border-color:var(--oro);outline:2px solid rgba(201,162,39,.18)}
+.datos-cliente-pedido input[aria-invalid="true"]{border-color:#ff6b6b!important}
+.dato-obligatorio{margin-left:4px;color:#d6bf75;font-size:.62rem;font-weight:650}
+.datos-cliente-pedido-ayuda{margin:0;color:var(--tenue);font-size:.67rem;line-height:1.45}
 .entrega-estimada{margin:7px 0 12px;padding:8px 10px;border-radius:8px;background:#131613;border:1px solid #263226;color:#cde4cd;font-size:.74rem;line-height:1.45}
 .nota-corta{font-size:.7rem;color:var(--tenue);margin-bottom:12px;display:block}
 .btn-confirmar{width:100%;background:var(--verde);color:#04331a;border:0;padding:15px;border-radius:12px;font-weight:900;font-size:.92rem;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -2871,6 +2880,7 @@ const PLANTILLAS_DEDICATORIA = [
   {etiqueta:"💛 Con cariño", texto:"Con mucho cariño para ti. Un detalle especial de JESÚS PARFUM."}
 ];
 const LS_BANNER  = "jp_banner_v1";
+const LS_DATOS_CLIENTE_PEDIDO = "jp_datos_cliente_pedido_v1";
 const PUNTOS_ENTREGA_GUAYAQUIL = Object.freeze([
   Object.freeze({nombre:"San Marino",googleMaps:"https://maps.google.com/?q=San+Marino+Shopping+Guayaquil",waze:"https://waze.com/ul?q=San+Marino+Shopping+Guayaquil"}),
   Object.freeze({nombre:"Policentro",googleMaps:"https://maps.google.com/?q=Policentro+Guayaquil",waze:"https://waze.com/ul?q=Policentro+Guayaquil"}),
@@ -2911,6 +2921,42 @@ let query = "";
 let puntoGuayaquilGuardado = "";
 let esRegaloPedido = false;
 let notaRegaloPedido = "";
+let datosClientePedido = {nombre:"",telefono:"",direccion:"",ciudadProvincia:"",fechaHora:""};
+
+function textoPlanoPedido(valor,maximo){
+  return String(valor||"").replace(/[\r\n]+/g," ").replace(/\s+/g," ").trim().slice(0,maximo);
+}
+function cargarDatosClientePedido(){
+  try{
+    const datos=JSON.parse(localStorage.getItem(LS_DATOS_CLIENTE_PEDIDO)||"{}");
+    if(!datos||typeof datos!=="object"||Array.isArray(datos)) return;
+    let ciudadProvincia=String(datos.ciudadProvincia||"").slice(0,120);
+    if(ciudadEnvioActual()==="provincia"&&ciudadProvincia.trim()==="Guayaquil, Guayas") ciudadProvincia="";
+    datosClientePedido={
+      nombre:String(datos.nombre||"").slice(0,100),
+      telefono:String(datos.telefono||"").slice(0,25),
+      direccion:String(datos.direccion||"").slice(0,200),
+      ciudadProvincia,
+      fechaHora:String(datos.fechaHora||"").slice(0,16)
+    };
+  }catch(e){}
+}
+function guardarDatosClientePedido(){
+  const campos={nombre:"pedidoNombre",telefono:"pedidoTelefono",direccion:"pedidoDireccion",ciudadProvincia:"pedidoCiudadProvincia",fechaHora:"pedidoFechaHora"};
+  Object.entries(campos).forEach(([clave,id])=>{
+    const campo=document.getElementById(id);
+    if(campo) datosClientePedido[clave]=String(campo.value||"").slice(0,clave==="direccion"?200:clave==="ciudadProvincia"?120:clave==="telefono"?25:clave==="fechaHora"?16:100);
+  });
+  try{localStorage.setItem(LS_DATOS_CLIENTE_PEDIDO,JSON.stringify(datosClientePedido));}catch(e){}
+  const aviso=document.getElementById("errDatosClientePedido");
+  if(aviso){aviso.hidden=true;aviso.textContent="";}
+  document.querySelectorAll("#datosClientePedido .campo-error").forEach(campo=>{campo.classList.remove("campo-error");campo.setAttribute("aria-invalid","false");});
+  return datosClientePedido;
+}
+function formatearFechaHoraPedido(valor){
+  const coincidencia=String(valor||"").match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/);
+  return coincidencia?`${coincidencia[3]}/${coincidencia[2]}/${coincidencia[1]} ${coincidencia[4]}:${coincidencia[5]}`:"";
+}
 
 function seleccionarPuntoPredeterminado(control){
   const opcion=opcionEntregaPredeterminada(control&&control.value);
@@ -2922,6 +2968,18 @@ function seleccionarPuntoPredeterminado(control){
 }
 function cambiarPuntoEntrega(selector){
   if(!selector||!datosPuntoEntregaGuayaquil(selector.value)) return;
+  guardar();
+  renderCarrito();
+}
+function cambiarCiudadEnvio(selector){
+  const campoCiudad=document.getElementById("pedidoCiudadProvincia");
+  const campoDireccion=document.getElementById("pedidoDireccion");
+  if(campoDireccion) campoDireccion.value="";
+  if(campoCiudad){
+    if(selector&&selector.value==="guayaquil") campoCiudad.value="Guayaquil, Guayas";
+    else if(selector&&selector.value==="provincia"&&campoCiudad.value.trim()==="Guayaquil, Guayas") campoCiudad.value="";
+  }
+  guardarDatosClientePedido();
   guardar();
   renderCarrito();
 }
@@ -2940,6 +2998,7 @@ function puntoGuayaquilActual(){
   return datosPuntoEntregaGuayaquil(elegido) ? elegido : PUNTO_GUAYAQUIL_PREDETERMINADO;
 }
 function guardar(){
+  guardarDatosClientePedido();
   try{
     localStorage.setItem(LS_CARRITO, JSON.stringify(pedido));
     localStorage.setItem(LS_CIUDAD, ciudadEnvioActual());
@@ -2961,7 +3020,8 @@ function cargar(){
     localStorage.setItem(LS_PUNTO_ENTREGA, puntoGuayaquilGuardado);
     esRegaloPedido = localStorage.getItem(LS_ES_REGALO) === "1";
     notaRegaloPedido = String(localStorage.getItem(LS_NOTA_REGALO) || "").slice(0,120);
-  }catch(e){ pedido = []; puntoGuayaquilGuardado = PUNTO_GUAYAQUIL_PREDETERMINADO; esRegaloPedido = false; notaRegaloPedido = ""; }
+    cargarDatosClientePedido();
+  }catch(e){ pedido = []; puntoGuayaquilGuardado = PUNTO_GUAYAQUIL_PREDETERMINADO; esRegaloPedido = false; notaRegaloPedido = ""; cargarDatosClientePedido(); }
 }
 
 /* =====================================================================
@@ -4347,7 +4407,7 @@ function renderCarrito(){
       ${soloGuayaquil ? `<div class="progreso"><i style="width:${pctBarra}%"></i></div>` : ""}
     </div>
     <label for="ciudad" class="etiqueta-sel">Ciudad de envío</label>
-    <select id="ciudad" onchange="guardar();renderCarrito()">
+    <select id="ciudad" onchange="cambiarCiudadEnvio(this)">
       <option value="guayaquil"${ciudadActual === "guayaquil" ? " selected" : ""}>Guayaquil (centros comerciales) — ${dinero(CONFIG.envio.guayaquil)} · gratis desde ${dinero(CONFIG.envioGratisDesde)}</option>
       <option value="provincia"${ciudadActual === "provincia" ? " selected" : ""}>Otra provincia (Servientrega) — ${dinero(CONFIG.envio.provincia)} · tarifa fija</option>
     </select>
@@ -4364,6 +4424,21 @@ function renderCarrito(){
     <span class="err-inline" id="errPuntoEntrega" hidden role="alert" aria-live="assertive">⚠️ Elige uno de los 7 centros comerciales para coordinar tu entrega.</span>
     <span class="nota-corta">Elige el punto donde coordinaremos la entrega, por ejemplo Albán Borja.</span>` : ""}
     <span class="nota-corta">${soloGuayaquil ? `Envío gratis desde ${dinero(CONFIG.envioGratisDesde)} después del descuento, solo en Guayaquil.` : `Envío provincial fijo: ${dinero(CONFIG.envio.provincia)} por Servientrega; no aplica envío gratis.`}</span>
+    <div class="datos-cliente-pedido" id="datosClientePedido" role="group" aria-labelledby="tituloDatosClientePedido">
+      <p class="datos-cliente-pedido-titulo" id="tituloDatosClientePedido">Datos para completar el pedido</p>
+      <label for="pedidoNombre">Nombre y apellido <span class="dato-obligatorio">Obligatorio</span></label>
+      <input id="pedidoNombre" type="text" maxlength="100" autocomplete="name" placeholder="Nombre y apellido" value="${esc(datosClientePedido.nombre)}" required aria-required="true" aria-describedby="errDatosClientePedido" oninput="guardarDatosClientePedido()">
+      <label for="pedidoTelefono">Teléfono / WhatsApp <span class="dato-obligatorio">Obligatorio</span></label>
+      <input id="pedidoTelefono" type="tel" inputmode="tel" maxlength="25" autocomplete="tel" placeholder="Ej.: 0996428137 o +593996428137" value="${esc(datosClientePedido.telefono)}" required aria-required="true" aria-describedby="errDatosClientePedido" oninput="guardarDatosClientePedido()">
+      <label for="pedidoDireccion">Dirección o referencia <span class="dato-obligatorio">${soloGuayaquil ? "Opcional en entrega a centro comercial" : "Obligatorio para Servientrega"}</span></label>
+      <input id="pedidoDireccion" type="text" maxlength="200" autocomplete="street-address" placeholder="${soloGuayaquil ? "Referencia adicional (opcional)" : "Calle, número, sector y referencia"}" value="${esc(datosClientePedido.direccion)}" ${soloGuayaquil ? "" : "required aria-required=\"true\""} aria-describedby="errDatosClientePedido" oninput="guardarDatosClientePedido()">
+      <label for="pedidoCiudadProvincia">Ciudad y provincia <span class="dato-obligatorio">Obligatorio</span></label>
+      <input id="pedidoCiudadProvincia" type="text" maxlength="120" autocomplete="address-level2" placeholder="Ej.: Guayaquil, Guayas" value="${esc(datosClientePedido.ciudadProvincia || (soloGuayaquil ? "Guayaquil, Guayas" : ""))}" required aria-required="true" aria-describedby="errDatosClientePedido" oninput="guardarDatosClientePedido()">
+      <label for="pedidoFechaHora">Día y hora de entrega <span class="dato-obligatorio">Opcional</span></label>
+      <input id="pedidoFechaHora" type="datetime-local" value="${esc(datosClientePedido.fechaHora)}" aria-label="Día y hora preferidos para la entrega (opcional)" oninput="guardarDatosClientePedido()">
+      <p class="datos-cliente-pedido-ayuda">La hora solicitada se confirma al coordinar el pedido.</p>
+    </div>
+    <span class="err-inline" id="errDatosClientePedido" hidden role="alert" aria-live="assertive"></span>
     ${genAlEnviar ? `<p class="desc" style="margin:8px 0 0"><span>🎁 Al enviar se incluirá un código para tu cliente</span><button class="btn-mini" onclick="quitarGen()">Quitar</button></p>` : ""}
     <div class="regalo-box">
       <label class="regalo-check"><input type="checkbox" id="chkRegaloPedido" ${esRegaloPedido ? "checked" : ""} onchange="toggleRegaloPedido(this)"> 🎁 ¿Es para regalo? (coordinamos la presentación)</label>
@@ -4432,6 +4507,12 @@ function cerrarCarrito(){
    ===================================================================== */
 function crearMensajePedido(canal){
   const c = calc();
+  const datos=guardarDatosClientePedido();
+  const nombre=textoPlanoPedido(datos.nombre,100);
+  const telefono=textoPlanoPedido(datos.telefono,25);
+  const direccionIngresada=textoPlanoPedido(datos.direccion,200);
+  const direccion=direccionIngresada || (c.ciudad === "guayaquil" ? `${c.puntoEntrega || PUNTO_GUAYAQUIL_PREDETERMINADO}, Guayaquil` : "");
+  const ciudadProvincia=textoPlanoPedido(datos.ciudadProvincia,120) || (c.ciudad === "guayaquil" ? "Guayaquil, Guayas" : "");
   const esWhatsApp = canal === "whatsapp";
   const resaltar = texto => esWhatsApp ? `*${texto}*` : texto;
   const hoyRef = new Date();
@@ -4459,7 +4540,7 @@ function crearMensajePedido(canal){
       m += `Google Maps: ${puntoEntrega.googleMaps}\n`;
       m += `Waze: ${puntoEntrega.waze}\n`;
       const opcionPredeterminada=opcionEntregaPredeterminada(c.puntoEntrega);
-      if(opcionPredeterminada) m += `Horario preferido: ${opcionPredeterminada.horario}\n`;
+      if(opcionPredeterminada) m += `Horario preferido: ${formatearFechaHoraPedido(datos.fechaHora) || opcionPredeterminada.horario}\n`;
     }
   }
   if(esRegaloPedido){
@@ -4477,7 +4558,7 @@ function crearMensajePedido(canal){
     try { localStorage.removeItem(LS_GEN_ENVIAR); } catch(e){}
   }
   m += `⚠️ ${resaltar("IMPORTANTE:")} completa este mensaje con tus datos:\n`;
-  m += "1️⃣ Nombre completo:\n2️⃣ Dirección:\n3️⃣ Ciudad y provincia:\n4️⃣ Teléfono:\n\n";
+  m += `1️⃣ Nombre completo: ${nombre}\n2️⃣ Dirección: ${direccion}\n3️⃣ Ciudad y provincia: ${ciudadProvincia}\n4️⃣ Teléfono: ${telefono}\n\n`;
   m += "❌ Sin estos datos no podemos procesar el envío.";
   if(c.descCodigo) marcarUsado(codigoAplicado);
   return m;
@@ -4502,9 +4583,41 @@ function validarPuntoGuayaquil(){
   }
   return false;
 }
+function validarDatosClientePedido(){
+  const datos=guardarDatosClientePedido();
+  const esProvincia=ciudadEnvioActual()==="provincia";
+  const nombre=textoPlanoPedido(datos.nombre,100);
+  const telefono=textoPlanoPedido(datos.telefono,25);
+  const direccion=textoPlanoPedido(datos.direccion,200);
+  const ciudadProvincia=textoPlanoPedido(datos.ciudadProvincia,120);
+  const digitosTelefono=telefono.replace(/\D/g,"");
+  const telefonoValido=/^\+?[\d\s().-]+$/.test(telefono) && digitosTelefono.length>=7 && digitosTelefono.length<=15;
+  const errores=[];
+  const marcarError=(id,mensaje)=>{
+    const campo=document.getElementById(id);
+    if(campo){campo.classList.add("campo-error");campo.setAttribute("aria-invalid","true");}
+    errores.push({id,mensaje});
+  };
+  if(!nombre) marcarError("pedidoNombre","nombre y apellido");
+  else if(nombre.split(" ").filter(Boolean).length<2) marcarError("pedidoNombre","nombre y apellido completos");
+  if(!telefono) marcarError("pedidoTelefono","teléfono / WhatsApp");
+  else if(!telefonoValido) marcarError("pedidoTelefono","teléfono / WhatsApp válido");
+  if(esProvincia && !direccion) marcarError("pedidoDireccion","dirección para Servientrega");
+  if(!ciudadProvincia) marcarError("pedidoCiudadProvincia","ciudad y provincia");
+  if(!errores.length) return true;
+  const aviso=document.getElementById("errDatosClientePedido");
+  const faltantes=errores.map(error=>error.mensaje).join(", ");
+  if(aviso){aviso.textContent=`⚠️ Completa o revisa: ${faltantes}.`;aviso.hidden=false;}
+  const primero=document.getElementById(errores[0].id);
+  if(primero){
+    primero.scrollIntoView({behavior:"smooth",block:"center"});
+    try{primero.focus({preventScroll:true});}catch(e){primero.focus();}
+  }
+  return false;
+}
 function enviarWhatsApp(){
   if(!pedido.length){ toast("Agrega al menos una fragancia 😉"); return; }
-  if(!validarPuntoGuayaquil()) return;
+  if(!validarPuntoGuayaquil() || !validarDatosClientePedido()) return;
   const panelMensaje = document.getElementById("respaldoTikTok");
   const estado = document.getElementById("estadoTikTok");
   if(panelMensaje) panelMensaje.hidden = true;
@@ -4514,7 +4627,7 @@ function enviarWhatsApp(){
 }
 function prepararPedidoTikTok(){
   if(!pedido.length){ toast("Agrega al menos una fragancia 😉"); return; }
-  if(!validarPuntoGuayaquil()) return;
+  if(!validarPuntoGuayaquil() || !validarDatosClientePedido()) return;
   const mensaje = crearMensajePedido("tiktok");
   const estado = document.getElementById("estadoTikTok");
   const panelMensaje = document.getElementById("respaldoTikTok");
