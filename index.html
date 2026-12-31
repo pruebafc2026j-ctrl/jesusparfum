@@ -998,8 +998,16 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
 .entrega-card p+p{margin-top:8px}
 .entrega-card ul{padding-left:18px;margin-top:10px;display:grid;gap:5px}
 .entrega-icono{font-size:1.5rem}
-.entrega-card .puntos-lista{grid-template-columns:repeat(2,minmax(0,1fr));padding-left:0;list-style:none;gap:6px;margin-top:12px}
-.puntos-lista li{padding:8px 9px;background:#111;border:1px solid #2a2a2a;border-radius:8px;text-align:center;font-size:.72rem}
+.entrega-card .puntos-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding-left:0;list-style:none;gap:7px;margin-top:12px}
+.puntos-lista li{display:grid;align-content:start;gap:7px;min-width:0;padding:9px;background:#111;border:1px solid #2a2a2a;border-radius:9px;text-align:center;font-size:.72rem}
+.puntos-lista li>strong{color:#f3e3ad;line-height:1.3}
+.punto-predeterminado{display:inline-flex;justify-self:center;padding:3px 7px;border-radius:99px;background:rgba(201,162,39,.12);color:var(--oro-claro);font-size:.57rem;font-weight:800;line-height:1.25}
+.punto-enlaces{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin:0}
+.punto-ruta{display:flex;align-items:center;justify-content:center;min-height:36px;min-width:0;padding:6px 7px;border:1px solid rgba(201,162,39,.32);border-radius:7px;background:rgba(201,162,39,.07);color:#f1d77c;font-size:.64rem;font-weight:750;line-height:1.25;text-align:center;text-decoration:none;overflow-wrap:anywhere;transition:background .18s,border-color .18s,color .18s}
+.punto-ruta:hover,.punto-ruta:focus-visible{background:rgba(201,162,39,.17);border-color:var(--oro);color:#fff}
+.punto-ruta:focus-visible{outline:2px solid var(--oro-claro);outline-offset:2px}
+.punto-enlaces-seleccion{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:-1px 0 9px}
+.punto-enlaces-seleccion .punto-ruta{min-height:40px;font-size:.69rem}
 .quiz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .quiz-grupo{min-width:0;padding:14px;border:1px solid #38342a;border-radius:11px;background:#101010}
 .quiz-grupo legend{padding:0 5px;color:#e8ca62;font-size:.8rem;font-weight:800}
@@ -1684,9 +1692,7 @@ footer a{color:var(--verde);text-decoration:none;font-weight:700}
         <span class="entrega-icono" aria-hidden="true">📍</span>
         <h3>Puntos de entrega en Guayaquil</h3>
         <p><b>$5.00</b> o gratis desde <b>$60.00</b> después de descuentos, solo para entregas en Guayaquil. Coordinamos día, hora y punto:</p>
-        <ul class="puntos-lista">
-          <li>San Marino</li><li>Policentro</li><li>CityMall</li><li>Riocentro Ceibos</li><li>Mall del Sur</li><li>Riocentro Sur</li><li>Albán Borja</li>
-        </ul>
+        <ul class="puntos-lista" id="puntosGuayaquilLista" aria-label="Puntos de entrega con rutas en Google Maps y Waze"></ul>
       </article>
       <article class="entrega-card">
         <span class="entrega-icono" aria-hidden="true">🚚</span>
@@ -2853,7 +2859,31 @@ const PLANTILLAS_DEDICATORIA = [
   {etiqueta:"💛 Con cariño", texto:"Con mucho cariño para ti. Un detalle especial de JESÚS PARFUM."}
 ];
 const LS_BANNER  = "jp_banner_v1";
-const PUNTOS_ENTREGA_GUAYAQUIL = ["San Marino","Policentro","CityMall","Riocentro Ceibos","Mall del Sur","Riocentro Sur","Albán Borja"];
+const PUNTOS_ENTREGA_GUAYAQUIL = Object.freeze([
+  Object.freeze({nombre:"San Marino",googleMaps:"https://maps.google.com/?q=San+Marino+Shopping+Guayaquil",waze:"https://waze.com/ul?q=San+Marino+Shopping+Guayaquil"}),
+  Object.freeze({nombre:"Policentro",googleMaps:"https://maps.google.com/?q=Policentro+Guayaquil",waze:"https://waze.com/ul?q=Policentro+Guayaquil"}),
+  Object.freeze({nombre:"CityMall",googleMaps:"https://maps.google.com/?q=CityMall+Guayaquil",waze:"https://waze.com/ul?q=CityMall+Guayaquil"}),
+  Object.freeze({nombre:"Riocentro Ceibos",googleMaps:"https://maps.google.com/?q=Riocentro+Ceibos+Guayaquil",waze:"https://waze.com/ul?q=Riocentro+Ceibos+Guayaquil"}),
+  Object.freeze({nombre:"Mall del Sur",googleMaps:"https://maps.google.com/?q=Mall+del+Sur+Guayaquil",waze:"https://waze.com/ul?q=Mall+del+Sur+Guayaquil"}),
+  Object.freeze({nombre:"Riocentro Sur",googleMaps:"https://maps.google.com/?q=Riocentro+Sur+Guayaquil",waze:"https://waze.com/ul?q=Riocentro+Sur+Guayaquil"}),
+  Object.freeze({nombre:"Albán Borja",googleMaps:"https://maps.google.com/?q=Centro+Comercial+Alban+Borja+Guayaquil",waze:"https://waze.com/ul?q=Centro+Comercial+Alban+Borja+Guayaquil"})
+]);
+const PUNTO_GUAYAQUIL_PREDETERMINADO = PUNTOS_ENTREGA_GUAYAQUIL[0].nombre;
+function datosPuntoEntregaGuayaquil(nombre){
+  return PUNTOS_ENTREGA_GUAYAQUIL.find(punto=>punto.nombre===String(nombre||""))||null;
+}
+function enlacesPuntoEntregaHTML(punto,paraPedido){
+  if(!punto) return "";
+  const clase=paraPedido?"punto-enlaces punto-enlaces-seleccion":"punto-enlaces";
+  const googleLabel=paraPedido?"Ver ruta en Google Maps":"Cómo llegar (Google Maps)";
+  const wazeLabel=paraPedido?"Ver ruta en Waze":"Cómo llegar (Waze)";
+  return `<div class="${clase}" aria-label="Rutas para llegar a ${esc(punto.nombre)}"><a class="punto-ruta" href="${esc(punto.googleMaps)}" target="_blank" rel="noopener noreferrer">${googleLabel}</a><a class="punto-ruta" href="${esc(punto.waze)}" target="_blank" rel="noopener noreferrer">${wazeLabel}</a></div>`;
+}
+function renderPuntosEntregaGuayaquil(){
+  const lista=document.getElementById("puntosGuayaquilLista");
+  if(!lista) return;
+  lista.innerHTML=PUNTOS_ENTREGA_GUAYAQUIL.map(punto=>`<li><strong>${esc(punto.nombre)}</strong>${punto.nombre===PUNTO_GUAYAQUIL_PREDETERMINADO?'<span class="punto-predeterminado">Punto predeterminado</span>':""}${enlacesPuntoEntregaHTML(punto,false)}</li>`).join("");
+}
 
 let pedido = [];
 let filtroActual = "todos";
@@ -2874,16 +2904,16 @@ function ciudadEnvioActual(){
 }
 function puntoGuayaquilActual(){
   const selector = document.getElementById("puntoEntrega");
-  const elegido = selector ? selector.value : puntoGuayaquilGuardado;
-  return PUNTOS_ENTREGA_GUAYAQUIL.includes(elegido) ? elegido : "";
+  const elegido = selector && selector.value ? selector.value : puntoGuayaquilGuardado;
+  return datosPuntoEntregaGuayaquil(elegido) ? elegido : PUNTO_GUAYAQUIL_PREDETERMINADO;
 }
 function guardar(){
   try{
     localStorage.setItem(LS_CARRITO, JSON.stringify(pedido));
     localStorage.setItem(LS_CIUDAD, ciudadEnvioActual());
     const selectorPunto = document.getElementById("puntoEntrega");
-    if(selectorPunto) puntoGuayaquilGuardado = selectorPunto.value;
-    if(!PUNTOS_ENTREGA_GUAYAQUIL.includes(puntoGuayaquilGuardado)) puntoGuayaquilGuardado = "";
+    if(selectorPunto && datosPuntoEntregaGuayaquil(selectorPunto.value)) puntoGuayaquilGuardado = selectorPunto.value;
+    if(!datosPuntoEntregaGuayaquil(puntoGuayaquilGuardado)) puntoGuayaquilGuardado = PUNTO_GUAYAQUIL_PREDETERMINADO;
     localStorage.setItem(LS_PUNTO_ENTREGA, puntoGuayaquilGuardado);
     localStorage.setItem(LS_ES_REGALO, esRegaloPedido ? "1" : "0");
     localStorage.setItem(LS_NOTA_REGALO, notaRegaloPedido.slice(0,120));
@@ -2895,10 +2925,11 @@ function cargar(){
     const raw = localStorage.getItem(LS_CARRITO);
     if(raw){ const d = JSON.parse(raw); if(Array.isArray(d)) pedido = d.filter(i => i && i.n && i.t && CONFIG.precios[i.t]); }
     const puntoGuardado = localStorage.getItem(LS_PUNTO_ENTREGA);
-    puntoGuayaquilGuardado = PUNTOS_ENTREGA_GUAYAQUIL.includes(puntoGuardado) ? puntoGuardado : "";
+    puntoGuayaquilGuardado = datosPuntoEntregaGuayaquil(puntoGuardado) ? puntoGuardado : PUNTO_GUAYAQUIL_PREDETERMINADO;
+    localStorage.setItem(LS_PUNTO_ENTREGA, puntoGuayaquilGuardado);
     esRegaloPedido = localStorage.getItem(LS_ES_REGALO) === "1";
     notaRegaloPedido = String(localStorage.getItem(LS_NOTA_REGALO) || "").slice(0,120);
-  }catch(e){ pedido = []; puntoGuayaquilGuardado = ""; esRegaloPedido = false; notaRegaloPedido = ""; }
+  }catch(e){ pedido = []; puntoGuayaquilGuardado = PUNTO_GUAYAQUIL_PREDETERMINADO; esRegaloPedido = false; notaRegaloPedido = ""; }
 }
 
 /* =====================================================================
@@ -4291,9 +4322,9 @@ function renderCarrito(){
     <div class="entrega-estimada" role="note">${soloGuayaquil ? "📅 <b>Entrega estimada:</b> coordinamos hoy o el siguiente día hábil (Lun–Sáb) en el centro comercial elegido." : "📅 <b>Entrega estimada Servientrega:</b> 24 a 48 horas laborables con número de guía."}</div>
     ${soloGuayaquil ? `<label for="puntoEntrega" class="etiqueta-sel">Punto de entrega acordado</label>
     <select id="puntoEntrega" onchange="guardar();renderCarrito()" required aria-required="true" aria-describedby="errPuntoEntrega">
-      <option value=""${c.puntoEntrega ? "" : " selected"}>Selecciona un centro comercial</option>
-      ${PUNTOS_ENTREGA_GUAYAQUIL.map(p => `<option value="${esc(p)}"${c.puntoEntrega === p ? " selected" : ""}>${esc(p)}</option>`).join("")}
+      ${PUNTOS_ENTREGA_GUAYAQUIL.map(punto => `<option value="${esc(punto.nombre)}"${c.puntoEntrega === punto.nombre ? " selected" : ""}>${esc(punto.nombre)}</option>`).join("")}
     </select>
+    <div class="punto-rutas-actual" id="puntoRutasActuales" aria-live="polite">${enlacesPuntoEntregaHTML(datosPuntoEntregaGuayaquil(c.puntoEntrega),true)}</div>
     <span class="err-inline" id="errPuntoEntrega" hidden role="alert" aria-live="assertive">⚠️ Elige uno de los 7 centros comerciales para coordinar tu entrega.</span>
     <span class="nota-corta">Elige el punto donde coordinaremos la entrega, por ejemplo Albán Borja.</span>` : ""}
     <span class="nota-corta">${soloGuayaquil ? `Envío gratis desde ${dinero(CONFIG.envioGratisDesde)} después del descuento, solo en Guayaquil.` : `Envío provincial fijo: ${dinero(CONFIG.envio.provincia)} por Servientrega; no aplica envío gratis.`}</span>
@@ -4384,7 +4415,15 @@ function crearMensajePedido(canal){
   c.detalles.forEach(d => { m += `Descuento ${d.pct}% (${d.c} frascos de ${d.tam} ml): −${dinero(d.d)}\n`; });
   if(c.descCodigo) m += `Código ${codigoAplicado} (−${CONFIG.descuentoCodigo}%): −${dinero(c.descCodigo)}\n`;
   m += `Envío (${c.ciudad === "guayaquil" ? "Guayaquil" : "Servientrega — provincia"}): ${c.envio === 0 ? "GRATIS" : dinero(c.envio)}\n`;
-  if(c.ciudad === "guayaquil") m += `📍 Punto de entrega acordado: ${c.puntoEntrega || "Por seleccionar"}\n`;
+  if(c.ciudad === "guayaquil"){
+    const puntoEntrega=datosPuntoEntregaGuayaquil(c.puntoEntrega);
+    m += `Punto de entrega: ${c.puntoEntrega || PUNTO_GUAYAQUIL_PREDETERMINADO}\n`;
+    if(puntoEntrega){
+      m += "Ver ubicación / Cómo llegar:\n";
+      m += `Google Maps: ${puntoEntrega.googleMaps}\n`;
+      m += `Waze: ${puntoEntrega.waze}\n`;
+    }
+  }
   if(esRegaloPedido){
     m += `🎁 Pedido para regalo: coordinaremos la presentación.\n`;
     m += `🔠 Tamaño de letra de la dedicatoria: ${tamanoFuenteDedicatoria} px.\n`;
@@ -4410,7 +4449,7 @@ function validarPuntoGuayaquil(){
   if(!ciudad || ciudad.value !== "guayaquil") return true;
   const selector = document.getElementById("puntoEntrega");
   const error = document.getElementById("errPuntoEntrega");
-  if(selector && PUNTOS_ENTREGA_GUAYAQUIL.includes(selector.value)){
+  if(selector && datosPuntoEntregaGuayaquil(selector.value)){
     selector.classList.remove("campo-error");
     selector.setAttribute("aria-invalid","false");
     if(error) error.hidden = true;
@@ -5105,6 +5144,7 @@ function irArriba(){ window.scrollTo({ top:0, behavior:"smooth" }); }
     try{ localStorage.setItem(LS_BANNER, "1"); }catch(e){}
   });
 
+  renderPuntosEntregaGuayaquil();
   cargar();
   cargarLikesLocales(); actualizarCuentaFavs();
   /* el saludo solo sale al abrir el enlace con ?ref= (la atribución queda guardada) */
@@ -5169,7 +5209,7 @@ Busca un aroma en el Catálogo (182 opciones).</p><div class="jp-guia-acciones">
 </section>
 <script>
 const JP_GUIA_PRECIOS={"30":"$12.50","50":"$15.50","100":"$24.00"};
-const JP_GUIA_PUNTOS=["San Marino","Policentro","CityMall","Riocentro Ceibos","Mall del Sur","Riocentro Sur","Albán Borja"];
+const JP_GUIA_PUNTOS=PUNTOS_ENTREGA_GUAYAQUIL.map(punto=>punto.nombre);
 const JP_GUIA_CIUDADES_PROVINCIA=["Quito","Cuenca","Machala","Manta","Santo Domingo","Loja","Ambato","Portoviejo","Esmeraldas","Ibarra","Riobamba","Tulcán","Latacunga","Babahoyo","Santa Elena","Tena","Puyo","Macas","Zamora","Nueva Loja","El Coca","Azogues","Guaranda","Salinas","Quevedo"];
 function jpGuiaNormalizar(texto){return String(texto||"").toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();}
 function jpGuiaRespuesta(texto,acciones){return {texto,acciones:acciones||[]};}
