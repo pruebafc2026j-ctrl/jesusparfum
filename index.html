@@ -2882,13 +2882,41 @@ const PLANTILLAS_DEDICATORIA = [
 const LS_BANNER  = "jp_banner_v1";
 const LS_DATOS_CLIENTE_PEDIDO = "jp_datos_cliente_pedido_v1";
 const PUNTOS_ENTREGA_GUAYAQUIL = Object.freeze([
-  Object.freeze({nombre:"San Marino",googleMaps:"https://maps.google.com/?q=San+Marino+Shopping+Guayaquil",waze:"https://waze.com/ul?q=San+Marino+Shopping+Guayaquil"}),
-  Object.freeze({nombre:"Policentro",googleMaps:"https://maps.google.com/?q=Policentro+Guayaquil",waze:"https://waze.com/ul?q=Policentro+Guayaquil"}),
-  Object.freeze({nombre:"CityMall",googleMaps:"https://maps.google.com/?q=CityMall+Guayaquil",waze:"https://waze.com/ul?q=CityMall+Guayaquil"}),
-  Object.freeze({nombre:"Riocentro Ceibos",googleMaps:"https://maps.google.com/?q=Riocentro+Ceibos+Guayaquil",waze:"https://waze.com/ul?q=Riocentro+Ceibos+Guayaquil"}),
-  Object.freeze({nombre:"Mall del Sur",googleMaps:"https://maps.google.com/?q=Mall+del+Sur+Guayaquil",waze:"https://waze.com/ul?q=Mall+del+Sur+Guayaquil"}),
-  Object.freeze({nombre:"Riocentro Sur",googleMaps:"https://maps.google.com/?q=Riocentro+Sur+Guayaquil",waze:"https://waze.com/ul?q=Riocentro+Sur+Guayaquil"}),
-  Object.freeze({nombre:"Albán Borja",googleMaps:"https://maps.google.com/?q=Centro+Comercial+Alban+Borja+Guayaquil",waze:"https://waze.com/ul?q=Centro+Comercial+Alban+Borja+Guayaquil"})
+  Object.freeze({
+    nombre:"San Marino",
+    googleMaps:"https://maps.google.com/?q=San+Marino+Shopping+Guayaquil",
+    waze:"https://www.waze.com/es-419/live-map/directions/ec/guayas/guayaquil/san-marino-shopping?to=place.ChIJV6WuTpVtLZARW_LwiFALJj4"
+  }),
+  Object.freeze({
+    nombre:"Policentro",
+    googleMaps:"https://maps.google.com/?q=Policentro+Guayaquil",
+    waze:"https://www.waze.com/es-419/live-map/directions/policentro-av.-san-jorge-guayaquil?to=place.w.183568114.1835681143.288294"
+  }),
+  Object.freeze({
+    nombre:"CityMall",
+    googleMaps:"https://maps.google.com/?q=CityMall+Guayaquil",
+    waze:"https://www.waze.com/es-419/live-map/directions/citymall-av.-benjamin-carrion-mora-guayaquil?to=place.w.183568115.1835615610.355170"
+  }),
+  Object.freeze({
+    nombre:"Riocentro Ceibos",
+    googleMaps:"https://maps.google.com/?q=Riocentro+Ceibos+Guayaquil",
+    waze:"https://www.waze.com/es-419/live-map/directions/ec/guayas/guayaquil/riocentro-los-ceibos?to=place.ChIJX3VooTxyLZARidc-yzGgYqg"
+  }),
+  Object.freeze({
+    nombre:"Mall del Sur",
+    googleMaps:"https://maps.google.com/?q=Mall+del+Sur+Guayaquil",
+    waze:"https://www.waze.com/es-419/live-map/directions/ec/guayas/guayaquil/mall-del-sur?to=place.ChIJx9_RwcpvLZAR3k70p6MFMjo"
+  }),
+  Object.freeze({
+    nombre:"Riocentro Sur",
+    googleMaps:"https://maps.google.com/?q=Riocentro+Sur+Guayaquil",
+    waze:"https://www.waze.com/es-419/live-map/directions/ec/guayas/guayaquil/riocentro-sur?to=place.ChIJq-Eb3LhvLZARdloLTexqlD4"
+  }),
+  Object.freeze({
+    nombre:"Albán Borja",
+    googleMaps:"https://maps.google.com/?q=Centro+Comercial+Alban+Borja+Guayaquil",
+    waze:"https://www.waze.com/es-419/live-map/directions/ec/guayas/guayaquil/hipermarket-alban-borja?to=place.ChIJES_3neltLZARG__iV0jhYes"
+  })
 ]);
 const PUNTO_GUAYAQUIL_PREDETERMINADO = PUNTOS_ENTREGA_GUAYAQUIL[0].nombre;
 const OPCIONES_ENTREGA_PREDETERMINADAS = Object.freeze([
@@ -2904,8 +2932,8 @@ function datosPuntoEntregaGuayaquil(nombre){
 function enlacesPuntoEntregaHTML(punto,paraPedido){
   if(!punto) return "";
   const clase=paraPedido?"punto-enlaces punto-enlaces-seleccion":"punto-enlaces";
-  const googleLabel=paraPedido?"Ver ruta en Google Maps":"Cómo llegar (Google Maps)";
-  const wazeLabel=paraPedido?"Ver ruta en Waze":"Cómo llegar (Waze)";
+  const googleLabel="Cómo llegar (Google Maps)";
+  const wazeLabel="Cómo llegar (Waze)";
   return `<div class="${clase}" aria-label="Rutas para llegar a ${esc(punto.nombre)}"><a class="punto-ruta" href="${esc(punto.googleMaps)}" target="_blank" rel="noopener noreferrer">${googleLabel}</a><a class="punto-ruta" href="${esc(punto.waze)}" target="_blank" rel="noopener noreferrer">${wazeLabel}</a></div>`;
 }
 function renderPuntosEntregaGuayaquil(){
